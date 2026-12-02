@@ -1,14 +1,38 @@
 [
   {
-    "name": "Progress list controlled example",
-    "component": "progress-list-controlled-example.tsx",
+    "name": "Progress list collection example",
+    "component": "progress-list-collection-example.tsx",
     "url": "/progress-list",
     "type": "example",
     "category": "statuses",
     "kind": "new",
     "description": null,
-    "additions": 46,
-    "deletions": 11,
+    "additions": 42,
+    "deletions": 26,
+    "date": "2026-12-02"
+  },
+  {
+    "name": "Progress list controlled example",
+    "component": "progress-list-controlled-example.tsx",
+    "url": "/progress-list",
+    "type": "example",
+    "category": "statuses",
+    "kind": "improvement",
+    "description": null,
+    "additions": 25,
+    "deletions": 25,
+    "date": "2026-12-02"
+  },
+  {
+    "name": "Slider editable example",
+    "component": "slider-editable-example.tsx",
+    "url": "/slider",
+    "type": "example",
+    "category": "controls",
+    "kind": "new",
+    "description": null,
+    "additions": 0,
+    "deletions": 0,
     "date": "2026-12-02"
   },
   {

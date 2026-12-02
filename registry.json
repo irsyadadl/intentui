@@ -3660,7 +3660,6 @@
         "@heroicons/react",
         "react-aria-components",
         "cn",
-        "tailwind-variants",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": ["http://localhost:3000/r/primitive"],
@@ -5900,6 +5899,22 @@
           "path": "src/components/examples/statuses/skeleton/skeleton-example.tsx",
           "type": "registry:page",
           "target": "app/skeleton-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "progress-list-collection-example",
+      "title": "Progress List Collection",
+      "description": "progress-list-collection-example",
+      "registryDependencies": ["http://localhost:3000/r/progress-list"],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-collection-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-collection-example/page.tsx"
         }
       ],
       "type": "registry:page"
@@ -10093,6 +10108,26 @@
           "path": "src/components/examples/controls/slider/slider-disabled-example.tsx",
           "type": "registry:page",
           "target": "app/slider-disabled-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "slider-editable-example",
+      "title": "Slider Editable",
+      "description": "slider-editable-example",
+      "registryDependencies": [
+        "http://localhost:3000/r/input",
+        "http://localhost:3000/r/number-field",
+        "http://localhost:3000/r/slider"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/controls/slider/slider-editable-example.tsx",
+          "type": "registry:page",
+          "target": "app/slider-editable-example/page.tsx"
         }
       ],
       "type": "registry:page"

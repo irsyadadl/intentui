@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button"
 import { useState } from "react"
 
 const steps = [
-  { id: "account", label: "Account Details" },
-  { id: "profile", label: "Profile Setup" },
-  { id: "preferences", label: "Preferences" },
-  { id: "confirmation", label: "Confirmation" },
+  { id: "research", label: "Research" },
+  { id: "planning", label: "Planning" },
+  { id: "development", label: "Development" },
+  { id: "launch", label: "Launch" },
 ]
 
 export default function ProgressListControlledExample() {
@@ -14,7 +14,7 @@ export default function ProgressListControlledExample() {
 
   return (
     <div className="flex flex-col min-w-full gap-y-6">
-      <ProgressList aria-label="Job Application" items={steps} selectedKey={steps[index].id}>
+      <ProgressList aria-label="Project Workflow" items={steps} selectedKey={steps[index].id}>
         {(step) => <ProgressListItem>{step.label}</ProgressListItem>}
       </ProgressList>
       <div className="flex justify-center gap-x-2">
