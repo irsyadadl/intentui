@@ -7,7 +7,6 @@ import {
   type ProgressListProps,
 } from "react-aria-components/ProgressList"
 import { cn, twJoin } from "cn"
-import { tv } from "tailwind-variants"
 import { cx } from "@/lib/primitive"
 
 export function ProgressList<T>({ className, ...props }: ProgressListProps<T>) {
@@ -22,17 +21,6 @@ export function ProgressList<T>({ className, ...props }: ProgressListProps<T>) {
 export interface ProgressListItemProps extends Omit<ProgressListItemPrimitiveProps, "children"> {
   children?: React.ReactNode
 }
-
-const markerStyles = tv({
-  base: "col-start-2 row-start-1 flex items-center justify-center size-6 box-border rounded-full border text-xs",
-  variants: {
-    isUpcoming: {
-      true: "border-border",
-      false:
-        "border-transparent bg-primary text-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]",
-    },
-  },
-})
 
 export function ProgressListItem({ children, className, ...props }: ProgressListItemProps) {
   return (
@@ -50,7 +38,15 @@ export function ProgressListItem({ children, className, ...props }: ProgressList
             "[:is([data-current],[data-completed]):has(+:is([data-current],[data-completed]))>&]:after:border-primary forced-colors:[:is([data-current],[data-completed]):has(+:is([data-current],[data-completed]))>&]:after:border-[Highlight]"
           )}
         >
-          <span className={markerStyles({ isUpcoming: !isCurrent && !isCompleted })} aria-hidden>
+          <span
+            className={twJoin(
+              "col-start-2 row-start-1 flex items-center justify-center size-6 box-border rounded-full border text-xs",
+              !isCurrent && !isCompleted
+                ? "border-border"
+                : "border-transparent bg-primary text-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]"
+            )}
+            aria-hidden
+          >
             {isCompleted ? <CheckIcon className="size-3.5" /> : stepNumber}
           </span>
           <span className="col-span-full row-start-2 px-1">{children}</span>

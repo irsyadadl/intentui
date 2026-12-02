@@ -1,5 +1,41 @@
 [
   {
+    "name": "Progress list controlled example",
+    "component": "progress-list-controlled-example.tsx",
+    "url": "/progress-list",
+    "type": "example",
+    "category": "statuses",
+    "kind": "new",
+    "description": null,
+    "additions": 46,
+    "deletions": 11,
+    "date": "2026-12-02"
+  },
+  {
+    "name": "Progress list example",
+    "component": "progress-list-example.tsx",
+    "url": "/progress-list",
+    "type": "example",
+    "category": "statuses",
+    "kind": "new",
+    "description": null,
+    "additions": 13,
+    "deletions": 0,
+    "date": "2026-12-02"
+  },
+  {
+    "name": "Progress list",
+    "component": "progress-list.tsx",
+    "url": "/progress-list",
+    "type": "component",
+    "category": "statuses",
+    "kind": "new",
+    "description": null,
+    "additions": 63,
+    "deletions": 0,
+    "date": "2026-12-02"
+  },
+  {
     "name": "Field",
     "component": "field.tsx",
     "url": "/field",

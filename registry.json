@@ -3653,6 +3653,31 @@
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "extends": "none",
+      "name": "progress-list",
+      "title": "progress-list",
+      "description": "progress-list",
+      "dependencies": [
+        "@heroicons/react",
+        "react-aria-components",
+        "cn",
+        "tailwind-variants",
+        "tailwindcss-react-aria-components"
+      ],
+      "registryDependencies": ["http://localhost:3000/r/primitive"],
+      "files": [
+        {
+          "path": "src/components/ui/progress-list.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@plugin \"tailwindcss-react-aria-components\"": {}
+      },
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
       "name": "radar-chart",
       "title": "radar-chart",
       "description": "radar-chart",
@@ -5875,6 +5900,41 @@
           "path": "src/components/examples/statuses/skeleton/skeleton-example.tsx",
           "type": "registry:page",
           "target": "app/skeleton-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "progress-list-controlled-example",
+      "title": "Progress List Controlled",
+      "description": "progress-list-controlled-example",
+      "registryDependencies": [
+        "http://localhost:3000/r/progress-list",
+        "http://localhost:3000/r/button"
+      ],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-controlled-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-controlled-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "progress-list-example",
+      "title": "Progress List",
+      "description": "progress-list-example",
+      "registryDependencies": ["http://localhost:3000/r/progress-list"],
+      "files": [
+        {
+          "path": "src/components/examples/statuses/progress-list/progress-list-example.tsx",
+          "type": "registry:page",
+          "target": "app/progress-list-example/page.tsx"
         }
       ],
       "type": "registry:page"
@@ -13656,6 +13716,7 @@
         "http://localhost:3000/r/ui/preview",
         "http://localhost:3000/r/ui/progress-bar",
         "http://localhost:3000/r/ui/progress-circle",
+        "http://localhost:3000/r/ui/progress-list",
         "http://localhost:3000/r/ui/radar-chart",
         "http://localhost:3000/r/ui/radial-bar-chart",
         "http://localhost:3000/r/ui/radio",

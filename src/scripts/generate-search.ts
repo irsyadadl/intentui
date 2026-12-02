@@ -5,7 +5,7 @@ import type { CollectionComponent, Grouped, SubSection } from "@/types/search"
 const sectionOrder = ["prologue", "getting-started", "dark-mode", "components"]
 
 const rawStatusMap: Record<"new" | "updated" | "beta" | "alpha", string[]> = {
-  new: [],
+  new: ["progress-list"],
   updated: ["field", "number-field", "sidebar"],
   beta: [],
   alpha: [],
