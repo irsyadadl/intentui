@@ -1,0 +1,71 @@
+---
+title: "Progress List"
+description: "Show a user’s current step and completed steps in a multi-step process."
+order: 2
+published: true
+references: ["https://react-aria.adobe.com/ProgressList#api"]
+---
+
+<How isCenter={false} toUse="statuses/progress-list/progress-list-example" />
+
+## Installation
+
+Add the component with the CLI.
+<PackageCommand command="npx shadcn@latest add @intentui/progress-list"/>
+
+## Manual installation
+
+Install the dependencies, then copy the component source into your project.
+<PackageCommand command="npm i react-aria-components @heroicons/react cn"/>
+<SourceCode toShow='progress-list'/>
+
+## Anatomy
+```
+import { ProgressList, ProgressListItem } from "@/components/ui/progress-list"
+```
+
+```
+<ProgressList aria-label="Insurance Claim" selectedKey="details">
+  <ProgressListItem id="policy">Policy</ProgressListItem>
+  <ProgressListItem id="incident">Incident</ProgressListItem>
+  <ProgressListItem id="details">Details</ProgressListItem>
+  <ProgressListItem id="documents">Documents</ProgressListItem>
+  <ProgressListItem id="submit">Submit</ProgressListItem>
+</ProgressList>
+```
+
+Each item needs a unique `id`, and `selectedKey` must match the current item’s id. Steps before it are shown as completed; steps after it are upcoming. Give the list an accessible label with `aria-label` or `aria-labelledby`.
+
+## Examples
+
+### Controlled
+Keep the current step in state and update `selectedKey` as the user moves through the process.
+<How isCenter={false} toUse="statuses/progress-list/progress-list-controlled-example" />
+
+## Component API
+
+### ProgressList
+
+<ApiParameters>
+  <ApiDescription>
+    **ProgressList** extends the React Aria Components [**`<ProgressList>`**](https://react-aria.adobe.com/ProgressList#api) component.
+  </ApiDescription>
+  <ApiParameter name="selectedKey" type='Key' />
+  <ApiParameter name="className" type='string' />
+  <ApiReference>
+    See React Aria for the full [ProgressList API](https://react-aria.adobe.com/ProgressList#api), including collection and accessibility props.
+  </ApiReference>
+</ApiParameters>
+
+### ProgressListItem
+
+<ApiParameters>
+  <ApiDescription>
+    **ProgressListItem** extends the React Aria Components [**`<ProgressListItem>`**](https://react-aria.adobe.com/ProgressList#api) component.
+  </ApiDescription>
+  <ApiParameter name="id" type='Key' />
+  <ApiParameter name="className" type='string' />
+  <ApiReference>
+    See React Aria for the full [ProgressListItem API](https://react-aria.adobe.com/ProgressList#api).
+  </ApiReference>
+</ApiParameters>
