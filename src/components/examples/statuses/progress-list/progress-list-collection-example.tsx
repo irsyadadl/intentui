@@ -9,7 +9,7 @@ const steps = [
 
 export default function ProgressListCollectionExample() {
   return (
-    <ProgressList aria-label="Checkout" items={steps} selectedKey="customize">
+    <ProgressList aria-label="Checkout" items={steps} selectedKey="payment">
       {(step) => <ProgressListItem>{step.label}</ProgressListItem>}
     </ProgressList>
   )

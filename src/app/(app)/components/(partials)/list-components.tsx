@@ -36,8 +36,12 @@ function ComponentThumbnail({
       <div
         aria-hidden="true"
         data-slot="component-thumbnail-placeholder"
-        className="grid aspect-[59/40] w-full place-items-center rounded-lg border border-page bg-muted/40 px-6 text-center shadow-xs"
+        className="grid aspect-[59/40] w-full place-items-center rounded-lg border border-page bg-white dark:bg-[#1b1a1d] px-6 text-center shadow-xs relative"
       >
+        <span aria-hidden className="left-6 absolute bg-page/50 h-full w-px" />
+        <span aria-hidden className="right-6 absolute bg-page/50 h-full w-px" />
+        <span aria-hidden className="bottom-6 absolute bg-page/50 h-px w-full" />
+        <span aria-hidden className="top-6 absolute bg-page/50 h-px w-full" />
         <span className="text-sm text-foreground">{title}</span>
       </div>
     )
@@ -143,7 +147,9 @@ export function ListComponents() {
                 )
               })}
 
-              <GridListItem textValue="Space" className="hidden xl:block sm:bg-background/60" />
+              <GridListItem textValue="Space" className="hidden xl:block sm:bg-background" />
+              <GridListItem textValue="Space" className="hidden xl:block sm:bg-background" />
+              <GridListItem textValue="Space" className="hidden xl:block sm:bg-background" />
             </GridList>
           </div>
         </PageContainer>

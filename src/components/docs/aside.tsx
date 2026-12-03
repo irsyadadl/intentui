@@ -159,7 +159,6 @@ export function Aside({
                     {item.status && (
                       <Badge
                         className="-mr-2 ml-auto"
-                        isCircle={false}
                         intent={
                           item.status === "new"
                             ? "success"

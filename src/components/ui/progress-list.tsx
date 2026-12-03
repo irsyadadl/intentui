@@ -1,4 +1,4 @@
-import { CheckIcon } from "@heroicons/react/20/solid"
+import { CheckIcon } from "@heroicons/react/16/solid"
 import {
   ProgressList as ProgressListPrimitive,
   ProgressListItem as ProgressListItemPrimitive,
@@ -43,7 +43,7 @@ export function ProgressListItem({ children, className, ...props }: ProgressList
               "col-start-2 row-start-1 flex items-center justify-center size-6 box-border rounded-full border text-xs",
               !isCurrent && !isCompleted
                 ? "border-border"
-                : "border-transparent bg-primary text-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]"
+                : "border-transparent bg-primary text-primary-foreground forced-color-adjust-none forced-colors:bg-[Highlight] forced-colors:text-[HighlightText]"
             )}
             aria-hidden
           >
