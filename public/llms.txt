@@ -120,6 +120,7 @@
 - [Note](https://intentui.com/docs/components/statuses/note.md)
 - [Progress Bar](https://intentui.com/docs/components/statuses/progress-bar.md)
 - [Progress Circle](https://intentui.com/docs/components/statuses/progress-circle.md)
+- [Progress List](https://intentui.com/docs/components/statuses/progress-list.md)
 - [Skeleton](https://intentui.com/docs/components/statuses/skeleton.md)
 - [Toast](https://intentui.com/docs/components/statuses/toast.md)
 

@@ -1,82 +1,63 @@
 import "@testing-library/jest-dom/vitest"
-import { act, cleanup } from "@testing-library/react"
-import { afterEach, beforeAll, afterAll, vi } from "vitest"
+import { cleanup } from "@testing-library/react"
+import { afterEach, vi } from "vitest"
 
-// JSDOM has no layout/resize engine. Keep these shims limited to missing APIs;
-// React Aria components, state, focus handling and events are never mocked.
 class ResizeObserverMock {
-  observe() {}
+  constructor(private callback: ResizeObserverCallback) {}
+  observe(target: Element) {
+    const { width, height } = target.getBoundingClientRect()
+    this.callback(
+      [
+        {
+          target,
+          contentRect: { width, height, x: 0, y: 0, top: 0, right: width, bottom: height, left: 0 },
+        } as ResizeObserverEntry,
+      ],
+      this as unknown as ResizeObserver
+    )
+  }
   unobserve() {}
   disconnect() {}
 }
+
 vi.stubGlobal("ResizeObserver", ResizeObserverMock)
 Object.defineProperty(window, "matchMedia", {
   writable: true,
-  value: (query: string): MediaQueryList => ({
+  value: vi.fn((query: string) => ({
     matches: false,
     media: query,
     onchange: null,
-    addListener() {},
-    removeListener() {},
-    addEventListener() {},
-    removeEventListener() {},
-    dispatchEvent: () => true,
-  }),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })),
 })
-Element.prototype.getAnimations = () => []
-HTMLElement.prototype.scrollIntoView = () => {}
-HTMLElement.prototype.hasPointerCapture = () => false
-HTMLElement.prototype.setPointerCapture = () => {}
-HTMLElement.prototype.releasePointerCapture = () => {}
+HTMLElement.prototype.scrollIntoView = vi.fn()
 
 afterEach(() => {
-  act(() => {
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
-  })
   cleanup()
+  vi.useRealTimers()
 })
 
-// JSDOM cannot observe viewport visibility or finish native scroll animations.
-// Keep the component's state and interactions real while supplying those browser APIs.
-const visibilityObservers = new Map<Element, IntersectionObserverCallback>()
+Element.prototype.getAnimations = () => []
 
-beforeAll(() => {
-  vi.stubGlobal(
-    "IntersectionObserver",
-    class {
-      constructor(private callback: IntersectionObserverCallback) {}
-      observe(target: Element) {
-        visibilityObservers.set(target, this.callback)
-      }
-      unobserve(target: Element) {
-        visibilityObservers.delete(target)
-      }
-      disconnect() {
-        for (const [target, callback] of visibilityObservers) {
-          if (callback === this.callback) visibilityObservers.delete(target)
-        }
-      }
-    }
-  )
-  Object.defineProperty(HTMLElement.prototype, "scrollTo", {
-    configurable: true,
-    value() {
-      setTimeout(() => {
-        const target = this.querySelector("[data-sheet-content]")
-        if (target) {
-          const isExiting = this.closest("[data-exiting]") !== null
-          visibilityObservers.get(target)?.(
-            [{ target, intersectionRatio: isExiting ? 0 : 1 } as IntersectionObserverEntry],
-            {} as IntersectionObserver
-          )
-        }
-        this.dispatchEvent(new Event("scrollend"))
-      }, 0)
-    },
-  })
-})
+class IntersectionObserverMock {
+  root = null
+  rootMargin = "0px"
+  thresholds = [0]
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return []
+  }
+}
 
-afterAll(() => {
-  vi.unstubAllGlobals()
-  Reflect.deleteProperty(HTMLElement.prototype, "scrollTo")
-})
+vi.stubGlobal("IntersectionObserver", IntersectionObserverMock)
+
+HTMLElement.prototype.setPointerCapture = vi.fn()
+HTMLElement.prototype.releasePointerCapture = vi.fn()
+HTMLElement.prototype.hasPointerCapture = () => false
+document.elementFromPoint = () => null

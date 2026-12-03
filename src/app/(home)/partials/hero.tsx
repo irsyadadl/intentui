@@ -6,12 +6,16 @@ import { buttonStyles } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
 import { app } from "@/config/app"
 import { tissueButton } from "@/lib/utils"
+import { Badge } from "@/components/ui/badge"
 
 export function Hero() {
   return (
     <PageContainer>
       <div className="border-page py-6 sm:border-x sm:p-6 sm:py-24 bg-background">
         <div className="text-left">
+          <Link href="/progress-list" className="group">
+            <Badge>New component: Progress list</Badge>
+          </Link>
           <h1 className="mt-4 mb-4 pb-1 font-medium text-3xl text-foreground tracking-tight lg:mb-6 lg:text-7xl/20">
             Accessible react components to copy, customize, and make your own.
           </h1>
