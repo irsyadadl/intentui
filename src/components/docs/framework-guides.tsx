@@ -16,9 +16,9 @@ export const IconBrandVite = (props: React.ComponentProps<"svg">) => (
   </svg>
 )
 
-const frameworks = [
+export const frameworks = [
   {
-    name: "Laravel",
+    name: "Laravel PHP",
     description: "A PHP framework for building web apps.",
     logo: BrandLaravelIcon,
     href: "/docs/getting-started/laravel",
@@ -30,10 +30,10 @@ const frameworks = [
     href: "/docs/getting-started/nextjs",
   },
   {
-    name: "Vite",
-    description: "A fast tool for building frontend apps.",
-    logo: IconBrandVite,
-    href: "/docs/getting-started/vite",
+    name: "TanStack Start",
+    description: "A type-safe start for React apps.",
+    logo: IconBrandTanstack,
+    href: "/docs/getting-started/tanstack-start",
   },
   {
     name: "TanStack Router",
@@ -41,14 +41,20 @@ const frameworks = [
     logo: IconBrandTanstack,
     href: "/docs/getting-started/tanstack-router",
   },
+  {
+    name: "Vite",
+    description: "A fast tool for building frontend apps.",
+    logo: IconBrandVite,
+    href: "/docs/getting-started/vite",
+  },
 ]
 
 export function FrameworkGuides() {
   return (
     <div className="lg:-mx-10 mt-6 not-typeset">
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <ul className="grid grid-flow-col auto-cols-[85%] sm:auto-cols-[45%] lg:auto-cols-[23%] overflow-x-auto snap-x snap-mandatory gap-3 pb-4 scrollbar-none">
         {frameworks.map((item) => (
-          <li key={item.name}>
+          <li key={item.name} className="snap-start">
             <a
               href={item.href}
               className="bg-muted/50 inset-ring inset-ring-page flex flex-col hover:bg-secondary rounded-md"

@@ -1,11 +1,11 @@
 "use client"
 
-import { starterKits } from "@/app/(home)/partials/starter-kit"
 import { BrandIntentuiIcon } from "@/components/icons/brand-intentui-icon"
 import { PageContainer } from "@/components/page-container"
 import { Link } from "@/components/ui/link"
 import { Text, TextLink } from "@/components/ui/text"
 import { app } from "@/config/app"
+import { frameworks } from "@/components/docs/framework-guides"
 
 export const footerNavigation = {
   resources: [
@@ -160,10 +160,10 @@ export function Footer() {
               <div>
                 <div className="font-medium text-base text-foreground">Starter Kits</div>
                 <ul className="mt-3 space-y-3 text-sm/6">
-                  {starterKits.map((kit) => (
+                  {frameworks.map((kit) => (
                     <li key={kit.name}>
                       <Link
-                        href={kit.url}
+                        href={kit.href}
                         className="font-normal text-foreground/60 hover:text-foreground"
                         target="_blank"
                         rel="noreferrer"
