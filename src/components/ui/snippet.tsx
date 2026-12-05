@@ -48,17 +48,18 @@ export function SnippetTabPanel({
 }: TabPanelProps & { onCopy?: (text: string) => void }) {
   const { copy, copied } = useClipboard()
   return (
-    <TabPanel
-      className={cx("mt-0 bg-background px-4 py-2 text-sm dark:bg-muted", className)}
-      {...props}
-    >
+    <TabPanel className={cx("mt-0 bg-background text-sm px-4 dark:bg-muted", className)} {...props}>
       {(values) => (
         <>
           {typeof children === "function" ? (
-            <pre className="truncate">{children(values)}</pre>
+            <pre className="overflow-x-auto py-3 scroll-fade-x whitespace-nowrap scrollbar-thin">
+              {children(values)}
+            </pre>
           ) : (
             <div className="flex items-center justify-between">
-              <pre className="truncate">{children}</pre>
+              <pre className="min-w-0 flex-1 py-3 scroll-fade-x overflow-x-auto whitespace-nowrap scrollbar-thin">
+                {children}
+              </pre>
               <Button
                 className="-me-2"
                 size="sq-sm"

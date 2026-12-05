@@ -1,5 +1,17 @@
 [
   {
+    "name": "Snippet",
+    "component": "snippet.tsx",
+    "url": "/snippet",
+    "type": "component",
+    "category": "navigation",
+    "kind": "improvement",
+    "description": null,
+    "additions": 7,
+    "deletions": 6,
+    "date": "2026-12-05"
+  },
+  {
     "name": "Choicebox columns example",
     "component": "choicebox-columns-example.tsx",
     "url": "/choice-box",
