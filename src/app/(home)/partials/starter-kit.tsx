@@ -3,7 +3,7 @@
 import { frameworks } from "@/components/docs/framework-guides"
 import { PageContainer } from "@/components/page-container"
 import { Link } from "@/components/ui/link"
-import { Text } from "@/components/ui/text"
+import { Strong, Text } from "@/components/ui/text"
 import { SectionDescription, SectionHeader, SectionTitle } from "@/components/section-header"
 
 export function StarterKit() {
@@ -22,20 +22,21 @@ export function StarterKit() {
       </div>
       <PageContainer>
         <div className="border-page border-x">
-          <div className="grid grid-cols-1 divide-x divide-y divide-page *:p-6 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-px bg-page *:bg-background *:p-6 sm:grid-cols-2 lg:grid-cols-4">
             {frameworks.map((item) => (
               <Link
-                className="flex flex-col gap-y-4 hover:bg-secondary/50"
+                className="flex flex-col gap-y-4 hover:bg-muted font-normal"
                 href={item.href}
                 key={item.name}
               >
                 <div className="flex gap-x-3">
                   <item.logo className="size-6 shrink-0" />
-                  <span>{item.name}</span>
+                  <Strong>{item.name}</Strong>
                 </div>
                 <Text>{item.description}</Text>
               </Link>
             ))}
+            <div aria-hidden />
           </div>
         </div>
       </PageContainer>

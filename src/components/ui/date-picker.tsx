@@ -1,36 +1,36 @@
 "use client"
 
 import { CalendarDaysIcon } from "@heroicons/react/24/outline"
-import type { DateDuration } from "@internationalized/date"
-import { Button } from "react-aria-components/Button"
-import type { DateValue } from "react-aria-components/DateField"
+import { Button as PrimitiveButton } from "react-aria-components/Button"
 import {
   DatePicker as DatePickerPrimitive,
   type DatePickerProps as DatePickerPrimitiveProps,
+  type DateValue,
 } from "react-aria-components/DatePicker"
-import type { GroupProps } from "react-aria-components/Group"
-import type { PopoverProps } from "react-aria-components/Popover"
-import { twJoin } from "cn"
+import { type GroupProps } from "react-aria-components/Group"
+import { Popover, type PopoverProps } from "@/components/ui/popover"
+import { DateInput } from "@/components/ui/date-field"
+import { fieldStyles } from "@/components/ui/field"
+import { InputGroup } from "@/components/ui/input"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cx } from "@/lib/primitive"
 import { Calendar } from "./calendar"
-import { DateInput } from "./date-field"
-import { fieldStyles } from "./field"
-import { InputGroup } from "./input"
 import { Dialog } from "./dialog"
-import { Popover } from "./popover"
-import { RangeCalendar } from "./range-calendar"
 
 export interface DatePickerProps<T extends DateValue> extends DatePickerPrimitiveProps<T> {
   popover?: Omit<PopoverProps, "children">
+  calendar?: React.ComponentProps<typeof Calendar>
 }
 
 export function DatePicker<T extends DateValue>({
   className,
   children,
   popover,
+  calendar,
   ...props
 }: DatePickerProps<T>) {
+  const isMobile = useIsMobile()
+
   return (
     <DatePickerPrimitive
       data-slot="control"
@@ -40,72 +40,33 @@ export function DatePicker<T extends DateValue>({
       {(values) => (
         <>
           {typeof children === "function" ? children(values) : children}
-          <DatePickerOverlay {...popover} />
+          {isMobile ? (
+            <Dialog aria-label="Date picker" closeButton={false}>
+              <div className="flex justify-center p-6">
+                <Calendar {...calendar} />
+              </div>
+            </Dialog>
+          ) : (
+            <Popover placement={popover?.placement ?? "bottom"} className="p-2" {...popover}>
+              <Calendar {...calendar} />
+            </Popover>
+          )}
         </>
       )}
     </DatePickerPrimitive>
   )
 }
 
-export interface DatePickerOverlayProps extends Omit<PopoverProps, "children"> {
-  range?: boolean
-  visibleDuration?: DateDuration
-  pageBehavior?: "visible" | "single"
-}
-
-export function DatePickerOverlay({
-  visibleDuration = { months: 1 },
-  pageBehavior = "visible",
-  placement = "bottom",
-  range,
-  ...props
-}: DatePickerOverlayProps) {
-  const isMobile = useIsMobile()
-
-  return isMobile ? (
-    <Dialog closeButton={false}>
-      <div className="flex justify-center p-6">
-        {range ? (
-          <RangeCalendar pageBehavior={pageBehavior} visibleDuration={visibleDuration} />
-        ) : (
-          <Calendar />
-        )}
-      </div>
-    </Dialog>
-  ) : (
-    <Popover
-      placement={placement}
-      arrow={false}
-      className={twJoin(
-        "flex min-w-auto max-w-none snap-x justify-center p-4 sm:min-w-[16.5rem] sm:p-2 sm:pt-3",
-        visibleDuration?.months === 1 ? "sm:max-w-2xs" : "sm:max-w-none"
-      )}
-      {...props}
-    >
-      {range ? (
-        <RangeCalendar pageBehavior={pageBehavior} visibleDuration={visibleDuration} />
-      ) : (
-        <Calendar />
-      )}
-    </Popover>
-  )
-}
-
 export function DatePickerTrigger({ className, ...props }: GroupProps) {
   return (
-    <InputGroup className={cx("*:data-[slot=control]:w-full", className)} {...props}>
+    <InputGroup className={cx("min-w-40 *:data-[slot=control]:w-full", className)} {...props}>
       <DateInput />
-      <Button
+      <PrimitiveButton
         data-slot="date-picker-trigger"
-        className={twJoin(
-          "touch-target grid place-content-center outline-hidden",
-          "pressed:text-foreground text-muted-foreground hover:text-foreground focus-visible:text-foreground",
-          "px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2.5)-1px)] sm:px-[calc(--spacing(3)-1px)] sm:py-[calc(--spacing(1.5)-1px)]",
-          "*:size-5 sm:*:size-4"
-        )}
+        className="touch-target pressed:text-foreground text-muted-foreground hover:text-foreground focus-visible:text-foreground grid place-content-center px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2.5)-1px)] outline-hidden *:size-5 sm:px-[calc(--spacing(3)-1px)] sm:py-[calc(--spacing(1.5)-1px)] sm:*:size-4"
       >
         <CalendarDaysIcon />
-      </Button>
+      </PrimitiveButton>
     </InputGroup>
   )
 }

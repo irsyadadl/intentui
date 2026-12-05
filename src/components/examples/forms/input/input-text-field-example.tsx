@@ -7,8 +7,8 @@ import { TextField } from "@/components/ui/text-field"
 export default function InputBasicDemo() {
   return (
     <TextField>
-      <Label htmlFor="name">Name</Label>
-      <Input id="name" aria-label="Name" placeholder="Your name" />
+      <Label>Name</Label>
+      <Input placeholder="Your name" />
       <Description>Please enter your full name.</Description>
     </TextField>
   )

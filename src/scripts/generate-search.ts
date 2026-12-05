@@ -5,8 +5,25 @@ import type { CollectionComponent, Grouped, SubSection } from "@/types/search"
 const sectionOrder = ["prologue", "getting-started", "dark-mode", "components"]
 
 const rawStatusMap: Record<"new" | "updated" | "beta" | "alpha", string[]> = {
-  new: ["progress-list"],
-  updated: ["field", "number-field", "sidebar"],
+  new: [],
+  updated: [
+    "checkbox",
+    "choice-box",
+    "combo-box",
+    "date-field",
+    "date-picker",
+    "date-range-picker",
+    "dropdown",
+    "input-otp",
+    "input",
+    "native-select",
+    "radio",
+    "search-field",
+    "select",
+    "switch",
+    "tag-group",
+    "textarea",
+  ],
   beta: [],
   alpha: [],
 }
