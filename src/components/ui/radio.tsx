@@ -47,7 +47,7 @@ export function Radio({ className, children, ...props }: RadioButtonProps) {
   return (
     <RadioButton
       data-slot="control"
-      className={cx("group gap-x-3 inline-flex col-span-full focus:outline-hidden ", className)}
+      className={cx("group col-span-full inline-flex gap-x-3 focus:outline-hidden", className)}
       {...props}
     >
       {composeRenderProps(children, (children, { isSelected, isInvalid }) => {
@@ -56,15 +56,15 @@ export function Radio({ className, children, ...props }: RadioButtonProps) {
             <span
               data-slot="indicator"
               className={cn([
-                "relative col-start-1 row-start-1 mt-0.75 sm:mt-1 inset-ring inset-ring-input isolate flex size-4.5 shrink-0 items-center justify-center rounded-full bg-(--control-bg,transparent) text-background transition before:absolute before:inset-auto before:size-2 before:shrink-0 before:rounded-full before:content-[''] hover:before:bg-muted-foreground/20 sm:size-4 sm:before:size-1.7",
+                "relative col-start-1 row-start-1 mt-0.75 sm:mt-1 inset-ring inset-ring-input isolate flex size-4.5 shrink-0 items-center justify-center rounded-full bg-(--control-background,transparent) text-background transition before:absolute before:inset-auto before:size-2 before:shrink-0 before:rounded-full before:content-[''] hover:before:bg-muted-foreground/20 sm:size-4 sm:before:size-1.7",
                 "in-disabled:bg-muted",
                 "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background",
                 isSelected && [
-                  "inset-ring-(--radio-ring,var(--color-ring)) bg-(--radio-bg,var(--color-primary)) text-(--radio-foreground,var(--color-primary-foreground)) before:bg-background hover:before:bg-muted/90",
-                  "group-invalid:inset-ring-danger-subtle-foreground/70 group-invalid:bg-danger group-invalid:text-danger-foreground",
+                  "inset-ring-(--radio-ring,var(--color-ring)) bg-(--radio-background,var(--color-primary)) text-(--radio-foreground,var(--color-primary-foreground)) before:bg-background hover:before:bg-muted/90",
+                  "group-invalid:inset-ring-danger-subtle-foreground/80 group-invalid:bg-danger group-invalid:text-danger-foreground",
                 ],
                 isInvalid &&
-                  "inset-ring-danger-subtle-foreground/70 bg-danger-subtle/5 text-danger-foreground ring-danger-subtle-foreground/20",
+                  "inset-ring-danger-subtle-foreground/80 bg-danger-subtle/5 text-danger-foreground ring-danger-subtle-foreground/20",
               ])}
             />
             <Label data-slot="control-label" elementType="span">

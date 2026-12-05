@@ -50,7 +50,7 @@ export function CheckboxField({ className, ...props }: CheckboxFieldProps) {
 export function Checkbox({ className, ...props }: CheckboxButtonProps) {
   return (
     <CheckboxButton
-      className={cx("group gap-x-3 inline-flex col-span-full focus:outline-hidden", className)}
+      className={cx("group col-span-full inline-flex gap-x-3 focus:outline-hidden", className)}
       {...props}
     >
       {composeRenderProps(
@@ -71,15 +71,15 @@ export function Checkbox({ className, ...props }: CheckboxButtonProps) {
               <span
                 data-slot="indicator"
                 className={cn([
-                  "col-start-1 row-start-1 relative inset-ring inset-ring-input isolate flex shrink-0 items-center justify-center rounded bg-(--control-bg,transparent) text-background transition group-hover:inset-ring-muted-foreground/30 group-focus-visible:inset-ring-ring",
+                  "col-start-1 row-start-1 relative inset-ring inset-ring-input isolate flex shrink-0 items-center justify-center rounded bg-(--control-background,transparent) text-background transition group-hover:inset-ring-muted-foreground/30 group-focus-visible:inset-ring-ring",
                   "size-4.5 *:data-[slot=check-indicator]:size-4 sm:size-4 sm:*:data-[slot=check-indicator]:size-3.5",
                   "in-disabled:bg-muted",
                   (isSelected || isIndeterminate) && [
-                    "inset-ring-(--checkbox-ring,var(--color-ring)) bg-(--checkbox-bg,var(--color-primary)) text-(--checkbox-foreground,var(--color-primary-foreground))",
-                    "group-invalid:inset-ring/70 group-invalid:bg-danger group-invalid:text-danger-foreground dark:group-invalid:inset-ring-danger-subtle-foreground/70",
+                    "inset-ring-(--checkbox-ring,var(--color-ring)) bg-(--checkbox-background,var(--color-primary)) text-(--checkbox-foreground,var(--color-primary-foreground))",
+                    "group-invalid:inset-ring/80 group-invalid:bg-danger group-invalid:text-danger-foreground dark:group-invalid:inset-ring-danger-subtle-foreground/80",
                   ],
                   isInvalid &&
-                    "inset-ring-danger-subtle-foreground/70 bg-danger-subtle/5 text-danger-foreground ring-danger-subtle-foreground/20 group-hover:inset-ring-danger-subtle-foreground/70",
+                    "inset-ring-danger-subtle-foreground/80 bg-danger-subtle/5 text-danger-foreground ring-danger-subtle-foreground/20 group-hover:inset-ring-danger-subtle-foreground/80",
                 ])}
               >
                 {indicator}

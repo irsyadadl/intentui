@@ -42,7 +42,7 @@ const choiceBoxStyles = tv({
       gap: 0,
       columns: 1,
       className:
-        "rounded-lg *:data-[slot=choice-box-item]:inset-ring *:data-[slot=choice-box-item]:-mt-px *:data-[slot=choice-box-item]:rounded-none *:data-[slot=choice-box-item]:last:rounded-b-[calc(var(--radius-lg)-1px)] *:data-[slot=choice-box-item]:first:rounded-t-[calc(var(--radius-lg)-1px)]",
+        "rounded-lg *:data-[slot=choice-box-item]:-mt-px *:data-[slot=choice-box-item]:rounded-none *:data-[slot=choice-box-item]:inset-ring *:data-[slot=choice-box-item]:first:rounded-t-[calc(var(--radius-lg)-1px)] *:data-[slot=choice-box-item]:last:rounded-b-[calc(var(--radius-lg)-1px)]",
     },
   ],
 })
@@ -88,12 +88,12 @@ const choiceBoxItemStyles = tv({
     "group outline-hidden",
     "[--choice-box-foreground:var(--color-primary-subtle-foreground)] [--choice-box:var(--color-primary-subtle)]",
     "[--choice-box-selected-hovered:var(--color-primary-subtle)]/90",
-    "inset-ring inset-ring-border rounded-lg p-(--gutter) **:data-[slot=label]:font-medium",
+    "inset-ring-border rounded-lg p-(--gutter) inset-ring **:data-[slot=label]:font-medium",
     "**:data-[slot=avatar]:row-span-2 **:data-[slot=avatar]:mt-0.5 **:data-[slot=avatar]:shrink-0",
     "**:[svg]:row-span-2 **:[svg]:h-[1.1lh] **:[svg]:w-5 **:[svg]:shrink-0",
-    "has-[svg:not([data-slot=check-indicator])]:grid-cols-[auto_1fr_auto] has-data-[slot=avatar]:grid-cols-[auto_1fr_auto]",
+    "has-data-[slot=avatar]:grid-cols-[auto_1fr_auto] has-[svg:not([data-slot=check-indicator])]:grid-cols-[auto_1fr_auto]",
     "grid grid-cols-[1fr_auto] content-start items-start gap-x-[calc(var(--gutter)-(--spacing(1)))] gap-y-1",
-    "[--choice-box-active-ring:var(--color-ring)]/70 [--choice-box-ring:var(--color-ring)]/20",
+    "[--choice-box-active-ring:var(--color-ring)]/80 [--choice-box-ring:var(--color-ring)]/20",
     "has-[[slot=description]]:**:data-[slot=label]:font-medium",
   ],
   variants: {
@@ -105,22 +105,22 @@ const choiceBoxItemStyles = tv({
       true: "not-data-readonly:not-data-focus-visible:not-selected:inset-ring-muted-foreground/30",
     },
     isFocused: {
-      true: "inset-ring-(--choice-box-active-ring) ring-(--choice-box-ring) ring-3 invalid:ring-danger-subtle-foreground/20",
+      true: "invalid:ring-danger-subtle-foreground/20 ring-3 ring-(--choice-box-ring) inset-ring-(--choice-box-active-ring)",
     },
-    isInvalid: { true: "ring-3 ring-danger-subtle-foreground/20" },
+    isInvalid: { true: "ring-danger-subtle-foreground/20 ring-3" },
     isOneColumn: {
       true: "col-span-full",
     },
     isActive: {
       true: [
         "bg-(--choice-box) text-(--choice-box-foreground)",
-        "inset-ring-(--choice-box-active-ring) z-20 hover:bg-(--choice-box-selected-hovered)",
+        "z-20 inset-ring-(--choice-box-active-ring) hover:bg-(--choice-box-selected-hovered)",
         "**:data-[slot=label]:text-(--choice-box-foreground)",
         "**:[[slot=description]]:text-(--choice-box-foreground)",
       ],
     },
     isDisabled: {
-      true: "z-10 opacity-50 **:data-[slot=label]:text-muted-foreground forced-colors:text-[GrayText] **:[[slot=description]]:text-muted-foreground/70",
+      true: "**:data-[slot=label]:text-muted-foreground **:[[slot=description]]:text-muted-foreground/70 z-10 opacity-50 forced-colors:text-[GrayText]",
     },
   },
 })
@@ -181,7 +181,7 @@ export function ChoiceBoxItem({
             {selectionMode === "multiple" && (
               <CheckboxField
                 slot="selection"
-                className="gap-x-0 col-start-2 self-start group-has-[svg:not([data-slot=check-indicator])]:col-start-3 group-has-data-[slot=avatar]:col-start-3"
+                className="col-start-2 gap-x-0 self-start group-has-data-[slot=avatar]:col-start-3 group-has-[svg:not([data-slot=check-indicator])]:col-start-3"
               >
                 <Checkbox className="col-span-1" />
               </CheckboxField>

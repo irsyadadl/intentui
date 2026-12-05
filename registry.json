@@ -2659,11 +2659,11 @@
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
+        "http://localhost:3000/r/popover",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/input",
         "http://localhost:3000/r/primitive",
-        "http://localhost:3000/r/dropdown",
-        "http://localhost:3000/r/popover"
+        "http://localhost:3000/r/dropdown"
       ],
       "files": [
         {
@@ -2743,7 +2743,7 @@
       "name": "date-field",
       "title": "date-field",
       "description": "date-field",
-      "dependencies": ["react-aria-components", "cn", "tailwindcss-react-aria-components"],
+      "dependencies": ["react-aria-components", "tailwindcss-react-aria-components"],
       "registryDependencies": [
         "http://localhost:3000/r/primitive",
         "http://localhost:3000/r/field"
@@ -2787,21 +2787,18 @@
       "description": "date-picker",
       "dependencies": [
         "@heroicons/react",
-        "@internationalized/date",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/use-mobile",
-        "http://localhost:3000/r/primitive",
-        "http://localhost:3000/r/calendar",
+        "http://localhost:3000/r/popover",
         "http://localhost:3000/r/date-field",
         "http://localhost:3000/r/field",
         "http://localhost:3000/r/input",
-        "http://localhost:3000/r/dialog",
-        "http://localhost:3000/r/popover",
-        "http://localhost:3000/r/range-calendar"
+        "http://localhost:3000/r/use-mobile",
+        "http://localhost:3000/r/primitive",
+        "http://localhost:3000/r/calendar",
+        "http://localhost:3000/r/dialog"
       ],
       "files": [
         {
@@ -2822,17 +2819,19 @@
       "description": "date-range-picker",
       "dependencies": [
         "@heroicons/react",
-        "@internationalized/date",
         "react-aria-components",
         "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
-        "http://localhost:3000/r/primitive",
+        "http://localhost:3000/r/popover",
         "http://localhost:3000/r/date-field",
-        "http://localhost:3000/r/date-picker",
+        "http://localhost:3000/r/input",
+        "http://localhost:3000/r/primitive",
         "http://localhost:3000/r/field",
-        "http://localhost:3000/r/input"
+        "http://localhost:3000/r/use-mobile",
+        "http://localhost:3000/r/dialog",
+        "http://localhost:3000/r/range-calendar"
       ],
       "files": [
         {
@@ -3817,7 +3816,6 @@
       "dependencies": [
         "@heroicons/react",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
@@ -3845,7 +3843,6 @@
       "dependencies": [
         "@heroicons/react",
         "react-aria-components",
-        "cn",
         "tailwindcss-react-aria-components"
       ],
       "registryDependencies": [
@@ -12232,6 +12229,22 @@
           "path": "src/components/examples/collections/choicebox/choicebox-multiple-selection-example.tsx",
           "type": "registry:page",
           "target": "app/choicebox-multiple-selection-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "choicebox-single-selection-example",
+      "title": "Choicebox Single Selection",
+      "description": "choicebox-single-selection-example",
+      "registryDependencies": ["http://localhost:3000/r/choice-box"],
+      "files": [
+        {
+          "path": "src/components/examples/collections/choicebox/choicebox-single-selection-example.tsx",
+          "type": "registry:page",
+          "target": "app/choicebox-single-selection-example/page.tsx"
         }
       ],
       "type": "registry:page"

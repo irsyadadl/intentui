@@ -19,31 +19,43 @@ export const IconBrandVite = (props: React.ComponentProps<"svg">) => (
 export const frameworks = [
   {
     name: "Laravel PHP",
-    description: "A PHP framework for building web apps.",
+    description: "A full-stack foundation for modern web applications.",
     logo: BrandLaravelIcon,
     href: "/docs/getting-started/laravel",
   },
   {
+    name: "Laravel Rust",
+    description: "Laravel's approach to building apps with Rust.",
+    logo: BrandLaravelIcon,
+    href: "https://github.com/intentui/laravel-rust",
+  },
+  {
+    name: "Laravel Go",
+    description: "Laravel's approach to building apps with Go.",
+    logo: BrandLaravelIcon,
+    href: "https://github.com/intentui/laravel-go",
+  },
+  {
     name: "Next.js",
-    description: "A React framework for building web apps.",
+    description: "A full-stack React framework with server rendering.",
     logo: BrandNextjsIcon,
     href: "/docs/getting-started/nextjs",
   },
   {
     name: "TanStack Start",
-    description: "A type-safe start for React apps.",
+    description: "A full-stack React framework with type-safe routing.",
     logo: IconBrandTanstack,
     href: "/docs/getting-started/tanstack-start",
   },
   {
     name: "TanStack Router",
-    description: "A type-safe router for React apps.",
+    description: "Type-safe routing for modern React applications.",
     logo: IconBrandTanstack,
     href: "/docs/getting-started/tanstack-router",
   },
   {
     name: "Vite",
-    description: "A fast tool for building frontend apps.",
+    description: "A fast development experience for frontend projects.",
     logo: IconBrandVite,
     href: "/docs/getting-started/vite",
   },
@@ -52,9 +64,9 @@ export const frameworks = [
 export function FrameworkGuides() {
   return (
     <div className="lg:-mx-10 mt-6 not-typeset">
-      <ul className="grid grid-flow-col auto-cols-[85%] sm:auto-cols-[45%] lg:auto-cols-[23%] overflow-x-auto snap-x snap-mandatory gap-3 pb-4 scrollbar-none">
+      <ul className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-4 scrollbar-none">
         {frameworks.map((item) => (
-          <li key={item.name} className="snap-start">
+          <li key={item.name} className="w-[85%] shrink-0 snap-start sm:w-56">
             <a
               href={item.href}
               className="bg-muted/50 inset-ring inset-ring-page flex flex-col hover:bg-secondary rounded-md"
@@ -64,7 +76,7 @@ export function FrameworkGuides() {
               </div>
               <div className="border-t p-4 border-page sm:h-26">
                 <Strong>{item.name}</Strong>
-                <Text>{item.description}</Text>
+                <Text className="sm:text-[13px] text-[13px]">{item.description}</Text>
               </div>
             </a>
           </li>
