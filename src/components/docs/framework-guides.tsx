@@ -3,6 +3,7 @@
 import { BrandLaravelIcon } from "@/components/icons/brand-laravel-icon"
 import { BrandNextjsIcon } from "@/components/icons/brand-nextjs-icon"
 import { Strong, Text } from "@/components/ui/text"
+import { cn } from "cn"
 
 export const IconBrandTanstack = (props: React.ComponentProps<"svg">) => (
   <svg {...props} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
@@ -61,20 +62,24 @@ export const frameworks = [
   },
 ]
 
-export function FrameworkGuides() {
+export function FrameworkGuides({ className }: { className?: string }) {
   return (
-    <div className="lg:-mx-10 mt-6 not-typeset">
-      <ul className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-4 scrollbar-none">
+    <div className={cn("lg:-mx-6 mt-6 not-typeset", className)}>
+      <ul className="flex overflow-x-auto sm:scroll-fade-x sm:scroll-fade-24 snap-x snap-mandatory gap-3 pb-4 scrollbar-none">
         {frameworks.map((item) => (
-          <li key={item.name} className="w-[85%] shrink-0 snap-start sm:w-56">
+          <li
+            data-slot="list-framework-item"
+            key={item.name}
+            className="w-[85%] shrink-0 snap-start sm:w-56"
+          >
             <a
               href={item.href}
               className="bg-muted/50 inset-ring inset-ring-page flex flex-col hover:bg-secondary rounded-md"
             >
-              <div className="p-4 h-32 sm:h-40">
+              <div data-slot="list-framework-logo" className="p-4 h-40 sm:h-46">
                 <item.logo className="size-6" />
               </div>
-              <div className="border-t p-4 border-page sm:h-26">
+              <div className="border-t p-4 border-page h-26">
                 <Strong>{item.name}</Strong>
                 <Text className="sm:text-[13px] text-[13px]">{item.description}</Text>
               </div>
