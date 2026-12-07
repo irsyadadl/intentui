@@ -102,7 +102,7 @@ const choiceBoxItemStyles = tv({
       false: "cursor-default",
     },
     isHovered: {
-      true: "not-data-readonly:not-data-focus-visible:not-selected:inset-ring-muted-foreground/30",
+      true: "hover:bg-secondary/50 hover:text-secondary-foreground not-data-readonly:not-data-focus-visible:not-selected:inset-ring-muted-foreground/30",
     },
     isFocused: {
       true: "invalid:ring-danger-subtle-foreground/20 ring-3 ring-(--choice-box-ring) inset-ring-(--choice-box-active-ring)",

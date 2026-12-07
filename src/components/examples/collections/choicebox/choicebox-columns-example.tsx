@@ -4,15 +4,17 @@ import { ChoiceBox, ChoiceBoxItem } from "@/components/ui/choice-box"
 
 export default function ChoiceboxColumnsDemo() {
   return (
-    <ChoiceBox
-      aria-label="Select prices"
-      gap={2}
-      columns={2}
-      selectionMode="multiple"
-      items={prices}
-    >
-      {(item) => <ChoiceBoxItem textValue={item.label} {...item} />}
-    </ChoiceBox>
+    <div className="p-2">
+      <ChoiceBox
+        aria-label="Select prices"
+        gap={2}
+        columns={2}
+        selectionMode="multiple"
+        items={prices}
+      >
+        {(item) => <ChoiceBoxItem textValue={item.label} {...item} />}
+      </ChoiceBox>
+    </div>
   )
 }
 

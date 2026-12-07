@@ -2,7 +2,7 @@
 
 import { Tab, TabList, TabPanel, Tabs } from "@/components/ui/tabs"
 
-export default function TabsDemo() {
+export default function TabsExample() {
   return (
     <Tabs aria-label="Recipe App">
       <TabList>
