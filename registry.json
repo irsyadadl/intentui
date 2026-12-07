@@ -2312,6 +2312,30 @@
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "extends": "none",
+      "name": "calendar2",
+      "title": "calendar2",
+      "description": "calendar2",
+      "dependencies": [
+        "@heroicons/react",
+        "react-aria-components",
+        "cn",
+        "tailwindcss-react-aria-components"
+      ],
+      "registryDependencies": ["http://localhost:3000/r/button", "http://localhost:3000/r/select"],
+      "files": [
+        {
+          "path": "src/components/ui/calendar2.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "css": {
+        "@plugin \"tailwindcss-react-aria-components\"": {}
+      },
+      "type": "registry:ui"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
       "name": "card",
       "title": "card",
       "description": "card",
@@ -9447,7 +9471,7 @@
       "name": "date-range-picker-controlled-example",
       "title": "Date Range Picker Controlled",
       "description": "date-range-picker-controlled-example",
-      "dependencies": ["@internationalized/date", "@react-aria/i18n"],
+      "dependencies": ["@internationalized/date"],
       "registryDependencies": [
         "http://localhost:3000/r/date-range-picker",
         "http://localhost:3000/r/field",
@@ -9842,6 +9866,39 @@
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "extends": "none",
+      "name": "calendar-caption-layout-example",
+      "title": "Calendar Caption Layout",
+      "description": "calendar-caption-layout-example",
+      "registryDependencies": ["http://localhost:3000/r/calendar"],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-caption-layout-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-caption-layout-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "calendar-controlled-example",
+      "title": "Calendar Controlled",
+      "description": "calendar-controlled-example",
+      "dependencies": ["@internationalized/date", "react-aria"],
+      "registryDependencies": ["http://localhost:3000/r/calendar", "http://localhost:3000/r/text"],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-controlled-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-controlled-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
       "name": "calendar-example",
       "title": "Calendar",
       "description": "calendar-example",
@@ -9851,6 +9908,22 @@
           "path": "src/components/examples/date-and-time/calendar/calendar-example.tsx",
           "type": "registry:page",
           "target": "app/calendar-example/page.tsx"
+        }
+      ],
+      "type": "registry:page"
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "extends": "none",
+      "name": "calendar-multiple-example",
+      "title": "Calendar Multiple",
+      "description": "calendar-multiple-example",
+      "registryDependencies": ["http://localhost:3000/r/calendar"],
+      "files": [
+        {
+          "path": "src/components/examples/date-and-time/calendar/calendar-multiple-example.tsx",
+          "type": "registry:page",
+          "target": "app/calendar-multiple-example/page.tsx"
         }
       ],
       "type": "registry:page"
@@ -13715,6 +13788,7 @@
         "http://localhost:3000/r/ui/button",
         "http://localhost:3000/r/ui/button-group",
         "http://localhost:3000/r/ui/calendar",
+        "http://localhost:3000/r/ui/calendar2",
         "http://localhost:3000/r/ui/card",
         "http://localhost:3000/r/ui/carousel",
         "http://localhost:3000/r/ui/chart",

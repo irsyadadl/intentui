@@ -24,6 +24,19 @@ Install the dependencies, then copy the component source into your project.
 <SourceCode toShow='calendar'/>
 
 ## Examples
+### Multiple
+By default, the calendar supports single-date selection, but you can enable multiple-date selection.
+<How toUse="date-and-time/calendar/calendar-multiple-example" />
+
+### Caption Layout
+You can customize the calendar caption to display only the month and year labels instead of dropdowns. Set `captionLayout` to `label` (default: `dropdown`).
+<How toUse="date-and-time/calendar/calendar-caption-layout-example" />
+
+### Controlled
+You can also control the calendar's selected date programmatically by managing its value through state.
+<How toUse="date-and-time/calendar/calendar-controlled-example" />
+
+### Picker
 Check out the calendar in action in the [Date Picker](/docs/components/date-and-time/date-picker) and [Date Range Picker](/docs/components/date-and-time/date-range-picker) documentation.
 
 ## Component API
@@ -34,16 +47,11 @@ Check out the calendar in action in the [Date Picker](/docs/components/date-and-
   <ApiDescription>
     **Calendar** extends the React Aria Components [**`<Calendar>`**](https://react-aria.adobe.com/Calendar#api) component.
   </ApiDescription>
-  <ApiParameter name="className" type='string' />
-</ApiParameters>
-
-### CalendarHeader
-
-<ApiParameters>
-  <ApiDescription>
-    **CalendarHeader** extends the native **`<header>`** element.
-  </ApiDescription>
-  <ApiParameter name="className" type='string' />
+  <ApiParameter name="captionLayout" type='"label" | "dropdown"' defaultValue='dropdown' />
+  <ApiParameter name="headerFormat" type='Intl.DateTimeFormatOptions' />
+  <ApiReference>
+    Set `captionLayout` to `label` to show the current month and year as a heading instead of month and year dropdowns. Use `headerFormat` to customize how the month and year dropdown options are formatted.
+  </ApiReference>
 </ApiParameters>
 
 ### CalendarGridHeader

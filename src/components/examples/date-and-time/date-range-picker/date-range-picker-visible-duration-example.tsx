@@ -5,7 +5,11 @@ import { Label } from "@/components/ui/field"
 
 export default function DateRangePickerVisibleDurationDemo() {
   return (
-    <DateRangePicker visibleDuration={{ months: 3 }}>
+    <DateRangePicker
+      rangeCalendar={{
+        numberOfMonths: 2,
+      }}
+    >
       <Label>Event date</Label>
       <DateRangePickerTrigger />
     </DateRangePicker>

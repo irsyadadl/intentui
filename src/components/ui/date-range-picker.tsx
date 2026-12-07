@@ -46,7 +46,7 @@ export function DateRangePicker<T extends DateValue>({
             <Dialog aria-label="Date picker" closeButton={false}>
               <div
                 className={twJoin(
-                  "flex overflow-auto p-6",
+                  "flex  overflow-auto p-6",
                   (rangeCalendar?.numberOfMonths ?? 1) > 1 ? "justify-start" : "justify-center"
                 )}
               >
@@ -54,7 +54,13 @@ export function DateRangePicker<T extends DateValue>({
               </div>
             </Dialog>
           ) : (
-            <Popover placement={popover?.placement ?? "bottom"} className="p-2">
+            <Popover
+              placement={popover?.placement ?? "bottom"}
+              className={twJoin(
+                "min-w-0 w-fit *:data-[slot=popover-inner]:p-2",
+                (rangeCalendar?.numberOfMonths ?? 1) > 1 ? "max-w-150" : "max-w-xs"
+              )}
+            >
               <RangeCalendar {...rangeCalendar} />
             </Popover>
           )}

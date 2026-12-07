@@ -22,7 +22,7 @@ export function SheetExample() {
       <Button isCircle intent="outline">
         Sheet
       </Button>
-      <Sheet>
+      <Sheet position="left">
         {({ close }) => (
           <>
             <SheetHeader>
