@@ -60,16 +60,13 @@ export function Calendar<T extends DateValue, M extends CalendarSelectionMode = 
   )
 }
 
-export interface CalendarHeaderProps extends React.ComponentProps<"header"> {
-  captionLayout?: "label" | "dropdown"
-  headerFormat?: Intl.DateTimeFormatOptions
-}
 export function CalendarHeader({
   className,
   captionLayout = "dropdown",
   headerFormat,
   ...props
-}: CalendarHeaderProps) {
+}: React.ComponentProps<"header"> &
+  Pick<CalendarProps<DateValue>, "captionLayout" | "headerFormat">) {
   const { direction } = useLocale()
   return (
     <header

@@ -33,6 +33,14 @@ The range calender can be controlled by passing the `value` prop.
 The range calendar can be uncontrolled by passing the `defaultValue` prop.
 <How toUse="date-and-time/calendar/range-calendar-uncontrolled-example" />
 
+### Caption layout
+Set `captionLayout` to `label` to show the current month and year as a heading instead of dropdowns. The default is `dropdown`.
+
+### Header format
+Use `headerFormat` to customize the month and year labels shown in the dropdowns. It accepts `Intl.DateTimeFormatOptions`.
+
+### Number of months
+Set `numberOfMonths` to display multiple months side by side. The default is `1`.
 
 You can see the calendar in action within the [Date Picker](/docs/components/date-and-time/date-picker) and [Date Range Picker](/docs/components/date-and-time/date-range-picker) documentation.
 
@@ -45,11 +53,9 @@ You can see the calendar in action within the [Date Picker](/docs/components/dat
     **RangeCalendar** extends the React Aria Components [**`<RangeCalendar>`**](https://react-aria.adobe.com/RangeCalendar#api) component.
   </ApiDescription>
   <ApiParameter name="className" type='string' />
-  <ApiParameter
-    name="visibleDuration"
-    type='RangeCalendarProps<T>["visibleDuration"]'
-    defaultValue='{ months: 1 }'
-  />
+  <ApiParameter name="numberOfMonths" type='number' defaultValue='1' />
+  <ApiParameter name="captionLayout" type='"label" | "dropdown"' defaultValue='dropdown' />
+  <ApiParameter name="headerFormat" type='Intl.DateTimeFormatOptions' />
   <ApiReference>
     See the [React Aria](https://react-aria.adobe.com/RangeCalendar#api) for the full API reference.
   </ApiReference>

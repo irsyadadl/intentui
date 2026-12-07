@@ -47,16 +47,11 @@ Check out the calendar in action in the [Date Picker](/docs/components/date-and-
   <ApiDescription>
     **Calendar** extends the React Aria Components [**`<Calendar>`**](https://react-aria.adobe.com/Calendar#api) component.
   </ApiDescription>
-  <ApiParameter name="className" type='string' />
-</ApiParameters>
-
-### CalendarHeader
-
-<ApiParameters>
-  <ApiDescription>
-    **CalendarHeader** extends the native **`<header>`** element.
-  </ApiDescription>
-  <ApiParameter name="className" type='string' />
+  <ApiParameter name="captionLayout" type='"label" | "dropdown"' defaultValue='dropdown' />
+  <ApiParameter name="headerFormat" type='Intl.DateTimeFormatOptions' />
+  <ApiReference>
+    Set `captionLayout` to `label` to show the current month and year as a heading instead of month and year dropdowns. Use `headerFormat` to customize how the month and year dropdown options are formatted.
+  </ApiReference>
 </ApiParameters>
 
 ### CalendarGridHeader
