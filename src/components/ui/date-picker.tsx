@@ -47,7 +47,11 @@ export function DatePicker<T extends DateValue>({
               </div>
             </Dialog>
           ) : (
-            <Popover placement={popover?.placement ?? "bottom"} className="p-2" {...popover}>
+            <Popover
+              placement={popover?.placement ?? "bottom"}
+              className="*:data-[slot=popover-inner]:p-2"
+              {...popover}
+            >
               <Calendar {...calendar} />
             </Popover>
           )}
