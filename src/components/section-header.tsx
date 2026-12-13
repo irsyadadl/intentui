@@ -21,8 +21,8 @@ export function SectionTitle({ className, level = 2, ...props }: SectionTitlePro
       {...props}
       className={cn(
         "font-medium tracking-tighter text-balance",
-        level === 2 && "max-w-lg text-3xl/10",
-        level === 3 && "text-2xl/8",
+        level === 2 && "max-w-lg text-2xl/9",
+        level === 3 && "text-xl/7",
         className
       )}
     />

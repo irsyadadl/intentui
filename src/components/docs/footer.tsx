@@ -9,7 +9,7 @@ import { frameworks } from "@/components/docs/framework-guides"
 
 export function Footer() {
   return (
-    <footer className="border-page border-t bg-background text-foreground">
+    <footer className="border-page border-t dark:bg-zinc-950 text-foreground">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>

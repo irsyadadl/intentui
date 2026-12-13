@@ -4,7 +4,7 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/outline"
 import { PageContainer } from "@/components/page-container"
 import { Link } from "@/components/ui/link"
 import { Strong, Text } from "@/components/ui/text"
-import { SectionDescription, SectionHeader, SectionTitle } from "@/components/section-header"
+import { SectionHeader, SectionTitle } from "@/components/section-header"
 
 export function Cta() {
   return (
@@ -12,11 +12,9 @@ export function Cta() {
       <div className="border-page border-y">
         <PageContainer>
           <SectionHeader className="bg-background">
-            <SectionTitle>Ready to get started?</SectionTitle>
-            <SectionDescription>
-              Explore the core essentials to help you install, build, and start customizing your
-              project with Intent UI in just a few steps.
-            </SectionDescription>
+            <SectionTitle className="mt-12">
+              Everything you need to get up and running with Intent UI.
+            </SectionTitle>
           </SectionHeader>
         </PageContainer>
       </div>

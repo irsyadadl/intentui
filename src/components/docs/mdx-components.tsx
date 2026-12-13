@@ -77,13 +77,25 @@ export const mdxComponents = {
   McpTabs,
   How: DocHow,
   h2: (props: React.ComponentProps<"h2">) => (
-    <Heading {...props} as="h2" className={cn("text-xl", props.className)} />
+    <Heading
+      {...props}
+      as="h2"
+      className={cn("text-xl tracking-tight font-medium", props.className)}
+    />
   ),
   h3: (props: React.ComponentProps<"h3">) => (
-    <Heading {...props} as="h3" className={cn("text-lg", props.className)} />
+    <Heading
+      {...props}
+      as="h3"
+      className={cn("text-lg tracking-tight font-medium", props.className)}
+    />
   ),
   h4: (props: React.ComponentProps<"h4">) => (
-    <Heading {...props} as="h4" className={cn("text-base", props.className)} />
+    <Heading
+      {...props}
+      as="h4"
+      className={cn("text-base tracking-tight font-medium", props.className)}
+    />
   ),
   // a: ({ className, ...props }: React.ComponentProps<'a'>) => {
   //   const isHeadingAnchor =

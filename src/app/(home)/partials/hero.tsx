@@ -6,46 +6,49 @@ import { buttonStyles } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
 import { app } from "@/config/app"
 import { tissueButton } from "@/lib/utils"
-import { Badge } from "@/components/ui/badge"
 
 export function Hero() {
   return (
-    <PageContainer>
-      <div className="border-page py-6 sm:border-x sm:p-6 sm:py-24 bg-background">
-        <div className="text-left">
-          <Link href="/progress-list" className="group">
-            <Badge>New component: Progress list</Badge>
-          </Link>
-          <h1 className="mt-4 mb-4 pb-1 font-medium text-3xl text-foreground tracking-tight lg:mb-6 lg:text-7xl/20">
-            Accessible react components to copy, customize, and make your own.
-          </h1>
-          <p className="block max-w-2xl text-base text-muted-foreground leading-relaxed md:leading-relaxed lg:text-xl [&_strong]:font-normal [&_strong]:text-foreground">
-            <strong className="text-white">{app.name}</strong> is a set of accessible React
-            components built with <strong className="text-foreground">React aria components</strong>
-            , designed for fast copy and paste customization, and styled with{" "}
-            <strong className="text-foreground">Tailwind CSS</strong>.
-          </p>
-        </div>
+    <div className="relative isolate overflow-hidden border-page border-b">
+      <PageContainer>
+        <div className="border-page sm:border-x pb-16 sm:px-6 sm:pb-24 pt-36 sm:pt-52 bg-background">
+          <div className="text-left">
+            <h1 className="mt-4 mb-4 max-w-xl pb-1 font-medium text-4xl/12 text-foreground tracking-tight lg:mb-6">
+              Accessible react components to copy, customize, and make your own.
+            </h1>
+            <div className="max-w-2xl space-y-4 text-base text-muted-foreground leading-relaxed md:leading-relaxed lg:text-base [&_strong]:font-normal [&_strong]:text-foreground">
+              <p>
+                <strong>{app.name}</strong> is a collection of accessible React components built
+                with <strong>React Aria Components</strong> and styled with{" "}
+                <strong>Tailwind CSS</strong>.
+              </p>
+              <p>
+                Copy and paste components directly into your project, customize them to fit your
+                design, and make them entirely your own.
+              </p>
+            </div>
+          </div>
 
-        <div className="mt-6 flex items-center gap-x-2">
-          <Link className={tissueButton} href="/docs/getting-started/installation">
-            <BookOpenIcon />
-            Get started
-          </Link>
-          <Link
-            className={buttonStyles({
-              size: "lg",
-              isCircle: true,
-              intent: "outline",
-              className: "shadow-none",
-            })}
-            href="/components"
-          >
-            <CubeIcon />
-            Components
-          </Link>
+          <div className="mt-6 flex items-center gap-x-2">
+            <Link className={tissueButton} href="/docs/getting-started/installation">
+              <BookOpenIcon />
+              Get started
+            </Link>
+            <Link
+              className={buttonStyles({
+                size: "lg",
+                isCircle: true,
+                intent: "outline",
+                className: "shadow-none",
+              })}
+              href="/components"
+            >
+              <CubeIcon />
+              Components
+            </Link>
+          </div>
         </div>
-      </div>
-    </PageContainer>
+      </PageContainer>
+    </div>
   )
 }

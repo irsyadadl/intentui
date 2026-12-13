@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon } from "@heroicons/react/20/solid"
 import { usePathname } from "next/navigation"
 import { twJoin } from "cn"
-import { Header, HeaderDescription, HeaderInner, HeaderTitle } from "@/components/header"
+import { Header, HeaderInner, HeaderTitle } from "@/components/header"
 import { PageContainer } from "@/components/page-container"
 import { Link, type LinkProps } from "@/components/ui/link"
 import { tissueButton } from "@/lib/utils"
@@ -13,11 +13,9 @@ export function BlocksHeader() {
     <div>
       <Header>
         <HeaderInner>
-          <HeaderTitle>Blocks</HeaderTitle>
-          <HeaderDescription className="mb-6">
-            Clean and modern blocks you can copy and paste into your apps, compatible with any React
-            framework, open source and free forever
-          </HeaderDescription>
+          <HeaderTitle className="mb-12">
+            Clean and modern blocks you can copy and paste into your apps.
+          </HeaderTitle>
 
           <Link
             href="https://design.intentui.com?utm_source=intentui.com&utm_medium=referral&utm_campaign=blocks"

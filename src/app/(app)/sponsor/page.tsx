@@ -1,6 +1,6 @@
 import { SponsorPlan } from "@/app/(app)/sponsor/sponsor-plan"
 import { DesignIntentui } from "@/app/(home)/partials/design-intentui"
-import { Header, HeaderDescription, HeaderInner, HeaderTitle } from "@/components/header"
+import { Header, HeaderInner, HeaderTitle } from "@/components/header"
 import { JsonLd } from "@/components/json-ld"
 import { app } from "@/config/app"
 import { createMetadata } from "@/lib/metadata"
@@ -38,11 +38,7 @@ export default function Page() {
       <JsonLd data={jsonLd} />
       <Header>
         <HeaderInner>
-          <HeaderTitle>Keep Intent UI moving forward</HeaderTitle>
-          <HeaderDescription>
-            Your support helps fund new components, better examples, stronger documentation, and the
-            ongoing work behind Intent UI.
-          </HeaderDescription>
+          <HeaderTitle>Building the future of Intent UI, together.</HeaderTitle>
         </HeaderInner>
       </Header>
       <div className="border-t border-page">

@@ -4,7 +4,7 @@ import { PageContainer } from "@/components/page-container"
 import { Link } from "@/components/ui/link"
 import menus from "@/components-search.json"
 import type { Component } from "@/types/search"
-import { SectionDescription, SectionHeader, SectionTitle } from "@/components/section-header"
+import { SectionHeader, SectionTitle } from "@/components/section-header"
 
 const components = menus[3] as Component
 export function Components() {
@@ -13,11 +13,9 @@ export function Components() {
       <div className="border-page border-b">
         <PageContainer>
           <SectionHeader className="bg-background">
-            <SectionTitle>Components</SectionTitle>
-            <SectionDescription>
-              Browse a complete set of UI components, built for flexibility and ready to drop into
-              your project.
-            </SectionDescription>
+            <SectionTitle className="mt-12">
+              Explore a complete collection of components for every part of your interface.
+            </SectionTitle>
           </SectionHeader>
         </PageContainer>
       </div>
