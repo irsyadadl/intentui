@@ -36,7 +36,7 @@ export function CheckboxField({ className, ...props }: CheckboxFieldProps) {
       {...props}
       className={cx(
         "grid grid-cols-[1.125rem_1fr] gap-x-3 gap-y-1 sm:grid-cols-[1rem_1fr]",
-        "*:data-[slot=control]:col-start-1 *:data-[slot=control]:row-start-1 *:data-[slot=control]:mt-0.75 sm:*:data-[slot=control]:mt-1",
+        "*:data-[slot=control]:col-start-1 *:data-[slot=control]:row-start-1",
         "*:[[slot=errorMessage]]:col-span-full",
         "**:data-[slot=control-label]:col-start-2 **:data-[slot=control-label]:row-start-1",
         "*:[[slot=description]]:col-start-2 *:[[slot=description]]:row-start-2",

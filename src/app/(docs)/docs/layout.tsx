@@ -5,7 +5,7 @@ import { Navigation } from "@/components/navigation"
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div>
+    <div className="[--docs-nav-height:53px] lg:[--docs-nav-height:61px]">
       <Navigation />
       <PageContainer>
         <div className="relative flex w-full flex-auto justify-center border-page xl:border-x">
