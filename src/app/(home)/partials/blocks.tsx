@@ -10,7 +10,7 @@ import SheetDemo from "@/components/examples/overlays/sheet/sheet-example"
 import TooltipDemo from "@/components/examples/overlays/tooltip/tooltip-example"
 import { PageContainer } from "@/components/page-container"
 import { Link } from "@/components/ui/link"
-import { SectionDescription, SectionHeader, SectionTitle } from "@/components/section-header"
+import { SectionHeader, SectionTitle } from "@/components/section-header"
 
 export function Blocks() {
   return (
@@ -18,16 +18,14 @@ export function Blocks() {
       <div className="border-page border-b">
         <PageContainer>
           <SectionHeader>
-            <SectionTitle>Overlays</SectionTitle>
-            <SectionDescription>
-              Used to display actions, details, or prompts without navigating away from the current
-              page.
-            </SectionDescription>
+            <SectionTitle className="mt-12">
+              Display actions, details, and prompts without leaving the current page.
+            </SectionTitle>
           </SectionHeader>
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="grid grid-cols-2 gap-px border-page border-x bg-page *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px border-page/50 border-x bg-page *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Center>
               <DialogDemo />
@@ -54,11 +52,9 @@ export function Blocks() {
       <div className="-mx-px border-page border-x border-y">
         <PageContainer>
           <SectionHeader>
-            <SectionTitle>Control</SectionTitle>
-            <SectionDescription>
-              Explore how users can select one, many, or toggle options using checkboxes, radios,
-              and switches.
-            </SectionDescription>
+            <SectionTitle className="mt-12">
+              Give users control over choices and preferences.
+            </SectionTitle>
           </SectionHeader>
         </PageContainer>
       </div>
@@ -84,7 +80,7 @@ export function Blocks() {
         >
           <PageContainer className="w-full">
             <div className="border-page border-x p-6 text-center group-hover:bg-muted/50">
-              Show More
+              Show more
             </div>
           </PageContainer>
         </Link>

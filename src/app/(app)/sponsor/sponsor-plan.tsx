@@ -31,11 +31,11 @@ const companyPlans = plans.filter((i) => i.type !== "individual")
 
 export function SponsorPlan() {
   return (
-    <div className="-mb-px [--border:var(--color-muted-foreground)]/18 [--gutter:--spacing(6)]">
+    <div className="-mb-px [--border:var(--color-page)] [--gutter:--spacing(6)]">
       <div className="border-y border-page">
         <div className="border-b border-page">
           <PageContainer>
-            <div className="border-x border-muted-foreground/30 bg-background p-(--gutter)">
+            <div className="border-x border-page bg-background p-(--gutter)">
               <h3 className="font-semibold text-2xl text-foreground tracking-tight">Individual</h3>
             </div>
           </PageContainer>
@@ -67,7 +67,7 @@ export function SponsorPlan() {
       </div>
 
       <PageContainer>
-        <div className="border-x border-muted-foreground/30 bg-background p-(--gutter)">
+        <div className="border-x border-page bg-background p-(--gutter)">
           <h3 className="mt-6 sm:mt-12 font-semibold text-2xl text-foreground tracking-tight">
             Company
           </h3>

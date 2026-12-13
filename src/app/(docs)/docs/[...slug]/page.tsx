@@ -142,7 +142,7 @@ export default async function Page(props: DocPageProps) {
     <div className="flex w-full items-start">
       <JsonLd data={jsonLd} />
       {/* Center */}
-      <div className="w-full min-w-0 border-page py-8 sm:pb-24 sm:pt-10 xl:border-x">
+      <div className="w-full min-w-0 border-page py-8 sm:pb-24 sm:pt-14 xl:border-x">
         <div className="mx-auto xl:max-w-3xl sm:px-6">
           <div className="mb-3 flex flex-col justify-between sm:flex-row gap-6 sm:items-center sm:mb-12">
             <h1 className="flex-1 font-normal text-3xl tracking-tight">{doc.title}</h1>
@@ -153,7 +153,7 @@ export default async function Page(props: DocPageProps) {
               <OpenIn page={pageText} url={page.url} />
             </div>
           </div>
-          <div className="typeset typeset-docs">
+          <div className="typeset typeset-docs sm:[&_:is(h2,h3,h4)[id]]:scroll-mt-[calc(var(--docs-nav-height)+--spacing(14))]">
             <MDX components={mdxComponents} />
           </div>
 
@@ -164,7 +164,7 @@ export default async function Page(props: DocPageProps) {
       </div>
 
       {/* Right side */}
-      <div className="sticky top-16 hidden flex-1 flex-col xl:flex">
+      <div className="sticky top-(--docs-nav-height) hidden flex-1 flex-col xl:flex">
         <Toc items={page.data.toc} />
         <Ads />
       </div>

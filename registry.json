@@ -7624,10 +7624,7 @@
       "name": "pagination-example",
       "title": "Pagination",
       "description": "pagination-example",
-      "registryDependencies": [
-        "http://localhost:3000/r/container",
-        "http://localhost:3000/r/pagination"
-      ],
+      "registryDependencies": ["http://localhost:3000/r/pagination"],
       "files": [
         {
           "path": "src/components/examples/navigation/pagination/pagination-example.tsx",

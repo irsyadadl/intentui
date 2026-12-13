@@ -1,10 +1,16 @@
 import type { Metadata } from "next"
-import { ListComponents } from "@/app/(app)/components/(partials)/list-components"
 import { DesignIntentui } from "@/app/(home)/partials/design-intentui"
 import { JsonLd } from "@/components/json-ld"
-import menus from "@/components-search.json"
 import { app } from "@/config/app"
 import { createMetadata } from "@/lib/metadata"
+import { Header, HeaderInner, HeaderTitle } from "@/components/header"
+import { PageContainer } from "@/components/page-container"
+import Link from "next/link"
+import menus from "@/components-search.json"
+
+const listComponents = menus[3]?.children.flatMap((section) =>
+  "children" in section ? section.children : []
+)
 
 export const metadata: Metadata = createMetadata({
   title: "Components",
@@ -60,7 +66,29 @@ export default function Page() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <ListComponents />
+      <Header>
+        <HeaderInner>
+          <HeaderTitle>Explore the entire collection of 90+ components.</HeaderTitle>
+        </HeaderInner>
+      </Header>
+
+      <div className="border-page border-t">
+        <PageContainer>
+          <ul
+            aria-label="Components"
+            className="grid border-page/50 grid-cols-2 gap-px border-x bg-page lg:grid-cols-6"
+          >
+            {listComponents?.map(({ slug, title }) => (
+              <li key={slug} className="bg-background hover:bg-muted">
+                <Link href={slug} className="block font-medium sm:text-sm py-4 px-6">
+                  {title}
+                </Link>
+              </li>
+            ))}
+            <li aria-hidden="true" className="hidden bg-background xl:col-span-3 xl:block" />
+          </ul>
+        </PageContainer>
+      </div>
       <DesignIntentui />
     </>
   )

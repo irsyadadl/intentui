@@ -12,25 +12,27 @@ export function OtherResources() {
       <div className="border-page border-y">
         <PageContainer>
           <SectionHeader className="bg-background">
-            <SectionTitle>More than just components.</SectionTitle>
-            <SectionDescription>
-              Take your projects further with ready-made blocks, templates, and a fully open-source
-              editor. Everything you need to build more with Intent UI.
-            </SectionDescription>
+            <SectionTitle className="mt-12">
+              Go beyond individual components with tools and resources to build complete
+              applications.
+            </SectionTitle>
           </SectionHeader>
         </PageContainer>
       </div>
-      <PageContainer>
-        <div className="grid grid-cols-1 lg:grid-cols-2 border-page border-x p-2 gap-2 bg-muted">
-          <div className="p-6 sm:p-10 flex rounded-2xl bg-background border-page border flex-col gap-y-1.5">
-            <SectionTitle level={3}>
-              Launch faster with ready-made blocks and templates
-            </SectionTitle>
-            <SectionDescription className="max-w-none">
-              Build modern web apps faster with 1000+ resources across components, blocks, patterns,
-              templates, and starter kits.
-            </SectionDescription>
-            <div className="flex gap-x-2 mt-6">
+      <PageContainer className="px-0">
+        <div className="grid *:py-6 *:px-6 gap-px bg-page *:bg-background grid-cols-1 lg:grid-cols-2 border-page/50 lg:border-x">
+          <div className="flex flex-col">
+            <div className="flex-1">
+              <SectionTitle className="max-w-sm" level={3}>
+                Build faster with ready-made resources
+              </SectionTitle>
+              <SectionDescription className="mt-4">
+                Explore over 1,000 ready-to-use resources, including components, blocks, patterns,
+                templates, and starter kits. Find the right starting point for your project and make
+                it your own.
+              </SectionDescription>
+            </div>
+            <div className="flex gap-x-2 mt-16">
               <Link
                 className={tissueButton}
                 href="https://design.intentui.com/blocks?utm_source=intentui.com&utm_medium=referral&utm_campaign=cta"
@@ -49,13 +51,18 @@ export function OtherResources() {
               </Link>
             </div>
           </div>
-          <div className="p-6 sm:p-10 flex rounded-2xl bg-background border-page border flex-col gap-y-1.5">
-            <SectionTitle level={3}>Meet Intent UI Editor</SectionTitle>
-            <SectionDescription className="max-w-none">
-              A fully open-source rich text editor powered by Lexical. Install it with a single
-              command, customize it to fit your needs, and start building.
-            </SectionDescription>
-            <div className="flex gap-x-2 mt-6">
+          <div className="flex flex-col">
+            <div className="flex-1">
+              <SectionTitle className="max-w-sm" level={3}>
+                Build better rich text experiences
+              </SectionTitle>
+              <SectionDescription className="mt-4">
+                A fully open-source rich text editor built on Lexical. Install it with a single
+                command, customize every detail, and bring a seamless editing experience to your
+                application.
+              </SectionDescription>
+            </div>
+            <div className="flex gap-x-2 mt-16">
               <Link href="/editor" target="_blank" className={tissueButton}>
                 Get started
               </Link>

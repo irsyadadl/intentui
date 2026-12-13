@@ -1,5 +1,29 @@
 [
   {
+    "name": "Checkbox",
+    "component": "checkbox.tsx",
+    "url": "/checkbox",
+    "type": "component",
+    "category": "forms",
+    "kind": "improvement",
+    "description": null,
+    "additions": 1,
+    "deletions": 1,
+    "date": "2026-12-13"
+  },
+  {
+    "name": "Radio",
+    "component": "radio.tsx",
+    "url": "/radio",
+    "type": "component",
+    "category": "unknown",
+    "kind": "improvement",
+    "description": null,
+    "additions": 6,
+    "deletions": 3,
+    "date": "2026-12-13"
+  },
+  {
     "name": "Calendar caption layout example",
     "component": "calendar-caption-layout-example.tsx",
     "url": "/calendar",

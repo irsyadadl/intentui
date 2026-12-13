@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/page-container"
 import { app } from "@/config/app"
 import { createMetadata } from "@/lib/metadata"
 import { Showcases } from "@/app/(app)/showcase/showcases"
-import { Header, HeaderDescription, HeaderInner, HeaderTitle } from "@/components/header"
+import { Header, HeaderInner, HeaderTitle } from "@/components/header"
 import { Cta } from "@/app/(app)/showcase/cta"
 import { DesignIntentui } from "@/app/(home)/partials/design-intentui"
 
@@ -39,11 +39,7 @@ export default async function Page() {
       <JsonLd data={jsonLd} />
       <Header className="border-page border-b">
         <HeaderInner>
-          <HeaderTitle>See what’s built with Intent UI</HeaderTitle>
-          <HeaderDescription>
-            See how developers are using Intent UI to build real products, websites, and
-            applications.
-          </HeaderDescription>
+          <HeaderTitle>Discover what the community is building.</HeaderTitle>
         </HeaderInner>
       </Header>
       <PageContainer>

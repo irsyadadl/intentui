@@ -32,7 +32,7 @@ export function RadioField({ className, ...props }: RadioFieldProps) {
       {...props}
       className={cx(
         "grid grid-cols-[1.125rem_1fr] gap-x-3 gap-y-1 sm:grid-cols-[1rem_1fr]",
-        "*:data-[slot=control]:col-start-1 *:data-[slot=control]:row-start-1 *:data-[slot=control]:mt-0.75 sm:*:data-[slot=control]:mt-1",
+        "*:data-[slot=control]:col-start-1 *:data-[slot=control]:row-start-1",
         "**:data-[slot=control-label]:col-start-2 **:data-[slot=control-label]:row-start-1",
         "*:[[slot=description]]:col-start-2 *:[[slot=description]]:row-start-2",
         "has-[[slot=description]]:**:data-[slot=control-label]:font-medium",
@@ -47,7 +47,10 @@ export function Radio({ className, children, ...props }: RadioButtonProps) {
   return (
     <RadioButton
       data-slot="control"
-      className={cx("group col-span-full inline-flex gap-x-3 focus:outline-hidden", className)}
+      className={cx(
+        "group col-span-full inline-flex items-center gap-x-3 focus:outline-hidden",
+        className
+      )}
       {...props}
     >
       {composeRenderProps(children, (children, { isSelected, isInvalid }) => {
@@ -56,7 +59,7 @@ export function Radio({ className, children, ...props }: RadioButtonProps) {
             <span
               data-slot="indicator"
               className={cn([
-                "relative col-start-1 row-start-1 mt-0.75 sm:mt-1 inset-ring inset-ring-input isolate flex size-4.5 shrink-0 items-center justify-center rounded-full bg-(--control-background,transparent) text-background transition before:absolute before:inset-auto before:size-2 before:shrink-0 before:rounded-full before:content-[''] hover:before:bg-muted-foreground/20 sm:size-4 sm:before:size-1.7",
+                "relative col-start-1 row-start-1 inset-ring inset-ring-input isolate flex size-4.5 shrink-0 items-center justify-center rounded-full bg-(--control-background,transparent) text-background transition before:absolute before:inset-auto before:size-2 before:shrink-0 before:rounded-full before:content-[''] hover:before:bg-muted-foreground/20 sm:size-4 sm:before:size-1.7",
                 "in-disabled:bg-muted",
                 "group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background",
                 isSelected && [

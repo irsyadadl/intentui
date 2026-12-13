@@ -15,7 +15,7 @@ const tocStyles = tv({
     context: {
       docs: {
         root: "w-72",
-        nav: "h-[calc(100vh-22rem)]",
+        nav: "h-[calc(100vh-22rem)] sm:pt-14",
       },
       blog: {
         root: "w-86 shrink-0",

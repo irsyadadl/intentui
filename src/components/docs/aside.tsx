@@ -55,13 +55,13 @@ export function Aside({
   return (
     <div
       className={cn(
-        "sticky h-screen w-full [--gap:--spacing(6)] sm:top-[53px] sm:h-[calc(100dvh-53px)] sm:w-64 sm:[--gap:--spacing(8)]",
+        "sticky h-screen w-full [--gap:--spacing(6)] sm:top-(--docs-nav-height) sm:h-[calc(100dvh-var(--docs-nav-height))] sm:w-64 sm:[--gap:--spacing(8)]",
         className
       )}
     >
       <div
         data-docs-sidebar-scroll
-        className="flex **:data-[slot=section]:px-4 flex-col gap-y-(--gap) h-full py-10 scrollbar-thin scroll-fade-y overflow-y-auto"
+        className="flex **:data-[slot=section]:px-4 flex-col gap-y-(--gap) h-full py-10 sm:pt-14 scrollbar-thin scroll-fade-y overflow-y-auto"
       >
         <ul className="px-4 space-y-2 sm:*:text-sm/6">
           {children}
