@@ -80,7 +80,7 @@ export function Blocks() {
         >
           <PageContainer className="w-full">
             <div className="border-page border-x p-6 text-center group-hover:bg-muted/50">
-              Show More
+              Show more
             </div>
           </PageContainer>
         </Link>

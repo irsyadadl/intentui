@@ -1,6 +1,5 @@
 "use client"
 
-import { BookOpenIcon, CubeIcon } from "@heroicons/react/24/outline"
 import { PageContainer } from "@/components/page-container"
 import { buttonStyles } from "@/components/ui/button"
 import { Link } from "@/components/ui/link"
@@ -29,9 +28,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-center gap-x-2">
+          <div className="mt-12 flex items-center gap-x-2">
             <Link className={tissueButton} href="/docs/getting-started/installation">
-              <BookOpenIcon />
               Get started
             </Link>
             <Link
@@ -43,8 +41,7 @@ export function Hero() {
               })}
               href="/components"
             >
-              <CubeIcon />
-              Components
+              Design.
             </Link>
           </div>
         </div>
