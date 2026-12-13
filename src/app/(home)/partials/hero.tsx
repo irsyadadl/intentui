@@ -39,7 +39,7 @@ export function Hero() {
                 intent: "outline",
                 className: "shadow-none",
               })}
-              href="/components"
+              href="https://design.intentui.com/?utm_source=intentui.com&utm_medium=referral&utm_campaign=homepage&utm_content=hero"
             >
               Design.
             </Link>
