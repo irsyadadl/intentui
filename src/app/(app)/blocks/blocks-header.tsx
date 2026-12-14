@@ -28,7 +28,7 @@ export function BlocksHeader() {
       </Header>
       <div className="border-page border-y bg-overlay">
         <PageContainer>
-          <div className="flex items-center justify-center gap-x-2 sm:justify-start sm:border-x sm:px-4">
+          <div className="flex flex-wrap items-center justify-center min-[384px]:gap-x-2 sm:justify-start sm:border-x sm:px-4">
             <NavLink href="/blocks">Featured</NavLink>
             <NavLink href="/blocks/sidebar">Sidebar</NavLink>
             <NavLink href="/blocks/navbar">Navbar</NavLink>
@@ -46,7 +46,7 @@ function NavLink(props: LinkProps) {
   return (
     <Link
       className={twJoin(
-        "inline-flex items-center gap-x-2.5 px-2 py-3 text-sm/6 *:data-[slot=icon]:size-4 *:data-[slot=icon]:shrink-0",
+        "inline-flex items-center gap-x-2.5 px-1 py-3 min-[384px]:px-2 text-sm/6 *:data-[slot=icon]:size-4 *:data-[slot=icon]:shrink-0",
         "text-muted-foreground hover:text-foreground",
         pathname === props.href ? "text-foreground" : "text-muted-foreground"
       )}
