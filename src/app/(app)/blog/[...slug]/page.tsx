@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { blog } from "#site/content"
+import { blog } from "@/lib/source"
 import type { DocPageProps } from "@/app/(docs)/docs/[...slug]/page"
 import { JsonLd } from "@/components/json-ld"
 import { mdxComponents } from "@/components/docs/mdx-components"
@@ -13,7 +13,7 @@ import { Header, HeaderDescription, HeaderInner, HeaderTitle } from "@/component
 
 export default async function Page(props: DocPageProps) {
   const { slug } = await props.params
-  const article = blog.find((i) => i.info.path.replace(".mdx", "") === slug[0])
+  const article = blog.entries.find((i) => i.info.path.replace(".mdx", "") === slug[0])
 
   if (!article) {
     notFound()
@@ -94,7 +94,7 @@ export default async function Page(props: DocPageProps) {
 
 export async function generateMetadata(props: DocPageProps): Promise<Metadata> {
   const { slug } = await props.params
-  const article = blog.find((i) => i.info.path.replace(".mdx", "") === slug[0])
+  const article = blog.entries.find((i) => i.info.path.replace(".mdx", "") === slug[0])
 
   if (!article) {
     return {}

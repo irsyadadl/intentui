@@ -21,8 +21,7 @@
     "paths": {
       "@/test/*": ["./tests/*"],
       "@/*": ["./src/*"],
-      "content-collections": ["./.content-collections/generated"],
-      "#site/content": ["./.source/server"]
+      "content-collections": ["./.content-collections/generated"]
     }
   },
   "include": [

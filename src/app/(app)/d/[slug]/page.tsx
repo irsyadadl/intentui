@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation"
-import { docs } from "#site/content"
+import { docs } from "@/lib/source"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -8,7 +8,7 @@ interface PageProps {
 export default async function Page(props: PageProps) {
   const params = await props.params
 
-  const originalUrl = docs
+  const originalUrl = docs.docs
     .map((i) => i.info.path)
     .find((i) => i?.split("/").at(-1)?.split(".")[0] === params.slug)
     ?.replace(".mdx", "")
