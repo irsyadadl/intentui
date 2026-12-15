@@ -1,21 +1,26 @@
 "use client"
 
+import { Collection } from "react-aria-components/Collection"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectSection,
+  SelectSectionHeader,
   SelectTrigger,
 } from "@/components/ui/select"
 
 export default function SelectSectionDemo() {
   return (
-    <Select defaultValue={1} aria-label="Countries" placeholder="Select a country">
+    <Select aria-label="Countries" placeholder="Select a country">
       <SelectTrigger />
       <SelectContent items={countries}>
         {(country) => (
-          <SelectSection title={country.name} items={country.cities}>
-            {(city) => <SelectItem textValue={city.name}>{city.name}</SelectItem>}
+          <SelectSection id={country.id}>
+            <SelectSectionHeader>{country.name}</SelectSectionHeader>
+            <Collection items={country.cities}>
+              {(city) => <SelectItem textValue={city.name}>{city.name}</SelectItem>}
+            </Collection>
           </SelectSection>
         )}
       </SelectContent>

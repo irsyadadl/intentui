@@ -18,6 +18,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
   CommandMenuShortcut,
 } from "@/components/ui/command-menu"
 
@@ -31,7 +32,8 @@ export default function CommandMenuDemo() {
       <CommandMenu isOpen={isOpen} onOpenChange={setIsOpen}>
         <CommandMenuSearch placeholder="Quick search..." />
         <CommandMenuList>
-          <CommandMenuSection label="Pages">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Pages</CommandMenuSectionHeader>
             <CommandMenuItem textValue="Home" href="#">
               <HomeIcon />
               <CommandMenuLabel>Home</CommandMenuLabel>
@@ -46,7 +48,8 @@ export default function CommandMenuDemo() {
               <CommandMenuLabel>Components</CommandMenuLabel>
             </CommandMenuItem>
           </CommandMenuSection>
-          <CommandMenuSection label="Dashboard">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Dashboard</CommandMenuSectionHeader>
             <CommandMenuItem textValue="billing" href="#">
               <CreditCardIcon />
               <CommandMenuLabel>Billing</CommandMenuLabel>
@@ -61,7 +64,8 @@ export default function CommandMenuDemo() {
               <CommandMenuLabel>Security</CommandMenuLabel>
             </CommandMenuItem>
           </CommandMenuSection>
-          <CommandMenuSection label="Team">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Team</CommandMenuSectionHeader>
             {users.map((user) => (
               <CommandMenuItem textValue={user.name} key={user.id}>
                 <Avatar src={user.image_url} />

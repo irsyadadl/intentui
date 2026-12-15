@@ -12,7 +12,14 @@ import {
 } from "@heroicons/react/24/outline"
 import { useState } from "react"
 import type { Selection } from "react-aria-components/GridList"
-import { MenuItem, MenuLabel, MenuSection, Menu, MenuTrigger } from "@/components/ui/menu"
+import {
+  MenuItem,
+  MenuLabel,
+  MenuSection,
+  MenuSectionHeader,
+  Menu,
+  MenuTrigger,
+} from "@/components/ui/menu"
 
 export default function MenuSectionLevelSelection() {
   const [style, setStyle] = useState<Selection>(new Set(["bold"]))
@@ -21,7 +28,8 @@ export default function MenuSectionLevelSelection() {
     <MenuTrigger>
       <Button intent="outline">Open</Button>
       <Menu popover={{ placement: "bottom" }} className="min-w-52">
-        <MenuSection label="Actions">
+        <MenuSection>
+          <MenuSectionHeader>Actions</MenuSectionHeader>
           <MenuItem textValue="Cut">
             <ScissorsIcon />
             <MenuLabel>Cut</MenuLabel>
@@ -35,12 +43,8 @@ export default function MenuSectionLevelSelection() {
             <MenuLabel>Paste</MenuLabel>
           </MenuItem>
         </MenuSection>
-        <MenuSection
-          selectionMode="multiple"
-          selectedKeys={style}
-          onSelectionChange={setStyle}
-          label="Text style"
-        >
+        <MenuSection selectionMode="multiple" selectedKeys={style} onSelectionChange={setStyle}>
+          <MenuSectionHeader>Text style</MenuSectionHeader>
           <MenuItem id="bold" textValue="Bold">
             <BoldIcon />
             <MenuLabel>Bold</MenuLabel>
@@ -54,12 +58,8 @@ export default function MenuSectionLevelSelection() {
             <MenuLabel>Underline</MenuLabel>
           </MenuItem>
         </MenuSection>
-        <MenuSection
-          selectionMode="single"
-          selectedKeys={align}
-          onSelectionChange={setAlign}
-          label="Text alignment"
-        >
+        <MenuSection selectionMode="single" selectedKeys={align} onSelectionChange={setAlign}>
+          <MenuSectionHeader>Text alignment</MenuSectionHeader>
           <MenuItem id="left" textValue="Left">
             <MenuLabel>Left</MenuLabel>
           </MenuItem>

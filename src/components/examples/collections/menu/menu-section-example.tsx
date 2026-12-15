@@ -2,7 +2,15 @@
 
 import { Button } from "@/components/ui/button"
 
-import { MenuItem, MenuLabel, MenuSection, Menu, MenuTrigger } from "@/components/ui/menu"
+import {
+  MenuItem,
+  MenuLabel,
+  MenuSection,
+  Menu,
+  MenuTrigger,
+  MenuSectionHeader,
+} from "@/components/ui/menu"
+import { Collection } from "react-aria-components/Collection"
 
 export default function MenuSectionDemo() {
   return (
@@ -10,12 +18,15 @@ export default function MenuSectionDemo() {
       <Button intent="outline">Open</Button>
       <Menu className="sm:min-w-64" items={cities} popover={{ placement: "bottom" }}>
         {(city) => (
-          <MenuSection label={city.name} items={city.landmarks}>
-            {(landmark) => (
-              <MenuItem textValue={landmark.name}>
-                <MenuLabel>{landmark.name}</MenuLabel>
-              </MenuItem>
-            )}
+          <MenuSection>
+            <MenuSectionHeader>{city.name}</MenuSectionHeader>
+            <Collection items={city.landmarks}>
+              {(landmark) => (
+                <MenuItem textValue={landmark.name}>
+                  <MenuLabel>{landmark.name}</MenuLabel>
+                </MenuItem>
+              )}
+            </Collection>
           </MenuSection>
         )}
       </Menu>

@@ -1,11 +1,13 @@
 "use client"
 
+import { Collection } from "react-aria-components/Collection"
 import {
   ComboBox,
   ComboBoxContent,
   ComboBoxInput,
   ComboBoxItem,
   ComboBoxSection,
+  ComboBoxSectionHeader,
 } from "@/components/ui/combo-box"
 import { Label } from "@/components/ui/field"
 
@@ -16,8 +18,11 @@ export default function ComboBoxSectionDemo() {
       <ComboBoxInput placeholder="Select a author" />
       <ComboBoxContent defaultSelectedKeys={[1]} items={movies}>
         {(movie) => (
-          <ComboBoxSection title={movie.title} items={movie.genres}>
-            {(genre) => <ComboBoxItem textValue={genre.name}>{genre.name}</ComboBoxItem>}
+          <ComboBoxSection id={movie.id}>
+            <ComboBoxSectionHeader>{movie.title}</ComboBoxSectionHeader>
+            <Collection items={movie.genres}>
+              {(genre) => <ComboBoxItem textValue={genre.name}>{genre.name}</ComboBoxItem>}
+            </Collection>
           </ComboBoxSection>
         )}
       </ComboBoxContent>

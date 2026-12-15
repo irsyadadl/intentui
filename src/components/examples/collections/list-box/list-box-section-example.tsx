@@ -1,13 +1,22 @@
 "use client"
 
-import { ListBox, ListBoxItem, ListBoxSection } from "@/components/ui/list-box"
+import { Collection } from "react-aria-components/Collection"
+import {
+  ListBox,
+  ListBoxItem,
+  ListBoxSection,
+  ListBoxSectionHeader,
+} from "@/components/ui/list-box"
 
 export default function ListBoxSectionDemo() {
   return (
     <ListBox className="max-w-2xs" items={bands} aria-label="Bands" selectionMode="multiple">
       {(item) => (
-        <ListBoxSection items={item.albums} title={item.name} id={item.id}>
-          {(album) => <ListBoxItem textValue={album.name}>{album.name}</ListBoxItem>}
+        <ListBoxSection id={item.id}>
+          <ListBoxSectionHeader>{item.name}</ListBoxSectionHeader>
+          <Collection items={item.albums}>
+            {(album) => <ListBoxItem textValue={album.name}>{album.name}</ListBoxItem>}
+          </Collection>
         </ListBoxSection>
       )}
     </ListBox>

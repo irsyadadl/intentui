@@ -18,7 +18,7 @@ import {
   dropdownItemStyles,
   DropdownLabel,
   DropdownSection,
-  type DropdownSectionProps,
+  DropdownSectionHeader,
 } from "./dropdown"
 
 export function ListBox<T extends object>({ className, ...props }: ListBoxProps<T>) {
@@ -117,7 +117,7 @@ export function ListBoxItem<T extends object>({
   )
 }
 
-export function ListBoxSection<T extends object>({ className, ...props }: DropdownSectionProps<T>) {
+export function ListBoxSection<T extends object>({ className, ...props }: ListBoxSectionProps<T>) {
   return (
     <DropdownSection
       className={cn("gap-y-1 *:data-[slot=list-box-item]:last:-mb-1.5", className)}
@@ -126,6 +126,7 @@ export function ListBoxSection<T extends object>({ className, ...props }: Dropdo
   )
 }
 
+export const ListBoxSectionHeader = DropdownSectionHeader
 export const ListBoxLabel = DropdownLabel
 export const ListBoxDescription = DropdownDescription
 

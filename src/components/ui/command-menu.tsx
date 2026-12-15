@@ -4,16 +4,15 @@ import { MagnifyingGlassIcon } from "@heroicons/react/20/solid"
 import { createContext, use, useEffect } from "react"
 import { Autocomplete, type AutocompleteProps, useFilter } from "react-aria-components/Autocomplete"
 import { Button } from "react-aria-components/Button"
-import { Collection } from "react-aria-components/Collection"
 import {
   type CollectionRenderer,
   CollectionRendererContext,
   DefaultCollectionRenderer,
 } from "react-aria-components/CollectionBuilder"
 import { Dialog, OverlayTriggerStateContext } from "react-aria-components/Dialog"
-import { Header } from "react-aria-components/Header"
+import { Header, type HeaderProps } from "react-aria-components/Header"
 import { Input } from "react-aria-components/Input"
-import type { MenuProps, MenuTriggerProps } from "react-aria-components/Menu"
+import type { MenuProps, MenuSectionProps, MenuTriggerProps } from "react-aria-components/Menu"
 import { Menu as MenuPrimitive, MenuSection } from "react-aria-components/Menu"
 import type { ModalOverlayProps } from "react-aria-components/Modal"
 import { Modal, ModalContext, ModalOverlay } from "react-aria-components/Modal"
@@ -22,7 +21,7 @@ import { cn } from "cn"
 import { cx } from "@/lib/primitive"
 import { DropdownKeyboard } from "./dropdown"
 import { Loader } from "./loader"
-import { MenuDescription, MenuItem, MenuLabel, type MenuSectionProps, MenuSeparator } from "./menu"
+import { MenuDescription, MenuItem, MenuLabel, MenuSeparator } from "./menu"
 
 export interface CommandMenuProviderProps {
   isPending?: boolean
@@ -177,24 +176,24 @@ export function CommandMenuList<T extends object>({ className, ...props }: MenuP
   )
 }
 
-export function CommandMenuSection<T extends object>({
-  className,
-  ref,
-  ...props
-}: MenuSectionProps<T>) {
+export function CommandMenuSection<T extends object>({ className, ...props }: MenuSectionProps<T>) {
   return (
     <MenuSection
-      ref={ref}
-      className={cn("col-span-full grid grid-cols-[auto_1fr] content-start gap-y-0.25", className)}
+      className={cn("col-span-full grid grid-cols-[auto_1fr] content-start gap-y-px", className)}
       {...props}
-    >
-      {"label" in props && (
-        <Header className="col-span-full mb-1 block min-w-(--trigger-width) truncate px-2.5 text-muted-foreground text-xs">
-          {props.label}
-        </Header>
+    />
+  )
+}
+
+export function CommandMenuSectionHeader({ className, ...props }: HeaderProps) {
+  return (
+    <Header
+      className={cn(
+        "col-span-full mb-1 block min-w-(--trigger-width) truncate px-2.5 text-muted-foreground text-xs",
+        className
       )}
-      <Collection items={props.items}>{props.children}</Collection>
-    </MenuSection>
+      {...props}
+    />
   )
 }
 

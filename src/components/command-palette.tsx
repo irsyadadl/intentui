@@ -16,6 +16,7 @@ import {
 import { formatHex, parse } from "culori"
 import { useRouter } from "next/navigation"
 import { useMemo, useState } from "react"
+import { Collection } from "react-aria-components/Collection"
 import { twJoin } from "cn"
 import { useDebounce } from "use-debounce"
 import { ColorSwatch } from "@/components/ui/color-swatch"
@@ -28,6 +29,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
   CommandMenuSeparator,
 } from "@/components/ui/command-menu"
 import results from "@/components-search.json"
@@ -169,54 +171,52 @@ export function CommandPalette({ openCmd, setOpen }: OpenCloseProps) {
         </CommandMenuSection>
 
         {filteredDocs.map((result) => (
-          <CommandMenuSection
-            key={result.id}
-            label={result.section}
-            items={result.children as CollectionComponent[]}
-          >
-            {(item: CollectionComponent) => (
-              <CommandMenuItem
-                key={item.slug}
-                id={item.slug.split("/").pop()}
-                textValue={`${result.section} ${item.title}`}
-                onAction={() => {
-                  router.push(item.slug, { scroll: false })
-                  setOpen?.(false)
-                }}
-              >
-                <HashtagIcon />
-                <CommandMenuLabel>{item.title}</CommandMenuLabel>
-              </CommandMenuItem>
-            )}
+          <CommandMenuSection key={result.id}>
+            <CommandMenuSectionHeader>{result.section}</CommandMenuSectionHeader>
+            <Collection items={result.children as CollectionComponent[]}>
+              {(item: CollectionComponent) => (
+                <CommandMenuItem
+                  key={item.slug}
+                  id={item.slug.split("/").pop()}
+                  textValue={`${result.section} ${item.title}`}
+                  onAction={() => {
+                    router.push(item.slug, { scroll: false })
+                    setOpen?.(false)
+                  }}
+                >
+                  <HashtagIcon />
+                  <CommandMenuLabel>{item.title}</CommandMenuLabel>
+                </CommandMenuItem>
+              )}
+            </Collection>
           </CommandMenuSection>
         ))}
 
         {filteredComponents.map((component: any) => (
-          <CommandMenuSection
-            key={component.id}
-            id={component.id}
-            label={component.subsection}
-            items={component.children as CollectionComponent[]}
-          >
-            {(item: CollectionComponent) => (
-              <CommandMenuItem
-                key={item.slug}
-                id={item.slug.split("/").pop()}
-                textValue={`${component.subsection} ${item.title} ${item.slug.split("/").pop()}`}
-                onAction={() => {
-                  router.push(item.slug, { scroll: false })
-                  setOpen?.(false)
-                }}
-              >
-                <HashtagIcon />
-                <CommandMenuLabel>{item.title}</CommandMenuLabel>
-              </CommandMenuItem>
-            )}
+          <CommandMenuSection key={component.id} id={component.id}>
+            <CommandMenuSectionHeader>{component.subsection}</CommandMenuSectionHeader>
+            <Collection items={component.children as CollectionComponent[]}>
+              {(item: CollectionComponent) => (
+                <CommandMenuItem
+                  key={item.slug}
+                  id={item.slug.split("/").pop()}
+                  textValue={`${component.subsection} ${item.title} ${item.slug.split("/").pop()}`}
+                  onAction={() => {
+                    router.push(item.slug, { scroll: false })
+                    setOpen?.(false)
+                  }}
+                >
+                  <HashtagIcon />
+                  <CommandMenuLabel>{item.title}</CommandMenuLabel>
+                </CommandMenuItem>
+              )}
+            </Collection>
           </CommandMenuSection>
         ))}
 
         {filteredColors.map(({ colorName, items }) => (
-          <CommandMenuSection key={colorName} label={colorName}>
+          <CommandMenuSection key={colorName}>
+            <CommandMenuSectionHeader>{colorName}</CommandMenuSectionHeader>
             {items.map(([shade, value]) => {
               const label = `${colorName}-${shade}`
               return (

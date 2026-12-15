@@ -16,6 +16,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
   CommandMenuShortcut,
 } from "@/components/ui/command-menu"
 
@@ -27,7 +28,8 @@ export default function CommandMenuTriggerByKeyboardDemo() {
       <CommandMenu shortcut="/" isOpen={isOpen} onOpenChange={setIsOpen}>
         <CommandMenuSearch placeholder="Quick search..." />
         <CommandMenuList>
-          <CommandMenuSection className="mt-2" label="Pages">
+          <CommandMenuSection className="mt-2">
+            <CommandMenuSectionHeader>Pages</CommandMenuSectionHeader>
             <CommandMenuItem href="#" textValue="home">
               <HomeIcon /> Home
             </CommandMenuItem>
@@ -39,7 +41,8 @@ export default function CommandMenuTriggerByKeyboardDemo() {
               <CubeIcon /> Components
             </CommandMenuItem>
           </CommandMenuSection>
-          <CommandMenuSection label="Dashboard">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Dashboard</CommandMenuSectionHeader>
             <CommandMenuItem href="#" textValue="billing">
               <CreditCardIcon /> Billing
             </CommandMenuItem>
