@@ -49,8 +49,8 @@ export function DatePicker<T extends DateValue>({
           ) : (
             <Popover
               placement={popover?.placement ?? "bottom"}
-              className="*:data-[slot=popover-inner]:p-2"
               {...popover}
+              className={cx("min-w-0 w-fit *:data-[slot=popover-inner]:p-2", popover?.className)}
             >
               <Calendar {...calendar} />
             </Popover>

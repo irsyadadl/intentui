@@ -6,6 +6,7 @@ import { Navigation } from "@/components/navigation"
 import { PageContainer } from "@/components/page-container"
 import { createMetadata } from "@/lib/metadata"
 import { Hero } from "./partials/hero"
+import { Playground } from "./partials/playground"
 import { OpenSource } from "./partials/open-source"
 import { OtherResources } from "@/app/(home)/partials/other-resources"
 import { FrameworkGuides } from "@/components/docs/framework-guides"
@@ -34,6 +35,7 @@ export default function Page() {
     <div className="relative flex min-h-svh flex-col overflow-clip">
       <Navigation />
       <Hero />
+      <Playground />
       <div className="border-page border-b">
         <Blocks />
       </div>

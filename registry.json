@@ -2810,6 +2810,7 @@
       "title": "date-picker",
       "description": "date-picker",
       "dependencies": [
+        "@internationalized/date",
         "@heroicons/react",
         "react-aria-components",
         "tailwindcss-react-aria-components"

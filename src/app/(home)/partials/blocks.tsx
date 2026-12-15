@@ -25,7 +25,7 @@ export function Blocks() {
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="grid grid-cols-2 gap-px border-page/50 border-x bg-page *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px border-page/20 border-x bg-page *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Center>
               <DialogDemo />

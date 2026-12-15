@@ -1,5 +1,41 @@
 [
   {
+    "name": "Date picker",
+    "component": "date-picker.tsx",
+    "url": "/date-picker",
+    "type": "component",
+    "category": "date-and-time",
+    "kind": "improvement",
+    "description": null,
+    "additions": 7,
+    "deletions": 60,
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Date range picker",
+    "component": "date-range-picker.tsx",
+    "url": "/date-range-picker",
+    "type": "component",
+    "category": "date-and-time",
+    "kind": "improvement",
+    "description": null,
+    "additions": 2,
+    "deletions": 2,
+    "date": "2026-12-15"
+  },
+  {
+    "name": "Sheet",
+    "component": "sheet.tsx",
+    "url": "/sheet",
+    "type": "component",
+    "category": "overlays",
+    "kind": "improvement",
+    "description": null,
+    "additions": 2,
+    "deletions": 2,
+    "date": "2026-12-15"
+  },
+  {
     "name": "Checkbox",
     "component": "checkbox.tsx",
     "url": "/checkbox",
