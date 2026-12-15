@@ -37,6 +37,14 @@ Install the dependencies, then copy the component source into your project.
 While not a full-fledged date-time picker, this setup lets you edit both date and time in a segmented field.
 <How minW60 toUse="date-and-time/date-picker/date-time-example" />
 
+### Multiple selection
+
+Set `calendar={{ selectionMode: "multiple" }}` to pick individual dates. Select a date again to remove it. Press Escape to close the calendar.
+
+Use `calendar.value` and `calendar.onChange` to control the array of dates. For a continuous interval, use a Date Range Picker.
+
+<How minW60 toUse="date-and-time/date-picker/date-picker-multiple-example" />
+
 ### Validation
 Set `isRequired` to require a date when the form is submitted.
 <How minW60 toUse="date-and-time/date-picker/date-picker-required-example" />
@@ -62,6 +70,7 @@ When the date picker is disabled, it becomes non-interactive and visually repres
     **DatePicker** extends the React Aria Components [**`<DatePicker>`**](https://react-aria.adobe.com/DatePicker#api) component.
   </ApiDescription>
   <ApiParameter name="className" type='string' />
+  <ApiParameter name="calendar" type='DatePickerProps<DateValue>["calendar"]' />
   <ApiParameter name="popover" type='Omit<PopoverProps, "children">' />
 </ApiParameters>
 
