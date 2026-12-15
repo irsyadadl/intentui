@@ -45,7 +45,7 @@ it("updates the current step through controlled navigation", async () => {
   const user = userEvent.setup()
   render(<ProgressListControlledExample />)
 
-  const list = screen.getByRole("list", { name: "Job Application" })
+  const list = screen.getByRole("list", { name: "Project Workflow" })
   const steps = () => within(list).getAllByRole("listitem")
 
   expect(steps()[1]).toHaveAttribute("data-current")

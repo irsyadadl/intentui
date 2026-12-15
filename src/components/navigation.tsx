@@ -55,15 +55,16 @@ export function Navigation() {
               <NavLink target="_blank" href="https://design.intentui.com/themes">
                 Themes
               </NavLink>
-              <NavLink isNextLink href="/sponsor">
+              <NavLink isNextLink isActive={pathname.startsWith("/sponsor/")} href="/sponsor">
                 Sponsor
               </NavLink>
-              <NavLink isNextLink href="/showcase">
+              <NavLink isNextLink isActive={pathname.startsWith("/showcase/")} href="/showcase">
                 Showcase
               </NavLink>
             </div>
             <div className="flex items-center gap-x-1.5">
               <Button
+                aria-label="Search"
                 isCircle
                 onPress={() => setOpen((open: boolean) => !open)}
                 size="sq-sm"
@@ -131,7 +132,7 @@ export function Navigation() {
           </div>
         </PageContainer>
       </div>
-      {!isDesktop && <ResponsiveNavigation />}
+      {!isDesktop && <ResponsiveNavigation setOpen={setOpen} />}
     </>
   )
 }

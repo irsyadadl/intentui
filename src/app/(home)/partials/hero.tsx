@@ -29,7 +29,7 @@ export function Hero() {
           </div>
 
           <div className="mt-12 flex items-center gap-x-2">
-            <Link className={tissueButton} href="/docs/getting-started/installation">
+            <Link className={tissueButton()} href="/docs/getting-started/installation">
               Get started
             </Link>
             <Link

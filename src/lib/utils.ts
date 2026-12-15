@@ -59,11 +59,11 @@ export function wait(number: number) {
   return new Promise((resolve) => setTimeout(resolve, number))
 }
 
-export function tissueButton() {
+export function tissueButton({ isCircle = true }: { isCircle?: boolean } = {}) {
   return buttonStyles({
     intent: "primary",
     size: "lg",
-    isCircle: true,
+    isCircle,
     className:
       "text-background hover:bg-foreground/90 pressed:bg-foreground/85 bg-foreground [--btn-icon:var(--color-background)]/50 [--btn-icon-active:var(--color-background)]",
   })

@@ -153,7 +153,7 @@ export default async function Page(props: DocPageProps) {
               <OpenIn page={pageText} url={page.url} />
             </div>
           </div>
-          <div className="typeset typeset-docs sm:[&_:is(h2,h3,h4)[id]]:scroll-mt-[calc(var(--docs-nav-height)+--spacing(14))]">
+          <div className="typeset typeset-docs [&_:is(h2,h3,h4)[id]]:scroll-mt-[calc(var(--docs-nav-height)+--spacing(14))]">
             <MDX components={mdxComponents} />
           </div>
 
