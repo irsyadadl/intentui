@@ -1,9 +1,10 @@
 "use client"
 
 import { Frame, Choice } from "./playground-frame"
-import { extraComponents, ExtraExample, isExtra } from "./playground-extra"
+import { type extraComponents, ExtraExample, isExtra } from "./playground-extra"
 import { Link } from "@/components/ui/link"
-import { useRef, useState } from "react"
+import { getLocalTimeZone, now } from "@internationalized/date"
+import { useMemo, useRef, useState } from "react"
 import { PageContainer } from "@/components/page-container"
 import { SectionHeader, SectionTitle } from "@/components/section-header"
 import { Button } from "@/components/ui/button"
@@ -84,7 +85,20 @@ const roles = [
   "Billing",
   "Guest",
 ]
-const components = [...originalComponents, ...extraComponents] as const
+const components = [
+  "Button",
+  "Date Picker",
+  "Color Picker",
+  "Select",
+  "Combo Box",
+  "Slider",
+  "Dialog",
+  "Sheet",
+  "Menu",
+] as const satisfies readonly (
+  | (typeof originalComponents)[number]
+  | (typeof extraComponents)[number]
+)[]
 const granularities = ["hour", "minute", "second"] as const
 const cycles = ["12", "24"] as const
 const modes = ["single", "multiple"] as const
@@ -140,6 +154,7 @@ export function Playground() {
               key={name}
               id={name}
               shouldForceMount={visited.includes(name)}
+              className="-mx-4 sm:mx-0"
               style={({ isInert }) => (isInert ? { display: "none" } : {})}
             >
               <PlaygroundPanel name={name} />
@@ -174,7 +189,7 @@ function PlaygroundPanel({ name }: { name: ComponentName }) {
         <Example name={name} range={range} setRange={setRange} />
       )}
       <Link
-        className="border-page border-t py-3.5 text-sm sm:px-6 flex items-center gap-x-2 group"
+        className="border-page border-t px-4 py-3.5 text-sm sm:px-6 flex items-center gap-x-2 group"
         href={`/docs/components/${categories[name]}/${slug}`}
       >
         View docs <ChevronRightIcon className="group-hover:translate-x-1 duration-200 size-4" />
@@ -205,6 +220,8 @@ function Example({
   const isOverlay = name === "Dialog" || name === "Sheet"
   const [disabled, setDisabled] = useState(false)
   const [includeTime, setIncludeTime] = useState(false)
+  const [hideTimeZone, setHideTimeZone] = useState(false)
+  const zonedNow = useMemo(() => now(getLocalTimeZone()), [])
   const [granularity, setGranularity] = useState<(typeof granularities)[number]>("minute")
   const [cycle, setCycle] = useState<(typeof cycles)[number]>("24")
   const [required, setRequired] = useState(false)
@@ -225,38 +242,40 @@ function Example({
       code = `<Button intent="${intent}" size="${size}"${circle ? " isCircle" : ""}${disabledCode}>Save changes</Button>`
       break
     case "Date Picker": {
-      const timed = includeTime && (range || mode === "single")
       const hourCycle = cycle === "12" ? (12 as const) : (24 as const)
-      const timeProps = timed ? { granularity, hourCycle, hideTimeZone: true } : {}
-      const timeCode = timed
-        ? ` granularity="${granularity}" hourCycle={${hourCycle}} hideTimeZone`
+      const timeProps = includeTime
+        ? {
+            granularity,
+            hourCycle,
+            placeholderValue: zonedNow,
+            ...(hideTimeZone ? { hideTimeZone: true } : {}),
+          }
+        : {}
+      const timeCode = includeTime
+        ? ` granularity="${granularity}" hourCycle={${hourCycle}} placeholderValue={now(getLocalTimeZone())}${hideTimeZone ? " hideTimeZone" : ""}`
         : ""
-      const triggerClass =
-        range && timed
-          ? "grid grid-cols-[1fr_auto] pe-0 *:aria-hidden:hidden *:last:col-start-2 *:last:row-span-2 *:last:row-start-1"
-          : undefined
       const tag = range ? "DateRangePicker" : "DatePicker"
-      const label = timed
+      const label = includeTime
         ? range
           ? "Event start and end"
           : "Event date and time"
-        : range || mode === "multiple"
+        : range
           ? "Event dates"
           : "Event date"
       preview = range ? (
-        <DateRangePicker {...fieldProps} {...timeProps}>
+        <DateRangePicker className="w-fit min-w-xs" {...fieldProps} {...timeProps}>
           <Label>{label}</Label>
-          <DateRangePickerTrigger className={triggerClass} />
+          <DateRangePickerTrigger />
         </DateRangePicker>
       ) : (
-        <DatePicker key={mode} calendar={{ selectionMode: mode }} {...fieldProps} {...timeProps}>
+        <DatePicker className="w-fit min-w-xs" {...fieldProps} {...timeProps}>
           <Label>{label}</Label>
           <DatePickerTrigger />
         </DatePicker>
       )
-      code = `<${tag}${range ? "" : ` calendar={{ selectionMode: "${mode}" }}`}${timeCode}${fieldCode}>
+      code = `<${tag}${timeCode}${fieldCode}>
   <Label>${label}</Label>
-  <${tag}Trigger${triggerClass ? ` className="${triggerClass}"` : ""} />
+  <${tag}Trigger />
 </${tag}>`
       break
     }
@@ -420,31 +439,31 @@ ${projectDetails.map((paragraph) => `      <Text>${paragraph}</Text>`).join("\n"
 </SheetTrigger>`
   }
   return (
-    <Frame wide={name === "Button" || isOverlay} preview={preview} code={code}>
+    <Frame
+      wide={name === "Button" || isOverlay || name === "Date Picker"}
+      preview={preview}
+      code={code}
+    >
       {name === "Date Picker" && (
         <>
-          {!range && (
-            <Choice label="Selection mode" options={modes} value={mode} onChange={setMode} />
-          )}
           <SwitchField isSelected={range} onChange={setRange}>
             <Switch>Range</Switch>
           </SwitchField>
-          {(range || mode === "single") && (
+          <SwitchField isSelected={includeTime} onChange={setIncludeTime}>
+            <Switch>Include time</Switch>
+          </SwitchField>
+          {includeTime && (
             <>
-              <SwitchField isSelected={includeTime} onChange={setIncludeTime}>
-                <Switch>Include time</Switch>
+              <Choice label="Hour cycle" options={cycles} value={cycle} onChange={setCycle} />
+              <Choice
+                label="Granularity"
+                options={granularities}
+                value={granularity}
+                onChange={setGranularity}
+              />
+              <SwitchField isSelected={hideTimeZone} onChange={setHideTimeZone}>
+                <Switch>Hide time zone</Switch>
               </SwitchField>
-              {includeTime && (
-                <>
-                  <Choice label="Hour cycle" options={cycles} value={cycle} onChange={setCycle} />
-                  <Choice
-                    label="Granularity"
-                    options={granularities}
-                    value={granularity}
-                    onChange={setGranularity}
-                  />
-                </>
-              )}
             </>
           )}
         </>

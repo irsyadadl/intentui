@@ -44,28 +44,12 @@ it("switches the date preview and JSX between single and range", async () => {
   expect(screen.getByRole("code")).toHaveTextContent("<DateRangePickerTrigger />")
   await user.click(toggle)
   expect(screen.getByText("Event date")).toBeVisible()
-  expect(screen.getByRole("code")).toHaveTextContent(
-    '<DatePicker calendar={{ selectionMode: "single" }} isRequired>'
-  )
-})
-
-it("selects separate dates from an empty picker", async () => {
-  const user = userEvent.setup()
-  render(<Playground />)
-  await user.click(screen.getByRole("tab", { name: "Date Picker" }))
-  await user.selectOptions(screen.getByLabelText("Selection mode"), "multiple")
-  expect(screen.getByRole("code")).toHaveTextContent('calendar={{ selectionMode: "multiple" }}')
-  await user.click(screen.getByText("Select dates"))
-  const grid = within(await screen.findByRole("grid"))
-  await user.click(grid.getByText("12"))
-  await user.click(grid.getByText("17"))
-  await user.keyboard("{Escape}")
-  expect(screen.getByText(/-12, .*?-17$/)).toBeVisible()
+  expect(screen.getByRole("code")).toHaveTextContent("<DatePicker isRequired>")
 })
 
 it("edits time segments and applies precision to both ends of a range", async () => {
   const user = userEvent.setup()
-  render(<Playground />)
+  const { container } = render(<Playground />)
   await user.click(screen.getByRole("tab", { name: "Date Picker" }))
   await user.click(screen.getByRole("switch", { name: "Include time" }))
   const hour = screen.getByRole("spinbutton", { name: /hour/i })
@@ -76,7 +60,14 @@ it("edits time segments and applies precision to both ends of a range", async ()
   await user.selectOptions(screen.getByLabelText("Granularity"), "second")
   await user.click(screen.getByRole("switch", { name: "Range" }))
   expect(screen.getAllByRole("spinbutton", { name: /second/i })).toHaveLength(2)
-  expect(screen.getByRole("code")).toHaveTextContent('granularity="second" hourCycle={12}')
+  expect(screen.getByRole("code")).toHaveTextContent(
+    'granularity="second" hourCycle={12} placeholderValue={now(getLocalTimeZone())}'
+  )
+  expect(container.querySelectorAll('[data-type="timeZoneName"]')).toHaveLength(2)
+  expect(screen.getByRole("code")).not.toHaveTextContent("hideTimeZone")
+  await user.click(screen.getByRole("switch", { name: "Hide time zone" }))
+  expect(screen.getByRole("code")).toHaveTextContent("hideTimeZone")
+  expect(container.querySelectorAll('[data-type="timeZoneName"]')).toHaveLength(0)
 })
 
 it("preserves slider settings across tabs", async () => {

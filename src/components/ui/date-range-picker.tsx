@@ -77,7 +77,7 @@ export function DateRangePickerTrigger({
   return (
     <InputGroup
       className={cx(
-        "flex items-center overflow-hidden rounded-lg pe-6",
+        "flex w-fit items-center overflow-hidden rounded-lg pe-6",
         "border-input hover:enabled:border-muted-foreground/30 border",
         "group-open/date-range-picker:border-ring/80 group-open/date-range-picker:bg-primary-subtle/5 group-open/date-range-picker:ring-ring/20 group-open/date-range-picker:hover:border-ring group-open/date-range-picker:ring-3 group-open/date-range-picker:outline-hidden",
         "focus-within:border-ring/80 focus-within:bg-primary-subtle/5 focus-within:ring-ring/20 focus-within:enabled:hover:border-ring focus-within:ring-3 focus-within:outline-hidden",
@@ -109,7 +109,7 @@ export function DateInput({
 }: React.ComponentProps<typeof PrimitiveDateInput>) {
   return (
     <PrimitiveDateInput
-      className={cx("rounded-none border-none focus-within:ring-0", className)}
+      className={cx("rounded-none border-none whitespace-nowrap focus-within:ring-0", className)}
       {...props}
     />
   )
