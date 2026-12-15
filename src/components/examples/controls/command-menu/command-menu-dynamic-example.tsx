@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { Collection } from "react-aria-components/Collection"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -10,6 +11,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
   CommandMenuSeparator,
 } from "@/components/ui/command-menu"
 
@@ -23,7 +25,8 @@ export default function CommandMenuDynamicDemo() {
       <CommandMenu isOpen={isOpen} onOpenChange={setIsOpen}>
         <CommandMenuSearch placeholder="Quick search..." />
         <CommandMenuList>
-          <CommandMenuSection label="Pages">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Pages</CommandMenuSectionHeader>
             <CommandMenuItem textValue="Home" href="#">
               Home
             </CommandMenuItem>
@@ -35,13 +38,16 @@ export default function CommandMenuDynamicDemo() {
             </CommandMenuItem>
           </CommandMenuSection>
           <CommandMenuSeparator />
-          <CommandMenuSection label="Users" items={users}>
-            {(user) => (
-              <CommandMenuItem>
-                <Avatar src={user.image_url} alt={user.name} initials={user.name.slice(0, 2)} />
-                {user.name}
-              </CommandMenuItem>
-            )}
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Users</CommandMenuSectionHeader>
+            <Collection items={users}>
+              {(user) => (
+                <CommandMenuItem textValue={user.name}>
+                  <Avatar src={user.image_url} alt={user.name} initials={user.name.slice(0, 2)} />
+                  {user.name}
+                </CommandMenuItem>
+              )}
+            </Collection>
           </CommandMenuSection>
         </CommandMenuList>
       </CommandMenu>

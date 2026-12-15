@@ -12,6 +12,7 @@ import {
   DropdownItem,
   DropdownLabel,
   DropdownSection,
+  DropdownSectionHeader,
   DropdownSeparator,
 } from "./dropdown"
 import { fieldStyles } from "./field"
@@ -124,6 +125,7 @@ export function SelectTrigger({ children, className, ...props }: SelectTriggerPr
 }
 
 export const SelectSection = DropdownSection
+export const SelectSectionHeader = DropdownSectionHeader
 export const SelectSeparator = DropdownSeparator
 export const SelectLabel = DropdownLabel
 export const SelectDescription = DropdownDescription

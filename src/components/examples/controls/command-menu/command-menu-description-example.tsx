@@ -10,6 +10,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
 } from "@/components/ui/command-menu"
 
 export default function CommandMenuDescriptionDemo() {
@@ -25,7 +26,8 @@ export default function CommandMenuDescriptionDemo() {
           placeholder="Search for apps and commands..."
         />
         <CommandMenuList>
-          <CommandMenuSection className="mt-2" label="Suggestions">
+          <CommandMenuSection className="mt-2">
+            <CommandMenuSectionHeader>Suggestions</CommandMenuSectionHeader>
             <CommandMenuItem textValue="phpstorm">
               PhpStorm
               <CommandMenuDescription>Application</CommandMenuDescription>
@@ -40,7 +42,8 @@ export default function CommandMenuDescriptionDemo() {
             </CommandMenuItem>
           </CommandMenuSection>
 
-          <CommandMenuSection label="Applications">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Applications</CommandMenuSectionHeader>
             <CommandMenuItem textValue="terminal">
               Terminal
               <CommandMenuDescription>Application</CommandMenuDescription>
@@ -51,7 +54,8 @@ export default function CommandMenuDescriptionDemo() {
             </CommandMenuItem>
           </CommandMenuSection>
 
-          <CommandMenuSection label="Commands">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Commands</CommandMenuSectionHeader>
             <CommandMenuItem textValue="git status">
               Git status
               <CommandMenuDescription>Command</CommandMenuDescription>
@@ -66,7 +70,8 @@ export default function CommandMenuDescriptionDemo() {
             </CommandMenuItem>
           </CommandMenuSection>
 
-          <CommandMenuSection label="System Settings">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>System Settings</CommandMenuSectionHeader>
             <CommandMenuItem textValue="display brightness">
               Display Brightness
               <CommandMenuDescription>System Settings</CommandMenuDescription>

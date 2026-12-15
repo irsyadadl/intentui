@@ -6,7 +6,7 @@ const sectionOrder = ["prologue", "getting-started", "dark-mode", "components"]
 
 const rawStatusMap: Record<"new" | "updated" | "beta" | "alpha", string[]> = {
   new: [],
-  updated: ["date-picker", "date-range-picker"],
+  updated: ["combo-box", "command-menu", "dropdown", "list-box", "menu", "select", "sidebar"],
   beta: [],
   alpha: [],
 }

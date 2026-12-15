@@ -13,7 +13,6 @@ import {
   DisclosurePanel,
 } from "react-aria-components/Disclosure"
 import { DisclosureGroup, type DisclosureGroupProps } from "react-aria-components/DisclosureGroup"
-import { Header } from "react-aria-components/Header"
 import { Heading } from "react-aria-components/Heading"
 import { type LinkProps, type LinkRenderProps } from "react-aria-components/Link"
 import {
@@ -395,9 +394,9 @@ export function SidebarSection({ className, ...props }: SidebarSectionProps) {
       {...props}
     >
       {state !== "collapsed" && "label" in props && (
-        <Header className="text-sidebar-foreground/70 ring-sidebar-ring mb-1 flex shrink-0 items-center rounded-md px-2 text-xs/6 transition-[margin,opa] duration-200 ease-linear outline-none group-data-[collapsible=dock]:-mt-8 group-data-[collapsible=dock]:opacity-0 *:[svg]:size-4 *:[svg]:shrink-0">
+        <div className="text-sidebar-foreground/70 ring-sidebar-ring mb-1 flex shrink-0 items-center rounded-md px-2 text-xs/6 transition-[margin,opa] duration-200 ease-linear outline-none group-data-[collapsible=dock]:-mt-8 group-data-[collapsible=dock]:opacity-0 *:[svg]:size-4 *:[svg]:shrink-0">
           {props.label}
-        </Header>
+        </div>
       )}
       <div
         data-slot="sidebar-section-inner"

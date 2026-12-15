@@ -1,9 +1,8 @@
 "use client"
 
 import { CheckIcon } from "@heroicons/react/20/solid"
-import { Collection } from "react-aria-components/Collection"
 import { composeRenderProps } from "react-aria-components/composeRenderProps"
-import { Header } from "react-aria-components/Header"
+import { Header, type HeaderProps } from "react-aria-components/Header"
 import type { ListBoxItemProps, ListBoxSectionProps } from "react-aria-components/ListBox"
 import { ListBoxItem as ListBoxItemPrimitive, ListBoxSection } from "react-aria-components/ListBox"
 import { Separator, type SeparatorProps } from "react-aria-components/Separator"
@@ -22,21 +21,12 @@ export const dropdownSectionStyles = tv({
 
 const { section, header } = dropdownSectionStyles()
 
-export interface DropdownSectionProps<T> extends ListBoxSectionProps<T> {
-  title?: string
+export function DropdownSection<T extends object>({ className, ...props }: ListBoxSectionProps<T>) {
+  return <ListBoxSection className={section({ className })} {...props} />
 }
 
-export function DropdownSection<T extends object>({
-  className,
-  children,
-  ...props
-}: DropdownSectionProps<T>) {
-  return (
-    <ListBoxSection className={section({ className })}>
-      {"title" in props && <Header className={header()}>{props.title}</Header>}
-      <Collection items={props.items}>{children}</Collection>
-    </ListBoxSection>
-  )
+export function DropdownSectionHeader({ className, ...props }: HeaderProps) {
+  return <Header className={header({ className })} {...props} />
 }
 
 export const dropdownItemStyles = tv({

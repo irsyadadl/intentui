@@ -16,7 +16,13 @@ import { useSlottedContext } from "react-aria-components/slots"
 import { fieldStyles } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { cx } from "@/lib/primitive"
-import { DropdownDescription, DropdownItem, DropdownLabel, DropdownSection } from "./dropdown"
+import {
+  DropdownDescription,
+  DropdownItem,
+  DropdownLabel,
+  DropdownSection,
+  DropdownSectionHeader,
+} from "./dropdown"
 
 export interface ComboBoxProps<
   T extends object,
@@ -96,6 +102,7 @@ export function ComboBoxValue<T extends object>(props: ComboBoxValueProps<T>) {
 }
 
 export const ComboBoxSection = DropdownSection
+export const ComboBoxSectionHeader = DropdownSectionHeader
 export const ComboBoxItem = DropdownItem
 export const ComboBoxLabel = DropdownLabel
 export const ComboBoxDescription = DropdownDescription

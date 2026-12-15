@@ -1,13 +1,12 @@
 "use client"
 
 import { CheckIcon, ChevronRightIcon } from "@heroicons/react/20/solid"
-import { Collection } from "react-aria-components/Collection"
 import { composeRenderProps } from "react-aria-components/composeRenderProps"
 import { Header } from "react-aria-components/Header"
 import type {
   MenuItemProps as MenuItemPrimitiveProps,
   MenuProps as MenuPrimitiveProps,
-  MenuSectionProps as MenuSectionPrimitiveProps,
+  MenuSectionProps,
 } from "react-aria-components/Menu"
 import {
   Menu as MenuPrimitive,
@@ -24,6 +23,7 @@ import {
   dropdownItemStyles,
   DropdownKeyboard,
   DropdownLabel,
+  DropdownSectionHeader,
   dropdownSectionStyles,
   DropdownSeparator,
 } from "./dropdown"
@@ -135,32 +135,15 @@ export function MenuHeader({ className, separator = false, ...props }: MenuHeade
   )
 }
 
-const { section, header } = dropdownSectionStyles()
+const { section } = dropdownSectionStyles()
 
-export interface MenuSectionProps<T> extends MenuSectionPrimitiveProps<T> {
-  ref?: React.Ref<HTMLDivElement>
-  label?: string
-}
-
-export function MenuSection<T extends object>({
-  className,
-  children,
-  ref,
-  ...props
-}: MenuSectionProps<T>) {
+export function MenuSection<T extends object>({ className, ...props }: MenuSectionProps<T>) {
   return (
-    <MenuSectionPrimitive
-      data-slot="menu-section"
-      ref={ref}
-      className={section({ className })}
-      {...props}
-    >
-      {"label" in props && <Header className={header()}>{props.label}</Header>}
-      <Collection items={props.items}>{children}</Collection>
-    </MenuSectionPrimitive>
+    <MenuSectionPrimitive data-slot="menu-section" className={section({ className })} {...props} />
   )
 }
 
+export const MenuSectionHeader = DropdownSectionHeader
 export const MenuSeparator = DropdownSeparator
 export const MenuShortcut = DropdownKeyboard
 export const MenuLabel = DropdownLabel

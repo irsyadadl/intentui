@@ -10,6 +10,7 @@ import {
   CommandMenuList,
   CommandMenuSearch,
   CommandMenuSection,
+  CommandMenuSectionHeader,
 } from "@/components/ui/command-menu"
 
 export default function CommandMenuDisabledDemo() {
@@ -22,7 +23,8 @@ export default function CommandMenuDisabledDemo() {
       <CommandMenu isOpen={isOpen} onOpenChange={setIsOpen}>
         <CommandMenuSearch placeholder="Quick search..." />
         <CommandMenuList>
-          <CommandMenuSection label="Suggestions">
+          <CommandMenuSection>
+            <CommandMenuSectionHeader>Suggestions</CommandMenuSectionHeader>
             <CommandMenuItem>
               PhpStorm
               <CommandMenuDescription>Application</CommandMenuDescription>

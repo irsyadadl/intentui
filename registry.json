@@ -2810,7 +2810,6 @@
       "title": "date-picker",
       "description": "date-picker",
       "dependencies": [
-        "@internationalized/date",
         "@heroicons/react",
         "react-aria-components",
         "tailwindcss-react-aria-components"
@@ -10563,6 +10562,7 @@
       "name": "command-menu-dynamic-example",
       "title": "Command Menu Dynamic",
       "description": "command-menu-dynamic-example",
+      "dependencies": ["react-aria-components"],
       "registryDependencies": [
         "http://localhost:3000/r/avatar",
         "http://localhost:3000/r/button",
@@ -11802,6 +11802,7 @@
       "name": "menu-section-example",
       "title": "Menu Section",
       "description": "menu-section-example",
+      "dependencies": ["react-aria-components"],
       "registryDependencies": ["http://localhost:3000/r/button", "http://localhost:3000/r/menu"],
       "files": [
         {
