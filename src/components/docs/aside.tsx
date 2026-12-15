@@ -47,10 +47,12 @@ export function Aside({
   className,
   onNavigate,
   children,
+  withOthers = true,
 }: {
   className?: string
   onNavigate?: () => void
   children?: React.ReactNode
+  withOthers?: boolean
 }) {
   return (
     <div
@@ -63,53 +65,55 @@ export function Aside({
         data-docs-sidebar-scroll
         className="flex **:data-[slot=section]:px-4 flex-col gap-y-(--gap) h-full py-10 sm:pt-14 scrollbar-thin scroll-fade-y overflow-y-auto"
       >
-        <ul className="px-4 space-y-2 sm:*:text-sm/6">
-          {children}
-          <AsideLink onPress={onNavigate} href="/components">
-            <PackageIcon />
-            Components
-          </AsideLink>
-          <AsideLink
-            onPress={onNavigate}
-            target="_blank"
-            href="https://design.intentui.com/blocks?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
-          >
-            <WindowIcon />
-            Blocks
-          </AsideLink>
-          <AsideLink
-            onPress={onNavigate}
-            target="_blank"
-            href="https://design.intentui.com/patterns?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
-          >
-            <Package3DIcon />
-            Patterns
-          </AsideLink>
-          <AsideLink
-            onPress={onNavigate}
-            target="_blank"
-            href="https://design.intentui.com/templates?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
-          >
-            <WindowVisitIcon />
-            Templates
-          </AsideLink>
-          <AsideLink
-            onPress={onNavigate}
-            target="_blank"
-            href="https://design.intentui.com/starter-kits?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
-          >
-            <WindowIcon />
-            Starter kits
-          </AsideLink>
-          <AsideLink
-            onPress={onNavigate}
-            target="_blank"
-            href="https://design.intentui.com/themes?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
-          >
-            <ColorsIcon />
-            Themes
-          </AsideLink>
-        </ul>
+        {withOthers && (
+          <ul className="px-4 space-y-2 sm:*:text-sm/6">
+            {children}
+            <AsideLink onPress={onNavigate} href="/components">
+              <PackageIcon />
+              Components
+            </AsideLink>
+            <AsideLink
+              onPress={onNavigate}
+              target="_blank"
+              href="https://design.intentui.com/blocks?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
+            >
+              <WindowIcon />
+              Blocks
+            </AsideLink>
+            <AsideLink
+              onPress={onNavigate}
+              target="_blank"
+              href="https://design.intentui.com/patterns?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
+            >
+              <Package3DIcon />
+              Patterns
+            </AsideLink>
+            <AsideLink
+              onPress={onNavigate}
+              target="_blank"
+              href="https://design.intentui.com/templates?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
+            >
+              <WindowVisitIcon />
+              Templates
+            </AsideLink>
+            <AsideLink
+              onPress={onNavigate}
+              target="_blank"
+              href="https://design.intentui.com/starter-kits?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
+            >
+              <WindowIcon />
+              Starter kits
+            </AsideLink>
+            <AsideLink
+              onPress={onNavigate}
+              target="_blank"
+              href="https://design.intentui.com/themes?utm_source=intentui.com&utm_medium=referral&utm_campaign=sidebar"
+            >
+              <ColorsIcon />
+              Themes
+            </AsideLink>
+          </ul>
+        )}
         <div>
           <AsideHeader>{prologue?.section}</AsideHeader>
           <ul data-slot="section">

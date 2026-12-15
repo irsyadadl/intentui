@@ -24,7 +24,7 @@ export function DesignIntentui() {
             </p>
             <div className="mt-6 flex flex-col justify-center gap-2 sm:mt-10 sm:flex-row sm:items-center">
               <Link
-                className={tissueButton}
+                className={tissueButton()}
                 href="https://design.intentui.com/blocks?utm_source=intentui.com&utm_medium=referral&utm_campaign=cta"
               >
                 Browse blocks

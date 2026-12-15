@@ -34,7 +34,7 @@ export function OtherResources() {
             </div>
             <div className="flex gap-x-2 mt-16">
               <Link
-                className={tissueButton}
+                className={tissueButton()}
                 href="https://design.intentui.com/blocks?utm_source=intentui.com&utm_medium=referral&utm_campaign=cta"
               >
                 Browse blocks
@@ -63,7 +63,7 @@ export function OtherResources() {
               </SectionDescription>
             </div>
             <div className="flex gap-x-2 mt-16">
-              <Link href="/editor" target="_blank" className={tissueButton}>
+              <Link href="/editor" target="_blank" className={tissueButton()}>
                 Get started
               </Link>
               <Link

@@ -12,7 +12,7 @@ export function Cta() {
         Showcase your product to the world and let people discover what you built with Intent UI.
       </SectionDescription>
       <div className="mt-6">
-        <Link className={tissueButton} href="/sponsor">
+        <Link className={tissueButton()} href="/sponsor">
           Get featured{" "}
         </Link>
       </div>

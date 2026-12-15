@@ -1,166 +1,171 @@
 "use client"
 
-import {
-  BookOpenIcon,
-  CubeIcon,
-  HeartIcon,
-  HomeIcon,
-  Squares2X2Icon,
-  SwatchIcon,
-} from "@heroicons/react/24/outline"
+import { ArrowUpRightIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid"
 import { usePathname } from "next/navigation"
-import { motion, useScroll, useTransform } from "motion/react"
-import { useEffect, useState } from "react"
-import { Link } from "react-aria-components/Link"
-import { twJoin, cn } from "cn"
-import { Aside, AsideLink } from "@/components/docs/aside"
-import { BrandDiscordIcon } from "@/components/icons/brand-discord-icon"
-import { BrandGithubIcon } from "@/components/icons/brand-github-icon"
-import { BrandXIcon } from "@/components/icons/brand-x-icon"
-import { Button } from "@/components/ui/button"
 import {
-  Sheet,
-  SheetClose,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
-import { app } from "@/config/app"
-import { Logo } from "@/components/logo"
-import { XMarkIcon } from "@heroicons/react/16/solid"
+  Menu as PrimitiveMenu,
+  MenuItem as PrimitiveMenuItem,
+  MenuTrigger as PrimitiveMenuTrigger,
+} from "react-aria-components/Menu"
+import { Popover } from "react-aria-components/Popover"
+import { twJoin } from "cn"
+import { Button } from "@/components/ui/button"
+import { Link } from "react-aria-components/Link"
+import { tissueButton } from "@/lib/utils"
+import { IconBrandDiscord, IconBrandGithub, IconBrandX } from "@intentui/icons"
+import { BrandIntentuiIcon } from "@/components/icons/brand-intentui-icon"
 
-export const menus = [
+const menus = [
   {
-    href: "/docs/getting-started/introduction",
-    label: "Docs",
-    icon: BookOpenIcon,
+    label: "Home",
+    href: "/",
   },
-  { href: "/components", label: "Components", icon: CubeIcon },
-  { href: "/blocks", label: "Blocks", icon: Squares2X2Icon },
-  { href: "/sponsor", label: "Sponsor", icon: HeartIcon },
-  { href: "/showcase", label: "Showcase", icon: Squares2X2Icon },
-  { href: "/colors", label: "Colors", icon: SwatchIcon },
-  { href: "https://design.intentui.com/themes", label: "Themes", on: true },
   {
-    href: "https://design.intentui.com/?utm_source=intentui.com&utm_medium=referral&utm_campaign=navprobutton",
+    label: "Docs",
+    section: "/docs",
+    href: "/docs/getting-started/introduction",
+  },
+  {
+    label: "Components",
+    href: "/components",
+  },
+  {
+    label: "Blocks",
+    href: "/blocks",
+  },
+  {
+    label: "Sponsor",
+    href: "/sponsor",
+  },
+  {
+    label: "Showcase",
+    href: "/showcase",
+  },
+  {
+    label: "Colors",
+    href: "/colors",
+  },
+  {
+    label: "Themes",
+    href: "https://design.intentui.com/themes",
+    target: "_blank",
+  },
+  {
     label: "Design.",
-    on: true,
-    icon: Logo,
+    href: "https://design.intentui.com/?utm_source=intentui&utm_medium=navigation&utm_campaign=mobile_nav",
+    target: "_blank",
   },
 ]
 
-interface ResponsiveNavigationProps {
-  className?: string
-}
-
-export function ResponsiveNavigation({ className }: ResponsiveNavigationProps) {
-  const [open, setOpen] = useState(false)
-  const { scrollY } = useScroll()
-  const scrollDecorationOpacity = useTransform(scrollY, [0, 16], [0, 1])
+export function ResponsiveNavigation({ setOpen }: { setOpen: (open: boolean) => void }) {
   const pathname = usePathname()
+  const [, section, subsection] = pathname.split("/")
+  const activeSection =
+    section === "docs" && subsection === "components" ? "/components" : `/${section}`
 
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
   return (
-    <nav
-      className={cn(
-        "sticky top-0 z-40 flex items-center bg-background px-3.5 py-2 lg:hidden",
-        pathname === "/" && "bg-background",
-        className
-      )}
-    >
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 border-page border-b shadow-sm"
-        style={{ opacity: scrollDecorationOpacity }}
-      />
-      <div className="flex items-center gap-x-2">
-        <Logo />
-        <Link href="/" className="font-semibold text-base text-foreground">
-          Intent <span className="text-muted-foreground">UI</span>
-        </Link>
-      </div>
-      <div className="flex-1" aria-hidden />
-      <div className="flex items-center gap-x-0.5">
-        <SheetTrigger isOpen={open} onOpenChange={setOpen}>
+    <div className="sticky top-0 z-40 flex items-center justify-between bg-background px-3 py-2 lg:hidden">
+      <Link href="/" className="flex items-center gap-x-2 font-medium tracking-tight">
+        <BrandIntentuiIcon className="size-6 shrink-0" />
+        Intent <span className="text-muted-foreground">UI</span>
+      </Link>
+      <div className="flex items-center gap-x-1">
+        <Button aria-label="Search" onPress={() => setOpen(true)} intent="plain" size="sq-sm">
+          <MagnifyingGlassIcon />
+        </Button>
+        <PrimitiveMenuTrigger>
           <Button
             size="sq-sm"
             intent="plain"
-            className="pressed:bg-transparent outline-hidden -mr-1"
+            className="-mr-1 group outline-hidden focus-visible:ring-offset-zinc-900"
           >
-            <span className="relative flex h-8 w-(--width) items-center justify-center [--width:--spacing(4.5)]">
-              <span className="relative size-(--width)">
+            <div className="relative flex h-8 w-(--width) items-center justify-center [--width:--spacing(4.5)]">
+              <div className="relative size-(--width) [--bar:var(--color-foreground)]">
                 <span
                   className={twJoin(
-                    "absolute left-0 block h-0.5 w-(--width) bg-foreground transition-all duration-100",
-                    open ? "top-[0.4rem] -rotate-45" : "top-1"
+                    "absolute start-0 block h-0.5 w-(--width) bg-(--bar) transition-all duration-150 ease-out motion-reduce:transition-none",
+                    "group-pressed:top-[0.4rem] group-pressed:-rotate-45 top-1"
                   )}
                 />
                 <span
                   className={twJoin(
-                    "absolute left-0 block h-0.5 w-(--width) bg-foreground transition-all duration-100",
-                    open ? "top-[0.4rem] rotate-45" : "top-[--spacing(2.6)]"
+                    "absolute start-0 block h-0.5 w-(--width) bg-(--bar) transition-all duration-150 ease-out motion-reduce:transition-none",
+                    "group-pressed:top-[0.4rem] group-pressed:rotate-45 top-[--spacing(2.6)]"
                   )}
                 />
-              </span>
+              </div>
               <span className="sr-only">Toggle Menu</span>
-            </span>
+            </div>
           </Button>
-          <Sheet
-            position="right"
-            className="w-[min(22rem,90vw)] bg-background sm:max-w-88 **:data-[slot=dialog]:h-full **:data-[slot=dialog]:max-h-full [--visual-viewport-vertical-padding:0px]"
+          <Popover
+            placement="bottom"
+            offset={4}
+            className={twJoin([
+              "flex h-dvh flex-col overflow-hidden bg-background outline-hidden",
+              "entering:fade-in entering:animate-in entering:duration-200 entering:ease-out",
+              "exiting:fade-out exiting:animate-out exiting:ease-out",
+              "placement-bottom:entering:slide-in-from-top-1",
+              "placement-bottom:exiting:slide-out-to-top-1",
+              "isolate z-50 w-full px-1 pt-2.5 pb-[max(0.25rem,env(safe-area-inset-bottom))]",
+            ])}
+            containerPadding={0}
           >
-            <SheetHeader className="flex justify-between gap-x-2">
-              <SheetTitle className="flex items-center gap-x-3">
-                <Logo />{" "}
-                <span>
-                  Intent <span className="text-muted-foreground">UI</span>
-                </span>
-              </SheetTitle>
-              <SheetClose isCircle size="sq-sm" className="-mr-4">
-                <XMarkIcon />
-              </SheetClose>
-            </SheetHeader>
-            <Aside
-              onNavigate={() => setOpen(false)}
-              className="relative min-h-0 flex-1 h-auto sm:top-auto sm:h-auto sm:w-full [&>[data-docs-sidebar-scroll]]:py-6"
+            <PrimitiveMenu
+              className="flex min-h-0 flex-col overflow-y-auto outline-hidden"
+              aria-label="Menu"
             >
-              <AsideLink href="/" onPress={() => setOpen(false)}>
-                <HomeIcon />
-                Home
-              </AsideLink>
-              {menus
-                .filter((menu) => !["Components", "Blocks", "Themes"].includes(menu.label))
-                .map((menu) => (
-                  <AsideLink
-                    key={menu.href}
+              {menus.map((menu) => {
+                const active = activeSection === (menu.section ?? menu.href)
+                return (
+                  <PrimitiveMenuItem
+                    key={menu.label}
+                    textValue={menu.label}
                     href={menu.href}
-                    target={menu.on ? "_blank" : undefined}
-                    onPress={() => setOpen(false)}
+                    target={menu.target}
+                    aria-current={
+                      active ? (pathname === menu.href ? "page" : "location") : undefined
+                    }
+                    className={twJoin(
+                      "hover:bg-secondary focus-visible:bg-secondary outline-hidden flex items-center gap-2 w-full rounded-lg px-4 py-2 text-xl font-medium",
+                      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    )}
                   >
-                    {menu.icon && <menu.icon />}
                     {menu.label}
-                  </AsideLink>
-                ))}
-            </Aside>
-            <SheetFooter className="px-4 border-t border-page">
-              <ul>
-                <AsideLink href={app.links.twitter} target="_blank" onPress={() => setOpen(false)}>
-                  <BrandXIcon /> Twitter
-                </AsideLink>
-                <AsideLink href={app.links.discord} target="_blank" onPress={() => setOpen(false)}>
-                  <BrandDiscordIcon /> Discord
-                </AsideLink>
-                <AsideLink href={app.links.github} target="_blank" onPress={() => setOpen(false)}>
-                  <BrandGithubIcon /> Github
-                </AsideLink>
-              </ul>
-            </SheetFooter>
-          </Sheet>
-        </SheetTrigger>
+                    {menu.target === "_blank" && (
+                      <ArrowUpRightIcon aria-hidden className="size-4 ml-auto" />
+                    )}
+                  </PrimitiveMenuItem>
+                )
+              })}
+            </PrimitiveMenu>
+            <div className="mt-auto grid shrink-0 grid-cols-3 gap-x-2 py-4 pl-4 pr-3">
+              <Link
+                target="_blank"
+                className={tissueButton({ isCircle: false })}
+                href="https://discord.com/invite/DYmVJ66JUD"
+              >
+                <IconBrandDiscord />
+                Discord
+              </Link>
+              <Link
+                target="_blank"
+                className={tissueButton({ isCircle: false })}
+                href="https://x.com/intentui?_intent=follow"
+              >
+                <IconBrandX />X
+              </Link>
+              <Link
+                target="_blank"
+                className={tissueButton({ isCircle: false })}
+                href="https://github.com/irsyadadl/intentui"
+              >
+                <IconBrandGithub />
+                Github
+              </Link>
+            </div>
+          </Popover>
+        </PrimitiveMenuTrigger>
       </div>
-    </nav>
+    </div>
   )
 }
