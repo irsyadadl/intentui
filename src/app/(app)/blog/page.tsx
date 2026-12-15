@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { blog } from "#site/content"
+import { blog } from "@/lib/source"
 import { JsonLd } from "@/components/json-ld"
 import { PageContainer } from "@/components/page-container"
 import { Avatar } from "@/components/ui/avatar"
@@ -47,7 +47,7 @@ export default function Page() {
         <div className="border-x border-page">
           <div className="mx-auto flex flex-col">
             <div className="grid *:bg-background gap-px bg-page grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-              {blog
+              {blog.entries
                 .sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime())
                 .map((item) => (
                   <div

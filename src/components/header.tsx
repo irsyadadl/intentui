@@ -2,12 +2,15 @@ import { cn } from "cn"
 import { PageContainer } from "@/components/page-container"
 import { Heading, type HeadingProps } from "@/components/ui/heading"
 import { Text } from "@/components/ui/text"
+import { FadeIn } from "@/components/fade-in"
 
 export function Header({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div className={cn("border-page", className)}>
       <PageContainer>
-        <div className="border-page pt-32 pb-12 lg:border-x lg:px-6 lg:pt-56">{props.children}</div>
+        <div className="border-page pt-32 pb-12 lg:border-x lg:px-6 lg:pt-56">
+          <FadeIn>{props.children}</FadeIn>
+        </div>
       </PageContainer>
     </div>
   )

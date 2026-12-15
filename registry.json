@@ -6383,6 +6383,7 @@
       "name": "select-section-example",
       "title": "Select Section",
       "description": "select-section-example",
+      "dependencies": ["react-aria-components"],
       "registryDependencies": ["http://localhost:3000/r/select"],
       "files": [
         {
@@ -6867,6 +6868,7 @@
       "name": "combo-box-section-example",
       "title": "Combo Box Section",
       "description": "combo-box-section-example",
+      "dependencies": ["react-aria-components"],
       "registryDependencies": [
         "http://localhost:3000/r/combo-box",
         "http://localhost:3000/r/field"
@@ -12040,6 +12042,7 @@
       "name": "list-box-section-example",
       "title": "List Box Section",
       "description": "list-box-section-example",
+      "dependencies": ["react-aria-components"],
       "registryDependencies": ["http://localhost:3000/r/list-box"],
       "files": [
         {

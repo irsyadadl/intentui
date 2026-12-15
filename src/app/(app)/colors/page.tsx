@@ -1,6 +1,6 @@
 import { ColorPalette } from "@/app/(app)/colors/(colors)/color-palette"
 import { DesignIntentui } from "@/app/(home)/partials/design-intentui"
-import { Header, HeaderDescription, HeaderInner, HeaderTitle } from "@/components/header"
+import { Header, HeaderInner, HeaderTitle } from "@/components/header"
 import { JsonLd } from "@/components/json-ld"
 import { PageContainer } from "@/components/page-container"
 import { app } from "@/config/app"
@@ -38,11 +38,7 @@ export default async function Page() {
       <JsonLd data={jsonLd} />
       <Header className="border-page border-b">
         <HeaderInner>
-          <HeaderTitle>Colors</HeaderTitle>
-          <HeaderDescription>
-            Browse palettes, choose a base color, then instantly create a full ramp with copy-ready
-            output.
-          </HeaderDescription>
+          <HeaderTitle>Explore palettes and generate custom color ramps.</HeaderTitle>
         </HeaderInner>
       </Header>
       <PageContainer>

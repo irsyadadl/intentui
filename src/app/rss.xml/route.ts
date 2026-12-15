@@ -1,6 +1,6 @@
 import { generateRegistryRssFeed, type UrlResolverByItem } from "@wandry/analytics-sdk"
 import type { NextRequest } from "next/server"
-import { docs } from "#site/content"
+import { docs } from "@/lib/source"
 import { app } from "@/config/app"
 
 export const revalidate = 3600
@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
   const rssXml = await generateRegistryRssFeed({
     baseUrl,
     componentsUrl: ((item) => {
-      const originalUrl = docs
+      const originalUrl = docs.docs
         .map((i) => i.info.path)
         .find((i) => i?.split("/").at(-1)?.split(".")[0] === item.title)
         ?.replace(".mdx", "")
