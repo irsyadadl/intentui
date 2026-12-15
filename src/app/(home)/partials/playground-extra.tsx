@@ -36,9 +36,9 @@ interface ToggleProps {
 
 function Toggle({ label, value, onChange }: ToggleProps) {
   return (
-      <SwitchField isSelected={value} onChange={onChange}>
-        <Switch>{label}</Switch>
-      </SwitchField>
+    <SwitchField isSelected={value} onChange={onChange}>
+      <Switch>{label}</Switch>
+    </SwitchField>
   )
 }
 
@@ -59,33 +59,37 @@ function MenuExample() {
   const [disabled, setDisabled] = useState(false)
 
   const preview = (
-      <MenuTrigger>
-        <Button intent="outline">Filter by team</Button>
-        <Menu key={mode} placement={placement} selectionMode={mode} aria-label="Teams">
-          {tasks.map((team) => (
-              <MenuItem key={team} id={team} isDisabled={disabled && team === "Support"}>
-                <MenuLabel>{team}</MenuLabel>
-              </MenuItem>
-          ))}
-        </Menu>
-      </MenuTrigger>
+    <MenuTrigger>
+      <Button intent="outline">Filter by team</Button>
+      <Menu key={mode} placement={placement} selectionMode={mode} aria-label="Teams">
+        {tasks.map((team) => (
+          <MenuItem key={team} id={team} isDisabled={disabled && team === "Support"}>
+            <MenuLabel>{team}</MenuLabel>
+          </MenuItem>
+        ))}
+      </Menu>
+    </MenuTrigger>
   )
 
   const code = `<MenuTrigger>
   <Button intent="outline">Filter by team</Button>
   <Menu aria-label="Teams" placement="${placement}" selectionMode="${mode}">
-${tasks.map((team) => `    <MenuItem id="${team}"${disabled && team === "Support" ? " isDisabled" : ""}>
+${tasks
+  .map(
+    (team) => `    <MenuItem id="${team}"${disabled && team === "Support" ? " isDisabled" : ""}>
       <MenuLabel>${team}</MenuLabel>
-    </MenuItem>`).join("\n")}
+    </MenuItem>`
+  )
+  .join("\n")}
   </Menu>
 </MenuTrigger>`
 
   return (
-      <Frame wide preview={preview} code={code}>
-        <Choice label="Placement" options={placements} value={placement} onChange={setPlacement} />
-        <Choice label="Selection mode" options={modes} value={mode} onChange={setMode} />
-        <Toggle label="Disable Support" value={disabled} onChange={setDisabled} />
-      </Frame>
+    <Frame wide preview={preview} code={code}>
+      <Choice label="Placement" options={placements} value={placement} onChange={setPlacement} />
+      <Choice label="Selection mode" options={modes} value={mode} onChange={setMode} />
+      <Toggle label="Disable Support" value={disabled} onChange={setDisabled} />
+    </Frame>
   )
 }
 
@@ -98,23 +102,23 @@ function SliderExample() {
   const style = orientation === "vertical" ? "h-48" : "w-full max-w-xs"
 
   const preview = (
-      <div className={style}>
-        <Slider
-            key={String(range) + step}
-            aria-label="Volume"
-            orientation={orientation}
-            defaultValue={range ? [20, 80] : 40}
-            step={Number(step)}
-            isDisabled={disabled}
-        >
-          <SliderOutput className="whitespace-nowrap" />
-          <SliderTrack>
-            <SliderFill />
-            <SliderThumb index={0} />
-            {range && <SliderThumb index={1} />}
-          </SliderTrack>
-        </Slider>
-      </div>
+    <div className={style}>
+      <Slider
+        key={String(range) + step}
+        aria-label="Volume"
+        orientation={orientation}
+        defaultValue={range ? [20, 80] : 40}
+        step={Number(step)}
+        isDisabled={disabled}
+      >
+        <SliderOutput className="whitespace-nowrap" />
+        <SliderTrack>
+          <SliderFill />
+          <SliderThumb index={0} />
+          {range && <SliderThumb index={1} />}
+        </SliderTrack>
+      </Slider>
+    </div>
   )
 
   const code = `<div className="${style}">
@@ -128,17 +132,17 @@ function SliderExample() {
 </div>`
 
   return (
-      <Frame wide preview={preview} code={code}>
-        <Choice
-            label="Orientation"
-            options={orientations}
-            value={orientation}
-            onChange={setOrientation}
-        />
-        <Choice label="Step" options={["1", "5", "10", "20"]} value={step} onChange={setStep} />
-        <Toggle label="Range" value={range} onChange={setRange} />
-        <Toggle label="Disabled" value={disabled} onChange={setDisabled} />
-      </Frame>
+    <Frame wide preview={preview} code={code}>
+      <Choice
+        label="Orientation"
+        options={orientations}
+        value={orientation}
+        onChange={setOrientation}
+      />
+      <Choice label="Step" options={["1", "5", "10", "20"]} value={step} onChange={setStep} />
+      <Toggle label="Range" value={range} onChange={setRange} />
+      <Toggle label="Disabled" value={disabled} onChange={setDisabled} />
+    </Frame>
   )
 }
 
@@ -150,47 +154,47 @@ function ColorExample() {
   const output = alpha ? ({ hex: "hexa", rgb: "rgba", hsl: "hsla" } as const)[format] : format
 
   const preview = (
-      <ColorPicker value={color} onChange={setColor}>
-        <PopoverTrigger>
-          <Button intent="plain" data-slot="control">
-            <ColorSwatch />
-            Select color
-          </Button>
-          <Popover aria-label="Choose color" className="[--gutter:--spacing(1)]">
-            <PopoverBody>
-              <div className="space-y-(--gutter)">
-                <ColorArea
-                    colorSpace="rgb"
-                    xChannel="red"
-                    yChannel="green"
-                    xName="red"
-                    yName="green"
-                />
-                <ColorSlider colorSpace="hsb" channel="hue">
+    <ColorPicker value={color} onChange={setColor}>
+      <PopoverTrigger>
+        <Button intent="plain" data-slot="control">
+          <ColorSwatch />
+          Select color
+        </Button>
+        <Popover aria-label="Choose color" className="[--gutter:--spacing(1)]">
+          <PopoverBody>
+            <div className="space-y-(--gutter)">
+              <ColorArea
+                colorSpace="rgb"
+                xChannel="red"
+                yChannel="green"
+                xName="red"
+                yName="green"
+              />
+              <ColorSlider colorSpace="hsb" channel="hue">
+                <ColorSliderTrack>
+                  <ColorThumb />
+                </ColorSliderTrack>
+              </ColorSlider>
+              {alpha && (
+                <ColorSlider colorSpace="hsb" channel="alpha">
                   <ColorSliderTrack>
                     <ColorThumb />
                   </ColorSliderTrack>
                 </ColorSlider>
-                {alpha && (
-                    <ColorSlider colorSpace="hsb" channel="alpha">
-                      <ColorSliderTrack>
-                        <ColorThumb />
-                      </ColorSliderTrack>
-                    </ColorSlider>
-                )}
-                <ColorField aria-label="Color">
-                  <Input />
-                </ColorField>
-                {output !== "hex" && (
-                    <output className="block text-center font-mono text-xs">
-                      {color.toString(output)}
-                    </output>
-                )}
-              </div>
-            </PopoverBody>
-          </Popover>
-        </PopoverTrigger>
-      </ColorPicker>
+              )}
+              <ColorField aria-label="Color">
+                <Input />
+              </ColorField>
+              {output !== "hex" && (
+                <output className="block text-center font-mono text-xs">
+                  {color.toString(output)}
+                </output>
+              )}
+            </div>
+          </PopoverBody>
+        </Popover>
+      </PopoverTrigger>
+    </ColorPicker>
   )
 
   const code = `"use client"
@@ -233,14 +237,14 @@ export default function ColorPickerDemo() {
                 </ColorSliderTrack>
               </ColorSlider>
 ${
-      alpha
-          ? `              <ColorSlider colorSpace="hsb" channel="alpha">
+  alpha
+    ? `              <ColorSlider colorSpace="hsb" channel="alpha">
                 <ColorSliderTrack>
                   <ColorThumb />
                 </ColorSliderTrack>
               </ColorSlider>\n`
-          : ""
-  }              <ColorField aria-label="Color">
+    : ""
+}              <ColorField aria-label="Color">
                 <Input />
               </ColorField>${output !== "hex" ? `\n              <output className="block text-center font-mono text-xs">{color.toString("${output}")}</output>` : ""}
             </div>
@@ -252,9 +256,9 @@ ${
 }`
 
   return (
-      <Frame wide preview={preview} code={code}>
-        <Choice label="Color format" options={formats} value={format} onChange={setFormat} />
-        <Toggle label="Alpha channel" value={alpha} onChange={setAlpha} />
-      </Frame>
+    <Frame wide preview={preview} code={code}>
+      <Choice label="Color format" options={formats} value={format} onChange={setFormat} />
+      <Toggle label="Alpha channel" value={alpha} onChange={setAlpha} />
+    </Frame>
   )
 }
