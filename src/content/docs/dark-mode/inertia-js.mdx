@@ -5,17 +5,20 @@ order: 2
 published: true
 ---
 
+## Dependencies
+
+Install Heroicons for the theme switcher.
+
+<PackageCommand command="npm i @heroicons/react"/>
+
+The switcher uses the Intent UI `Button`. Add it if you haven't already.
+
+<PackageCommand command="npx shadcn@latest add @intentui/button"/>
+
 ## Provider and switcher
-Create `resources/js/providers/theme-provider.tsx` and `resources/js/components/theme-switcher.tsx`:
-```
-resources/js
-├── components
-│   └── theme-switcher.tsx
-│   └── ...
-├── providers
-│   └── theme-provider.tsx
-│   ...
-```
+
+Create these files under `resources/js`. The examples assume `@/` points to that directory.
+
 <CodeBlock
     source={{
         'providers/theme-provider.tsx': 'dark-mode/vite/theme-provider.tsx',
@@ -23,8 +26,24 @@ resources/js
     }} />
 
 ## Usage
-Add the provider to `app.tsx`:
+
+Wrap the app with `ThemeProvider` in `resources/js/app.tsx`.
+
 <CodeBlock
     source={{
         'app.tsx': 'dark-mode/inertia/app.tsx',
     }} />
+
+Render `ThemeSwitcher` inside `ThemeProvider`, for example in your site header.
+
+```tsx
+import { ThemeSwitcher } from "@/components/theme-switcher"
+
+export function Header() {
+  return (
+    <header>
+      <ThemeSwitcher />
+    </header>
+  )
+}
+```

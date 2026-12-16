@@ -8,26 +8,36 @@ published: true
 ## Starter kit
 Use the <NewTab href="https://github.com/intentui/vite">Vite starter kit</NewTab> for a project with Intent UI configured.
 
-## Provider and switcher
-Install `@heroicons/react` for the switcher icons.
+## Dependencies
+
+Install Heroicons for the theme switcher.
+
 <PackageCommand command="npm i @heroicons/react"/>
 
-Create `theme-provider.tsx` and `theme-switcher.tsx`:
+The switcher uses the Intent UI `Button`. Add it if you haven't already.
+
+<PackageCommand command="npx shadcn@latest add @intentui/button"/>
+
+## Provider and switcher
+
+Create these files under `src`. The examples assume `@/` points to that directory.
+
 <CodeBlock
     source={{
-        'theme-provider.tsx': 'dark-mode/vite/theme-provider.tsx',
-        'theme-switcher.tsx': 'dark-mode/vite/theme-switcher.tsx',
+        'providers/theme-provider.tsx': 'dark-mode/vite/theme-provider.tsx',
+        'components/theme-switcher.tsx': 'dark-mode/vite/theme-switcher.tsx',
     }} />
 
 ## Usage
-Wrap `App` with `ThemeProvider` in your Vite entry file:
 
-```tsx {5} {9-11}
+Wrap `App` with `ThemeProvider` in `src/main.tsx`.
+
+```tsx {5,9-11}
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'
 import './index.css'
-import { ThemeProvider } from './components/theme-provider.tsx'
+import { ThemeProvider } from '@/providers/theme-provider'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -36,4 +46,18 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ThemeProvider>
   </React.StrictMode>,
 )
+```
+
+Render `ThemeSwitcher` inside `ThemeProvider`, for example in your site header.
+
+```tsx
+import { ThemeSwitcher } from "@/components/theme-switcher"
+
+export function Header() {
+  return (
+    <header>
+      <ThemeSwitcher />
+    </header>
+  )
+}
 ```

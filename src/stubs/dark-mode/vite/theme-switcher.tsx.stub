@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline"
-import { useTheme } from "@/components/providers/theme-provider"
+import { useTheme } from "@/providers/theme-provider"
 
 interface Props {
   appearance?: "plain" | "outline"
