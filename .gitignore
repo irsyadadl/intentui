@@ -1,4 +1,5 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+./PAPER_PROGRESS.md
 /.idea
 /__registry__
 /public/registry
