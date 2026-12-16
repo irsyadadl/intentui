@@ -25,10 +25,13 @@ Virtualizer and its layouts are provided by React Aria Components.
 Pair `Virtualizer` with a layout and a supported collection component.
 
 ```tsx
+import { ListBox, ListBoxItem } from "react-aria-components/ListBox"
 import {
   ListLayout,
   Virtualizer,
 } from "react-aria-components/Virtualizer"
+
+const items = Array.from({ length: 5000 }, (_, id) => ({ id, name: `Item ${id + 1}` }))
 ```
 
 ```tsx
@@ -36,7 +39,9 @@ import {
   layout={ListLayout}
   layoutOptions={{ rowSize: 36, gap: 4, padding: 4 }}
 >
-  <ListBox items={items}>{/* items */}</ListBox>
+  <ListBox aria-label="Items" items={items} className="h-64 overflow-auto">
+    {(item) => <ListBoxItem id={item.id}>{item.name}</ListBoxItem>}
+  </ListBox>
 </Virtualizer>
 ```
 

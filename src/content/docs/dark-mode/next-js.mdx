@@ -5,32 +5,56 @@ order: 4
 published: true
 ---
 
-## Next themes
-Use `next-themes` to manage dark mode in Next.js. The switcher uses `SunIcon` and `MoonIcon` from `@heroicons/react`.
+## Dependencies
+
+Use `next-themes` to manage the theme and Heroicons for the switcher.
+
 <PackageCommand command="npm i next-themes @heroicons/react"/>
 
+The switcher uses the Intent UI `Button`. Add it if you haven't already.
+
+<PackageCommand command="npx shadcn@latest add @intentui/button"/>
+
 ## Provider and switcher
-Create the theme provider and switcher:
+
+Create these files under your project root. The examples assume `@/` points to that directory.
+
 <CodeBlock
     source={{
-        'theme-provider.tsx': 'dark-mode/nextjs/theme-provider.tsx',
-        'theme-switcher.tsx': 'dark-mode/nextjs/theme-switcher.tsx',
+        'components/theme-provider.tsx': 'dark-mode/nextjs/theme-provider.tsx',
+        'components/theme-switcher.tsx': 'dark-mode/nextjs/theme-switcher.tsx',
     }} />
+
 ## Usage
-Add the provider to your root layout:
+
+In `app/layout.tsx`, set `attribute="class"` so the provider applies the `dark` class to `<html>`.
 
 ```tsx {1,7-9}
-import { Providers } from '@/components/providers'
+import { ThemeProvider } from '@/components/theme-provider'
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Providers>
+        <ThemeProvider attribute="class">
           {children}
-        </Providers>
+        </ThemeProvider>
       </body>
     </html>
+  )
+}
+```
+
+Render `ThemeSwitcher` inside `ThemeProvider`, for example in your site header.
+
+```tsx
+import { ThemeSwitcher } from "@/components/theme-switcher"
+
+export function Header() {
+  return (
+    <header>
+      <ThemeSwitcher />
+    </header>
   )
 }
 ```

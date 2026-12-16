@@ -1,15 +1,17 @@
 "use client"
 
-import { ComputerDesktopIcon, MoonIcon, SunIcon } from "@intentui/icons"
-import { useTheme } from "next-themes"
+import { ComputerDesktopIcon, MoonIcon, SunIcon } from "@heroicons/react/24/outline"
+import { useEffect, useState } from "react"
+import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 
-export function ThemeSwitcher({
-  shape = "square",
-  appearance = "outline",
-  ...props
-}: React.ComponentProps<typeof Button>) {
+export function ThemeSwitcher() {
+  const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
+
+  useEffect(() => setMounted(true), [])
+
+  if (!mounted) return null
 
   const toggleTheme = () => {
     const nextTheme = theme === "light" ? "dark" : theme === "dark" ? "system" : "light"
@@ -18,12 +20,10 @@ export function ThemeSwitcher({
 
   return (
     <Button
-      shape={shape}
-      intent={appearance}
+      intent="outline"
       size="sq-sm"
       aria-label="Switch theme"
       onPress={toggleTheme}
-      {...props}
     >
       {theme === "light" ? <SunIcon /> : theme === "dark" ? <MoonIcon /> : <ComputerDesktopIcon />}
     </Button>

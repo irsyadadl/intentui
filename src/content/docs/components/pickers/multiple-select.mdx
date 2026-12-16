@@ -4,7 +4,7 @@ description: "Select multiple options and display the selections as tags."
 order: 3
 status: alpha
 published: true
-references: ["https://react-aria.adobe.com/TagGroup#api"]
+references: ["https://react-aria.adobe.com/Select#api"]
 ---
 
 <How toUse="pickers/multiple-select/multiple-select-example" />
@@ -20,13 +20,18 @@ Add the component with the CLI.
 ## Manual installation
 
 Install the dependencies, then copy the component source into your project.
-<PackageCommand command="npm i react-aria-components react-aria @heroicons/react"/>
+<PackageCommand command="npm i react-aria-components cn tailwind-variants @heroicons/react"/>
 
 <SourceCode toShow='multiple-select' />
 
 ## Anatomy
 ```
-import { MultipleSelect, MultipleSelectItem, MultipleSelectLabel, MultipleSelectSection } from "@/components/ui/multiple-select"
+import { MultipleSelect, MultipleSelectContent, MultipleSelectItem } from "@/components/ui/multiple-select"
+
+const fruits = [
+  { id: 1, name: "Apple" },
+  { id: 2, name: "Banana" },
+]
 ```
 
 ```
@@ -38,7 +43,7 @@ import { MultipleSelect, MultipleSelectItem, MultipleSelectLabel, MultipleSelect
   <MultipleSelectContent items={fruits}>
     {(item) => {
       return (
-        <MultipleSelectItem textValue={item.name}>
+        <MultipleSelectItem id={item.id} textValue={item.name}>
           {item.name}
         </MultipleSelectItem>
       )
@@ -50,7 +55,7 @@ import { MultipleSelect, MultipleSelectItem, MultipleSelectLabel, MultipleSelect
 ## Examples
 
 ### Controlled
-This component lets you select tags dynamically, updating the list with callbacks on add and remove. It displays selected tags with Tag components and logs each action.
+Use `value` and `onChange` to keep the selected item IDs in React state.
 <How toUse="pickers/multiple-select/multiple-select-controlled-example" />
 
 ### Invalid
@@ -94,6 +99,6 @@ When the component is disabled, it prevents the user from adding or removing tag
   </ApiDescription>
   <ApiParameter name="className" type='string' />
   <ApiReference>
-    See the [React Aria](https://react-aria.adobe.com/TagGroup#api) for the full API reference.
+    See the [React Aria ListBox API](https://react-aria.adobe.com/ListBox#api) for item props.
   </ApiReference>
 </ApiParameters>
