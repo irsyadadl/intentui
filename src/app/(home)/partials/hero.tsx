@@ -12,8 +12,8 @@ export function Hero() {
       <PageContainer>
         <div className="border-page sm:border-x pb-16 sm:px-6 sm:pb-24 pt-36 sm:pt-52 bg-background">
           <div className="text-left">
-            <h1 className="mt-4 mb-4 max-w-xl pb-1 font-medium text-4xl/12 text-foreground tracking-tight lg:mb-6">
-              Accessible react components to copy, customize, and make your own.
+            <h1 className="mt-4 mb-4 max-w-xl pb-1 font-medium text-[2rem]/[1.3] sm:text-[2.2rem]/[1.25] text-foreground tracking-tight lg:mb-6">
+              Build better interfaces with accessible, beautifully crafted components.
             </h1>
             <div className="max-w-2xl space-y-4 text-base text-muted-foreground leading-relaxed md:leading-relaxed lg:text-base [&_strong]:font-normal [&_strong]:text-foreground">
               <p>
