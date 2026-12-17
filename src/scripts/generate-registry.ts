@@ -106,7 +106,7 @@ const themeDefs = [
   ["theme-green", greenLight, greenDark],
   ["theme-lime", limeLight, limeDark],
   ["theme-cyan", cyanLight, cyanDark],
-]
+] satisfies [string, typeof defaultLight, typeof defaultDark][]
 
 type Token = Record<string, string>
 
@@ -137,9 +137,7 @@ const makeThemeItem = (name: string, light: Token, dark: Token) => {
   return registryItemSchema.parse(base)
 }
 
-const themeItems = themeDefs.map(([name, light, dark]) =>
-  makeThemeItem(name as string, light as Token, dark as Token)
-)
+const themeItems = themeDefs.map(([name, light, dark]) => makeThemeItem(name, light, dark))
 
 const read = async (p: string) => fs.readFile(p, "utf8")
 const write = async (p: string, c: string) => {
@@ -375,19 +373,21 @@ const fileEntryOther = async (
   return { path: rel, type, content, target }
 }
 
-// Include subtle and overlay tokens used directly by each component. Dependencies carry their own tokens.
-const componentCssVars = (code: string) => {
+// Navbar and sidebar own their full palettes, including tokens used by consumers.
+const componentCssVars = (name: string, code: string) => {
   const light: Token = {}
   const dark: Token = {}
   const theme: Token = {}
   for (const [variable, value] of Object.entries(defaultLight)) {
     const token = variable.replace(/^--/, "")
+    const ownsToken =
+      (name === "navbar" || name === "sidebar") && (token === name || token.startsWith(`${name}-`))
     const isComponentToken =
       token.includes("-subtle") || token === "overlay" || token === "overlay-foreground"
     const tokenPattern = token.startsWith("overlay")
       ? `(?:\\b(?:bg|text|border|ring|outline|fill|stroke|shadow|from|via|to)-|--(?:color-)?)${escapeRegExp(token)}(?![\\w-])`
       : `\\b${escapeRegExp(token)}(?![\\w-])`
-    if (!isComponentToken || !new RegExp(tokenPattern).test(code)) continue
+    if (!ownsToken && (!isComponentToken || !new RegExp(tokenPattern).test(code))) continue
     const darkValue = (defaultDark as Token)[variable]
     const mapping = (baseTheme as Token)[`color-${token}`]
     if (!darkValue || !mapping) throw new Error(`Missing component theme token: ${token}`)
@@ -405,7 +405,7 @@ const buildComponentItem = async (absPath: string) => {
   const deps = [...new Set([...topLevelPackages(specs), "tailwindcss-react-aria-components"])]
   const regDeps = await findInternalDepsForFile(absPath, specs)
   const files: FileOut[] = [await fileEntryOther(absPath, "registry:ui")]
-  const cssVars = componentCssVars(code).cssVars
+  const cssVars = componentCssVars(name, code).cssVars
   const raw = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json",
     extends: "none",
