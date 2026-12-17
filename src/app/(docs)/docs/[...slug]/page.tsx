@@ -144,7 +144,7 @@ export default async function Page(props: DocPageProps) {
       {/* Center */}
       <div className="w-full min-w-0 border-page py-8 sm:pb-24 sm:pt-14 xl:border-x">
         <div className="mx-auto xl:max-w-3xl sm:px-6">
-          <div className="mb-3 flex flex-col justify-between sm:flex-row gap-6 sm:items-center sm:mb-12">
+          <div className="mb-8 flex flex-col justify-between sm:flex-row gap-6 sm:items-center sm:mb-12">
             <h1 className="flex-1 font-normal text-3xl tracking-tight">{doc.title}</h1>
             <div className="flex items-center gap-x-1.5">
               {doc.references && doc.references?.length > 0 && (
@@ -153,7 +153,7 @@ export default async function Page(props: DocPageProps) {
               <OpenIn page={pageText} url={page.url} />
             </div>
           </div>
-          <div className="typeset typeset-docs [&_:is(h2,h3,h4)[id]]:scroll-mt-[calc(var(--docs-nav-height)+--spacing(14))]">
+          <div className="typeset typeset-docs [&_:is(h2,h3,h4)[id]]:scroll-mt-[calc(var(--docs-nav-height)+(--spacing(14)))]">
             <MDX components={mdxComponents} />
           </div>
 

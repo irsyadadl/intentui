@@ -32,6 +32,41 @@ Install the dependencies, then copy the component source into your project.
 
 <SourceCode toShow={'navbar'} />
 
+## CSS variables
+The navbar uses your theme’s secondary colors for accents and its border color for dividers. Add these defaults to your stylesheet or customize the colors on the [theme page](/themes).
+
+```
+@theme inline {
+  --color-navbar: var(--navbar);
+  --color-navbar-foreground: var(--navbar-foreground);
+  --color-navbar-primary: var(--navbar-primary);
+  --color-navbar-primary-foreground: var(--navbar-primary-foreground);
+  --color-navbar-accent: var(--navbar-accent);
+  --color-navbar-accent-foreground: var(--navbar-accent-foreground);
+  --color-navbar-border: var(--navbar-border);
+}
+
+:root {
+  --navbar: oklch(0.988 0 0);
+  --navbar-foreground: var(--color-zinc-950);
+  --navbar-primary: var(--navbar-foreground);
+  --navbar-primary-foreground: var(--navbar-foreground);
+  --navbar-accent: var(--secondary);
+  --navbar-accent-foreground: var(--secondary-foreground);
+  --navbar-border: var(--border);
+}
+
+.dark {
+  --navbar: oklch(0.17 0.006 285.885);
+  --navbar-foreground: var(--color-zinc-50);
+  --navbar-primary: var(--navbar-foreground);
+  --navbar-primary-foreground: var(--navbar-foreground);
+  --navbar-accent: var(--secondary);
+  --navbar-accent-foreground: var(--secondary-foreground);
+  --navbar-border: var(--border);
+}
+```
+
 ## Anatomy
 ```
 import { IconChevronsY } from "@heroicons/react"
