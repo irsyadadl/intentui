@@ -19,6 +19,35 @@ Install the dependencies, then copy the component source into your project.
 
 <SourceCode toShow={'chart'} />
 
+## CSS variables
+Use `--chart-1` through `--chart-5` to set the colors of your data series. Add these defaults to your stylesheet or customize the colors on the [theme page](/themes).
+
+```
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+}
+
+:root {
+  --chart-1: oklch(0.546 0.245 262.881);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.707 0.165 254.624);
+  --chart-4: oklch(0.809 0.105 251.813);
+  --chart-5: oklch(0.882 0.059 254.128);
+}
+
+.dark {
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.707 0.165 254.624);
+  --chart-4: oklch(0.809 0.105 251.813);
+  --chart-5: oklch(0.882 0.059 254.128);
+}
+```
+
 ## Hooks
 For responsive charts, you can use this hook (`hooks/use-mobile.ts`):
 ```tsx

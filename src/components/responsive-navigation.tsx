@@ -9,10 +9,10 @@ import {
 } from "react-aria-components/Menu"
 import { Popover } from "react-aria-components/Popover"
 import { twJoin } from "cn"
-import { Button } from "@/components/ui/button"
+import { Button, buttonStyles } from "@/components/ui/button"
 import { Link } from "react-aria-components/Link"
 import { tissueButton } from "@/lib/utils"
-import { IconBrandDiscord, IconBrandGithub, IconBrandX } from "@intentui/icons"
+import { IconBrandGithub } from "@intentui/icons"
 import { BrandIntentuiIcon } from "@/components/icons/brand-intentui-icon"
 
 const menus = [
@@ -51,8 +51,13 @@ const menus = [
     target: "_blank",
   },
   {
-    label: "Design.",
-    href: "https://design.intentui.com/?utm_source=intentui&utm_medium=navigation&utm_campaign=mobile_nav",
+    label: "Discord.",
+    href: "https://discord.com/invite/DYmVJ66JUD",
+    target: "_blank",
+  },
+  {
+    label: "X / Twitter",
+    href: "https://x.com/intentui?_intent=follow",
     target: "_blank",
   },
 ]
@@ -138,29 +143,21 @@ export function ResponsiveNavigation({ setOpen }: { setOpen: (open: boolean) => 
                 )
               })}
             </PrimitiveMenu>
-            <div className="mt-auto grid shrink-0 grid-cols-3 gap-x-2 py-4 pl-4 pr-3">
+            <div className="mt-auto grid shrink-0 grid-cols-2 gap-x-1.5 py-4 pl-4 pr-3">
               <Link
                 target="_blank"
-                className={tissueButton({ isCircle: false })}
-                href="https://discord.com/invite/DYmVJ66JUD"
-              >
-                <IconBrandDiscord />
-                Discord
-              </Link>
-              <Link
-                target="_blank"
-                className={tissueButton({ isCircle: false })}
-                href="https://x.com/intentui?_intent=follow"
-              >
-                <IconBrandX />X
-              </Link>
-              <Link
-                target="_blank"
-                className={tissueButton({ isCircle: false })}
+                className={buttonStyles({ intent: "outline", isCircle: true })}
                 href="https://github.com/irsyadadl/intentui"
               >
                 <IconBrandGithub />
                 Github
+              </Link>
+              <Link
+                target="_blank"
+                className={tissueButton()}
+                href="https://design.intentui.com/?utm_source=intentui&utm_medium=navigation&utm_campaign=mobile_nav"
+              >
+                Design.
               </Link>
             </div>
           </Popover>

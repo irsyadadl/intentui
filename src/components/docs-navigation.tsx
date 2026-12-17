@@ -13,7 +13,7 @@ import { Logo } from "@/components/logo"
 export function DocsNavigation() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="lg:hidden flex border-y py-1 px-2 items-center justify-between">
+    <div className="lg:hidden flex border-y py-1 px-2 items-center justify-between border-page">
       <SheetTrigger isOpen={open} onOpenChange={setOpen}>
         <Button
           aria-label="Toggle menu"
@@ -32,7 +32,8 @@ export function DocsNavigation() {
         </Button>
         <Sheet
           position="left"
-          className="w-[min(22rem,80vw)] bg-background sm:max-w-88 **:data-[slot=dialog]:h-full **:data-[slot=dialog]:max-h-full [--visual-viewport-vertical-padding:0px]"
+          isFloat
+          className="w-[min(22rem,80vw)] dark:data-[float=true]:ring-page bg-background sm:max-w-88 **:data-[slot=dialog]:h-full **:data-[slot=dialog]:max-h-full [--visual-viewport-vertical-padding:0px]"
           overlay={{
             className: "backdrop-blur-xs",
           }}
