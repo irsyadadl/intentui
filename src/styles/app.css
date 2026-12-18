@@ -21,7 +21,6 @@
   --color-shiki-border: var(--input);
 
   --color-border: var(--border);
-  --color-page: var(--page);
   --color-input: var(--input);
 
   --color-ring: var(--ring);
@@ -167,7 +166,6 @@
   --danger-subtle-foreground: oklch(0.505 0.213 27.518);
 
   --border: var(--color-zinc-300);
-  --page: var(--color-zinc-300);
   --input: oklch(0.871 0.006 286.286);
   --ring: oklch(0.546 0.245 262.881);
 
@@ -244,9 +242,8 @@
   --danger-subtle: oklch(0.637 0.237 25.331 / 0.1);
   --danger-subtle-foreground: oklch(0.704 0.191 22.216);
 
-  --border: oklch(0.342 0.017 285.786);
-  --page: theme("colors.zinc.700/50%");
-  --input: oklch(0.32 0.013 285.805);
+  --border: oklch(0.23 0.006 285.88);
+  --input: oklch(0.25 0.006 285.88);
   --ring: oklch(0.546 0.245 262.881);
 
   --navbar: oklch(0.17 0.006 285.885);

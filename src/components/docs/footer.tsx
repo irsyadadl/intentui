@@ -9,12 +9,12 @@ import { frameworks } from "@/components/docs/framework-guides"
 
 export function Footer() {
   return (
-    <footer className="border-page border-t sm:dark:bg-zinc-950 text-foreground">
+    <footer className="border-t sm:dark:bg-zinc-950 text-foreground">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
       <div>
-        <div className="border-page py-16 xl:border-l border-b xl:px-18">
+        <div className="py-16 xl:border-l border-b xl:px-18">
           <div className="grid gap-6 grid-cols-2 xl:grid-cols-4">
             <div>
               <div className="font-medium text-base text-foreground">Resources</div>
@@ -84,7 +84,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="xl:border-l w-full flex justify-between border-page xl:px-20 py-6">
+        <div className="xl:border-l w-full flex justify-between xl:px-20 py-6">
           <Link href="/" className="flex items-center font-semibold text-foreground text-lg">
             <BrandIntentuiIcon className="size-5 shrink-0" />
             <span className="ml-2">

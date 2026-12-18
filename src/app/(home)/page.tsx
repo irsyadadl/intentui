@@ -36,7 +36,7 @@ export default function Page() {
       <Navigation />
       <Hero />
       <Playground />
-      <div className="border-page border-b">
+      <div className="border-b">
         <Blocks />
       </div>
       <>
@@ -44,23 +44,23 @@ export default function Page() {
           <Components />
           <OtherResources />
 
-          <div className="border-page border-t">
+          <div className="border-t">
             <PageContainer>
               <SectionHeader className="bg-background">
                 <SectionTitle className="mt-12">
                   Start your next project with the framework you love.
                 </SectionTitle>
               </SectionHeader>
-              <div className="border-page sm:border-x pb-6 sm:pb-2 sm:p-2">
-                <FrameworkGuides className="lg:mx-0 mt-0 *:pb-0 **:data-[slot=list-framework-item]:sm:w-60 **:data-[slot=list-framework-logo]:sm:h-54" />
+              <div className="sm:border-x pb-6 sm:pb-2 sm:p-2">
+                <FrameworkGuides className="lg:mx-0 px-4 pb-4 mt-0 *:pb-0 **:data-[slot=list-framework-item]:sm:w-60 **:data-[slot=list-framework-logo]:sm:h-54" />
               </div>
             </PageContainer>
           </div>
           <Cta />
 
-          <div className="border-page border-t">
+          <div className="border-t">
             <PageContainer>
-              <div className="border-page border-x">
+              <div className="border-x">
                 <OpenSource />
               </div>
             </PageContainer>

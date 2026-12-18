@@ -12,7 +12,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
         <DocsNavigation />
       </div>
       <PageContainer>
-        <div className="relative flex w-full flex-auto justify-center border-page xl:border-x">
+        <div className="relative flex w-full flex-auto justify-center xl:border-x">
           <div className="hidden lg:relative lg:block lg:flex-none">
             <Aside />
           </div>

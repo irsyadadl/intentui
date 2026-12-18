@@ -81,12 +81,12 @@ export const footerNavigation = {
 
 export function Footer() {
   return (
-    <footer className="border-page border-t bg-background text-foreground">
+    <footer className="border-t bg-background text-foreground">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
       <PageContainer className="relative z-20">
-        <div className="border-page pt-16 pb-6 sm:border-x lg:px-6">
+        <div className="pt-16 pb-6 sm:border-x lg:px-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-[20rem_auto] lg:gap-10 xl:grid-cols-[26rem_auto] xl:gap-24">
             <div>
               <Link href="/" className="flex items-center font-semibold text-foreground text-lg">

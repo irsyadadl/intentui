@@ -38,15 +38,15 @@ export default function Page() {
   return (
     <div>
       <JsonLd data={jsonLd} />
-      <Header className="border-b border-page">
+      <Header className="border-b">
         <HeaderInner>
           <HeaderTitle>Blog</HeaderTitle>
         </HeaderInner>
       </Header>
       <PageContainer>
-        <div className="border-x border-page">
+        <div className="border-x">
           <div className="mx-auto flex flex-col">
-            <div className="grid *:bg-background gap-px bg-page grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid *:bg-background gap-px bg-border grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
               {blog.entries
                 .sort((a, b) => new Date(b.published).getTime() - new Date(a.published).getTime())
                 .map((item) => (

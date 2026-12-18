@@ -72,11 +72,11 @@ export default function Page() {
         </HeaderInner>
       </Header>
 
-      <div className="border-page border-t">
+      <div className="border-t">
         <PageContainer>
           <ul
             aria-label="Components"
-            className="grid border-page/50 grid-cols-2 gap-px border-x bg-page lg:grid-cols-6"
+            className="grid/50 grid-cols-2 gap-px border-x bg-border lg:grid-cols-6"
           >
             {listComponents?.map(({ slug, title }) => (
               <li key={slug} className="bg-background hover:bg-muted">

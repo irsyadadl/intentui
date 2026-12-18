@@ -37,14 +37,14 @@ export default async function Page() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Header className="border-page border-b">
+      <Header className="border-b">
         <HeaderInner>
           <HeaderTitle>Discover what the community is building.</HeaderTitle>
         </HeaderInner>
       </Header>
       <PageContainer>
         <Showcases />
-        <div className="border-x border-page border-t p-6">
+        <div className="border-x border-t p-6">
           <Cta />
         </div>
       </PageContainer>

@@ -2,10 +2,7 @@ import { cn } from "cn"
 
 export function SectionHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      className={cn("border-page bg-background space-y-2 py-6 sm:border-x sm:p-6", className)}
-      {...props}
-    />
+    <div className={cn("bg-background space-y-2 py-6 sm:border-x sm:p-6", className)} {...props} />
   )
 }
 

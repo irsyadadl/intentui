@@ -9,7 +9,7 @@ export function Ads({ className }: { className?: string }) {
       <a
         target="_blank"
         href="https://design.intentui.com/?utm_source=intentui.com&utm_medium=docs"
-        className="not-typeset block border-page border-t bg-blue-600/20"
+        className="not-typeset block border-t bg-blue-600/20"
         rel="noopener"
       >
         <Image

@@ -9,7 +9,7 @@ import { tissueButton } from "@/lib/utils"
 export function OtherResources() {
   return (
     <>
-      <div className="border-page border-y">
+      <div className="border-y">
         <PageContainer>
           <SectionHeader className="bg-background">
             <SectionTitle className="mt-12">
@@ -20,7 +20,7 @@ export function OtherResources() {
         </PageContainer>
       </div>
       <PageContainer className="px-0">
-        <div className="grid *:py-6 *:px-6 gap-px bg-page *:bg-background grid-cols-1 lg:grid-cols-2 border-page/50 lg:border-x">
+        <div className="grid *:py-6 *:px-6 gap-px divide-x lg:divide-y-0 divide-y *:bg-background grid-cols-1 lg:grid-cols-2 lg:border-x">
           <div className="flex flex-col">
             <div className="flex-1">
               <SectionTitle className="max-w-sm" level={3}>

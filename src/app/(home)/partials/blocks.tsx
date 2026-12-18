@@ -15,7 +15,7 @@ import { SectionHeader, SectionTitle } from "@/components/section-header"
 export function Blocks() {
   return (
     <>
-      <div className="border-page border-b">
+      <div className="border-b">
         <PageContainer>
           <SectionHeader>
             <SectionTitle className="mt-12">
@@ -25,7 +25,7 @@ export function Blocks() {
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="grid grid-cols-2 gap-px border-page/20 border-x bg-page *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px/20 border-x bg-border *:bg-background *:p-6 sm:*:min-h-40 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <Center>
               <DialogDemo />
@@ -49,7 +49,7 @@ export function Blocks() {
         </div>
       </PageContainer>
 
-      <div className="-mx-px border-page border-x border-y">
+      <div className="-mx-px border-x border-y">
         <PageContainer>
           <SectionHeader>
             <SectionTitle className="mt-12">
@@ -59,8 +59,8 @@ export function Blocks() {
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="border-page sm:border-x">
-          <div className="grid grid-cols-1 gap-px bg-page *:bg-background *:py-6 sm:*:p-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="sm:border-x">
+          <div className="grid grid-cols-1 gap-px bg-border *:bg-background *:py-6 sm:*:p-6 md:grid-cols-2 lg:grid-cols-3">
             <div>
               <CheckboxGroupDescriptionDemo />
             </div>
@@ -76,12 +76,10 @@ export function Blocks() {
       <>
         <Link
           href="/docs/components/buttons/button"
-          className="group flex items-center justify-center border-page border-t text-xl"
+          className="group flex items-center justify-center border-t text-xl"
         >
           <PageContainer className="w-full">
-            <div className="border-page border-x p-6 text-center group-hover:bg-muted/50">
-              Show more
-            </div>
+            <div className="border-x p-6 text-center group-hover:bg-muted/50">Show more</div>
           </PageContainer>
         </Link>
       </>

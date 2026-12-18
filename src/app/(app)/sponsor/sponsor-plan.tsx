@@ -32,16 +32,16 @@ const companyPlans = plans.filter((i) => i.type !== "individual")
 export function SponsorPlan() {
   return (
     <div className="-mb-px [--border:var(--color-page)] [--gutter:--spacing(6)]">
-      <div className="border-y border-page">
-        <div className="border-b border-page">
+      <div className="border-y">
+        <div className="border-b">
           <PageContainer>
-            <div className="border-x border-page bg-background p-(--gutter)">
+            <div className="border-x bg-background p-(--gutter)">
               <h3 className="font-semibold text-2xl text-foreground tracking-tight">Individual</h3>
             </div>
           </PageContainer>
         </div>
         <PageContainer>
-          <div className="grid grid-cols-1 divide-y border-x border-page divide-page sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          <div className="grid grid-cols-1 divide-y border-x divide-page sm:grid-cols-4 sm:divide-x sm:divide-y-0">
             {individualPlans.map((plan) => (
               <div key={plan.id} className="flex flex-col bg-background p-(--gutter) gap-y-6">
                 <div>
@@ -67,7 +67,7 @@ export function SponsorPlan() {
       </div>
 
       <PageContainer>
-        <div className="border-x border-page bg-background p-(--gutter)">
+        <div className="border-x bg-background p-(--gutter)">
           <h3 className="mt-6 sm:mt-12 font-semibold text-2xl text-foreground tracking-tight">
             Company
           </h3>

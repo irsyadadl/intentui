@@ -10,7 +10,7 @@ const components = menus[3] as Component
 export function Components() {
   return (
     <>
-      <div className="border-page border-b">
+      <div className="border-b">
         <PageContainer>
           <SectionHeader className="bg-background">
             <SectionTitle className="mt-12">
@@ -20,7 +20,7 @@ export function Components() {
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="border-page py-6 sm:border-x sm:p-6 bg-background">
+        <div className="py-6 sm:border-x sm:p-6 bg-background">
           <div className="mask-b-from-80% sm:mask-b-from-80% max-h-120 sm:max-h-140">
             <div className="columns-2 gap-6 md:columns-3 lg:columns-4">
               {components?.children?.slice(1, 20).map((item) => (
@@ -47,12 +47,9 @@ export function Components() {
           </div>
         </div>
       </PageContainer>
-      <Link
-        href="/components"
-        className="group flex items-center justify-center border-page border-t text-xl"
-      >
+      <Link href="/components" className="group flex items-center justify-center border-t text-xl">
         <PageContainer className="w-full">
-          <div className="w-full border-page relative bg-background border-x p-6 text-center group-hover:bg-muted">
+          <div className="w-full relative bg-background border-x p-6 text-center group-hover:bg-muted">
             View all
           </div>
         </PageContainer>

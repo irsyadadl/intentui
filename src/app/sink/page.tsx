@@ -12,10 +12,10 @@ import { ControlExample } from "@/app/sink/examples/control-example"
 export default function Page() {
   return (
     <div className="py-2 sm:py-10">
-      <div className="px-2 sm:px-10 border-page border-y">
-        <div className="border-x border-page bg-muted/50 min-h-svh">
+      <div className="px-2 sm:px-10 border-y">
+        <div className="border-x bg-muted/50 min-h-svh">
           <div className="relative  mx-auto lg:max-w-(--breakpoint-2xl)">
-            <div className="relative grid gap-px bg-page sm:grid-cols-2 xl:grid-cols-15">
+            <div className="relative grid gap-px bg-border sm:grid-cols-2 xl:grid-cols-15">
               <CardIn className="xl:col-span-3">
                 <DialogExample />
               </CardIn>

@@ -71,20 +71,20 @@ function IconsListContent({ searchParams }: SearchParamsProps) {
 
   return (
     <>
-      <div className="border-y border-page">
+      <div className="border-y">
         <PageContainer>
-          <div className="border-x border-page px-2 lg:px-6 py-2">
+          <div className="border-x px-2 lg:px-6 py-2">
             <Controller searchParams={searchParams} />
           </div>
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="border-x p-2 lg:p-6 lg:bg-muted border-page">
+        <div className="border-x p-2 lg:p-6 lg:bg-muted">
           <ListBox
             selectionMode="single"
             aria-label="List Icon"
             layout="grid"
-            className="grid grid-cols-5 md:grid-cols-9 xl:grid-cols-16 gap-px bg-page *:bg-background border border-page rounded-lg overflow-hidden"
+            className="grid grid-cols-5 md:grid-cols-9 xl:grid-cols-16 gap-px bg-border *:bg-background border rounded-lg overflow-hidden"
           >
             {filteredIcons.map(([name, Icon]) => (
               <IconListItem key={name} name={name} Icon={Icon} />

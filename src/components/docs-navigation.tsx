@@ -13,7 +13,7 @@ import { Logo } from "@/components/logo"
 export function DocsNavigation() {
   const [open, setOpen] = useState(false)
   return (
-    <div className="lg:hidden flex border-y py-1 px-2 items-center justify-between border-page">
+    <div className="lg:hidden flex border-y py-1 px-2 items-center justify-between">
       <SheetTrigger isOpen={open} onOpenChange={setOpen}>
         <Button
           aria-label="Toggle menu"

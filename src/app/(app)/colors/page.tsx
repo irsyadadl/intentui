@@ -36,13 +36,13 @@ export default async function Page() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Header className="border-page border-b">
+      <Header className="border-b">
         <HeaderInner>
           <HeaderTitle>Explore palettes and generate custom color ramps.</HeaderTitle>
         </HeaderInner>
       </Header>
       <PageContainer>
-        <div className="border-page bg-muted/50 sm:border-x sm:px-6">
+        <div className="bg-muted/50 sm:border-x sm:px-6">
           <ColorPalette />
         </div>
       </PageContainer>

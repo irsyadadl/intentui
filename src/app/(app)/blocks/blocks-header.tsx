@@ -26,7 +26,7 @@ export function BlocksHeader() {
           </Link>
         </HeaderInner>
       </Header>
-      <div className="border-page border-y bg-overlay">
+      <div className="border-y bg-overlay">
         <PageContainer>
           <div className="flex flex-wrap items-center justify-center min-[384px]:gap-x-2 sm:justify-start sm:border-x sm:px-4">
             <NavLink href="/blocks">Featured</NavLink>

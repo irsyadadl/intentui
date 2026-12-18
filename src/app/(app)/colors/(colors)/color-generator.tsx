@@ -90,9 +90,9 @@ export function ColorGenerator() {
 
   return (
     <div>
-      <div className="items-center gap-6 border-page border-b">
+      <div className="items-center gap-6 border-b">
         <div className="grid divide-y lg:grid-cols-2 lg:divide-y-0">
-          <div className="border-page py-6 xl:border-r xl:px-6">
+          <div className="py-6 xl:border-r xl:px-6">
             <div className="mb-7">
               <Heading level={2}>Generate</Heading>
               <p className="text-muted-foreground text-sm">

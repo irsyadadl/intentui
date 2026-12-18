@@ -9,7 +9,7 @@ import { SectionHeader, SectionTitle } from "@/components/section-header"
 export function Cta() {
   return (
     <>
-      <div className="border-page border-y">
+      <div className="border-y">
         <PageContainer>
           <SectionHeader className="bg-background">
             <SectionTitle className="mt-12">
@@ -19,7 +19,7 @@ export function Cta() {
         </PageContainer>
       </div>
       <PageContainer>
-        <div className="grid grid-cols-1 gap-px border-page border-x bg-page *:flex *:flex-col *:gap-y-1 *:bg-background *:p-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px border-x bg-border *:flex *:flex-col *:gap-y-1 *:bg-background *:p-6 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             className="shadow-xs hover:bg-muted/50 hover:shadow-none"
             href="/docs/getting-started/installation"

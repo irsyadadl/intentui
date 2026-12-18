@@ -8,9 +8,9 @@ import { tissueButton } from "@/lib/utils"
 
 export function Hero() {
   return (
-    <div className="relative isolate overflow-hidden border-page border-b">
+    <div className="relative isolate overflow-hidden border-b">
       <PageContainer>
-        <div className="border-page sm:border-x pb-16 sm:px-6 sm:pb-24 pt-36 sm:pt-52 bg-background">
+        <div className="sm:border-x pb-16 sm:px-6 sm:pb-24 pt-36 sm:pt-52 bg-background">
           <div className="text-left">
             <h1 className="mt-4 mb-4 max-w-xl pb-1 font-medium text-[2rem]/[1.3] sm:text-[2.2rem]/[1.25] text-foreground tracking-tight lg:mb-6">
               Build better interfaces with accessible, beautifully crafted components.

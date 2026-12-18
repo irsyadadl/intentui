@@ -142,7 +142,7 @@ export default async function Page(props: DocPageProps) {
     <div className="flex w-full items-start">
       <JsonLd data={jsonLd} />
       {/* Center */}
-      <div className="w-full min-w-0 border-page py-8 sm:pb-24 sm:pt-14 xl:border-x">
+      <div className="w-full min-w-0 py-8 sm:pb-24 sm:pt-14 xl:border-x">
         <div className="mx-auto xl:max-w-3xl sm:px-6">
           <div className="mb-8 flex flex-col justify-between sm:flex-row gap-6 sm:items-center sm:mb-12">
             <h1 className="flex-1 font-normal text-3xl tracking-tight">{doc.title}</h1>

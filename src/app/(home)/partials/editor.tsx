@@ -8,9 +8,9 @@ import { BrandGithubIcon } from "@/components/icons/brand-github-icon"
 
 export function Editor() {
   return (
-    <section aria-labelledby="editor-title" className="border-page border-t">
+    <section aria-labelledby="editor-title" className="border-t">
       <PageContainer>
-        <div className="border-page sm:border-x sm:px-6 py-12 sm:py-16">
+        <div className="sm:border-x sm:px-6 py-12 sm:py-16">
           <div className="max-w-xl mx-auto text-center">
             <h2
               id="editor-title"

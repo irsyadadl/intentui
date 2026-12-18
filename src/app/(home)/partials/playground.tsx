@@ -109,7 +109,7 @@ export function Playground() {
   const scroller = useRef<HTMLDivElement>(null)
 
   return (
-    <section aria-label="Component playground" className="border-page border-b">
+    <section aria-label="Component playground" className="border-b">
       <PageContainer>
         <SectionHeader>
           <SectionTitle className="mt-12">
@@ -117,7 +117,7 @@ export function Playground() {
           </SectionTitle>
         </SectionHeader>
         <Tabs
-          className="gap-0 border-page sm:border-x"
+          className="gap-0 sm:border-x"
           onSelectionChange={(key) => {
             setVisited((prev) => (prev.includes(String(key)) ? prev : [...prev, String(key)]))
             const container = scroller.current
@@ -138,10 +138,7 @@ export function Playground() {
             ref={scroller}
             className="-mx-4 motion-safe:scroll-smooth snap-x snap-mandatory scroll-px-4 scroll-fade-x scrollbar-none overflow-x-auto sm:mx-0 sm:scroll-px-6"
           >
-            <TabList
-              aria-label="Components"
-              className="min-w-max border-page border-t px-4 sm:px-6"
-            >
+            <TabList aria-label="Components" className="min-w-max border-t px-4 sm:px-6">
               {components.map((name) => (
                 <Tab key={name} id={name} className="snap-center">
                   {name}
@@ -189,7 +186,7 @@ function PlaygroundPanel({ name }: { name: ComponentName }) {
         <Example name={name} range={range} setRange={setRange} />
       )}
       <Link
-        className="border-page border-t px-4 py-3.5 text-sm sm:px-6 flex items-center gap-x-2 group"
+        className="border-t px-4 py-3.5 text-sm sm:px-6 flex items-center gap-x-2 group"
         href={`/docs/components/${categories[name]}/${slug}`}
       >
         View docs <ChevronRightIcon className="group-hover:translate-x-1 duration-200 size-4" />

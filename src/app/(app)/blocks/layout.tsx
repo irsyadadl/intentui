@@ -72,7 +72,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <div>
       <BlocksHeader />
       <PageContainer>
-        <div className="space-y-12 border-page py-6 sm:border-x sm:px-6">{children}</div>
+        <div className="space-y-12 py-6 sm:border-x sm:px-6">{children}</div>
       </PageContainer>
 
       <DesignIntentui />

@@ -8,9 +8,9 @@ import { tissueButton } from "@/lib/utils"
 
 export function DesignIntentui() {
   return (
-    <div className="border-page border-t text-foreground">
+    <div className="border-t text-foreground">
       <PageContainer>
-        <div className="border-page sm:border-x sm:p-6">
+        <div className="sm:border-x sm:p-6">
           <div className="relative mx-auto max-w-3xl py-12 text-center">
             <Link href="https://design.intentui.com">
               <MarkLogo />
