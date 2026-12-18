@@ -21,7 +21,7 @@ export function Cta() {
       <PageContainer>
         <div className="grid grid-cols-1 gap-px border-x bg-border *:flex *:flex-col *:gap-y-1 *:bg-background *:p-6 sm:grid-cols-2 lg:grid-cols-4">
           <Link
-            className="shadow-xs hover:bg-muted/50 hover:shadow-none"
+            className="shadow-xs hover:bg-muted hover:shadow-none"
             href="/docs/getting-started/installation"
           >
             <Strong>Setup</Strong>
