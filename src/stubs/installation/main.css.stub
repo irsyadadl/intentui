@@ -212,8 +212,8 @@
   --danger-subtle: oklch(0.637 0.237 25.331 / 0.1);
   --danger-subtle-foreground: oklch(0.704 0.191 22.216);
 
-  --border: oklch(0.25 0.006 285.88);
-  --input: oklch(0.28 0.006 285.88);
+  --border: oklch(0.26 0.006 285.88);
+  --input: oklch(0.29 0.006 285.88);
   --ring: oklch(0.546 0.245 262.881);
 
   --navbar: oklch(0.17 0.006 285.885);
