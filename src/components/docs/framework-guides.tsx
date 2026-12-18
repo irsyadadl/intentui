@@ -74,14 +74,14 @@ export function FrameworkGuides({ className }: { className?: string }) {
           >
             <a
               href={item.href}
-              className="bg-muted/50 inset-ring inset-ring-border flex flex-col hover:bg-secondary rounded-md"
+              className="bg-muted/40 inset-ring inset-ring-border flex flex-col hover:bg-muted rounded-md"
             >
               <div data-slot="list-framework-logo" className="p-4 h-40 sm:h-46">
                 <item.logo className="size-6" />
               </div>
               <div className="border-t p-4 h-26">
                 <Strong>{item.name}</Strong>
-                <Text className="sm:text-[13px] text-[13px]">{item.description}</Text>
+                <Text className="sm:text-[13px] mt-1 text-[13px]">{item.description}</Text>
               </div>
             </a>
           </li>
