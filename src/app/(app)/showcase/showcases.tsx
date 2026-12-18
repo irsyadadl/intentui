@@ -69,7 +69,7 @@ export function ShowcaseCard({
           width={400}
           height={225}
           alt={name}
-          className="aspect-431/270 ring ring-page/50 w-full rounded-none sm:rounded-lg bg-secondary object-cover group-hover:hidden group-focus/link:hidden group-pressed/link:hidden sm:group-focus/link:block"
+          className="aspect-431/270 ring ring-border w-full rounded-none sm:rounded-lg bg-secondary object-cover group-hover:hidden group-focus/link:hidden group-pressed/link:hidden sm:group-focus/link:block"
         />
         <video
           ref={videoRef}
@@ -79,7 +79,7 @@ export function ShowcaseCard({
           playsInline
           autoPlay
           preload="auto"
-          className="hidden aspect-431/270 ring ring-page/50 w-full rounded-none sm:rounded-lg bg-secondary object-cover group-hover:block group-focus/link:block group-pressed/link:block sm:group-focus/link:hidden"
+          className="hidden aspect-431/270 ring ring-border w-full rounded-none sm:rounded-lg bg-secondary object-cover group-hover:block group-focus/link:block group-pressed/link:block sm:group-focus/link:hidden"
         />
       </div>
       <div className="p-4 sm:p-0 mt-0 sm:mt-4">
