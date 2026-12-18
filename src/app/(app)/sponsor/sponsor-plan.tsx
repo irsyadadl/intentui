@@ -31,7 +31,7 @@ const companyPlans = plans.filter((i) => i.type !== "individual")
 
 export function SponsorPlan() {
   return (
-    <div className="-mb-px [--border:var(--color-page)] [--gutter:--spacing(6)]">
+    <div className="-mb-px [--gutter:--spacing(6)]">
       <div className="border-y">
         <div className="border-b">
           <PageContainer>

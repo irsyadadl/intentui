@@ -33,7 +33,7 @@ export function DocsNavigation() {
         <Sheet
           position="left"
           isFloat
-          className="w-[min(22rem,80vw)] dark:data-[float=true]:ring-page bg-background sm:max-w-88 **:data-[slot=dialog]:h-full **:data-[slot=dialog]:max-h-full [--visual-viewport-vertical-padding:0px]"
+          className="w-[min(22rem,80vw)] bg-background sm:max-w-88 **:data-[slot=dialog]:h-full **:data-[slot=dialog]:max-h-full [--visual-viewport-vertical-padding:0px]"
           overlay={{
             className: "backdrop-blur-xs",
           }}
