@@ -1,5 +1,17 @@
 [
   {
+    "name": "Button",
+    "component": "button.tsx",
+    "url": "/button",
+    "type": "component",
+    "category": "buttons",
+    "kind": "improvement",
+    "description": null,
+    "additions": 1,
+    "deletions": 1,
+    "date": "2026-12-19"
+  },
+  {
     "name": "List box section example",
     "component": "list-box-section-example.tsx",
     "url": "/list-box",
