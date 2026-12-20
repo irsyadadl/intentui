@@ -4,9 +4,9 @@ export const app = {
   description:
     "Intent UI helps developers copy and paste fully accessible React components, customize them with Tailwind, and ship production ready UIs in minutes.",
   author: {
-    username: "irsyad",
+    username: "irsyadadl",
     name: "Irsyad",
-    url: "https://x.com/irsyad",
+    url: "https://x.com/irsyadadl",
   },
   links: {
     twitter: "https://x.com/intent/follow?screen_name=intentui",
