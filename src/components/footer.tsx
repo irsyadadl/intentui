@@ -71,7 +71,7 @@ export const footerNavigation = {
     { name: "Github", href: app.links.github },
     {
       name: "X / Twitter",
-      href: "https://x.com/intent/follow?screen_name=irsyad",
+      href: `https://x.com/intent/follow?screen_name=${app.author.username}`,
     },
     { name: "Discord", href: app.links.discord },
     { name: "Design", href: "https://design.intentui.com" },
