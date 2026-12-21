@@ -68,7 +68,9 @@ export default function Page() {
       <JsonLd data={jsonLd} />
       <Header>
         <HeaderInner>
-          <HeaderTitle>Explore the entire collection of 90+ components.</HeaderTitle>
+          <HeaderTitle>
+            Explore the entire collection <br /> of 90+ components.
+          </HeaderTitle>
         </HeaderInner>
       </Header>
 

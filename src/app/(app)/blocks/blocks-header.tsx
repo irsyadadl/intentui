@@ -14,7 +14,7 @@ export function BlocksHeader() {
       <Header>
         <HeaderInner>
           <HeaderTitle className="mb-12">
-            Clean and modern blocks you can copy and paste into your apps.
+            Clean and modern blocks you can <br /> copy and paste into your apps.
           </HeaderTitle>
 
           <Link

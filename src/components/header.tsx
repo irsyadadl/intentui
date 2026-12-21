@@ -24,7 +24,10 @@ export function HeaderTitle({ className, ...props }: Omit<HeadingProps, "level">
   return (
     <Heading
       level={1}
-      className={cn("font-medium text-3xl sm:text-4xl/12", className)}
+      className={cn(
+        "font-medium sm:[&_br]:block [&_br]:hidden text-3xl/9.5 sm:text-[1.78rem]/9.5",
+        className
+      )}
       {...props}
     />
   )
