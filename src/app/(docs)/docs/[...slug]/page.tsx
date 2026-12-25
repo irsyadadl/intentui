@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Ads } from "@/components/docs/ads"
+import { CarbonAd } from "@/components/docs/carbon-ad"
 import { DocRefs } from "@/components/docs/doc-refs"
 import { JsonLd } from "@/components/json-ld"
 import { mdxComponents } from "@/components/docs/mdx-components"
@@ -157,7 +157,7 @@ export default async function Page(props: DocPageProps) {
             <MDX components={mdxComponents} />
           </div>
 
-          <Ads className="xl:hidden mt-6 *:rounded-3xl *:overflow-hidden *:border-t-0" />
+          <CarbonAd mobile />
 
           <Pager tree={source.pageTree} url={page.url} />
         </div>
@@ -166,7 +166,7 @@ export default async function Page(props: DocPageProps) {
       {/* Right side */}
       <div className="sticky top-(--docs-nav-height) hidden flex-1 flex-col xl:flex">
         <Toc items={page.data.toc} />
-        <Ads />
+        <CarbonAd />
       </div>
     </div>
   )
