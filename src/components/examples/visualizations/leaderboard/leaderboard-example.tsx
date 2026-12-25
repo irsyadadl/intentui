@@ -21,7 +21,7 @@ const data = [
   {
     name: "Templates",
     value: 150,
-    href: "https://irsyad.co",
+    href: "https://design.intentui.com/templates",
   },
   {
     name: "Plus",
