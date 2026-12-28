@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
 
+import styles from "./carbon-ad.module.css"
+
 export function CarbonAd({ mobile = false }: { mobile?: boolean }) {
   const desktop = useMediaQuery("(min-width: 80rem)")
   const ref = useRef<HTMLDivElement>(null)
@@ -16,8 +18,7 @@ export function CarbonAd({ mobile = false }: { mobile?: boolean }) {
     const script = document.createElement("script")
     script.id = "_carbonads_js"
     script.async = true
-    script.src =
-      "https://cdn.carbonads.com/carbon.js?serve=CWBICK7Y&placement=intentuicom&format=cover"
+    script.src = `https://cdn.carbonads.com/carbon.js?serve=CWBICK7Y&placement=intentuicom${mobile ? "&format=cover" : ""}`
     container.appendChild(script)
 
     return () => {
@@ -28,7 +29,7 @@ export function CarbonAd({ mobile = false }: { mobile?: boolean }) {
   return (
     <div
       ref={ref}
-      className={`not-typeset scheme-light dark:scheme-dark ${mobile ? "mx-auto mt-6 min-h-40 w-full max-w-sm xl:hidden" : "min-h-[280px] w-72 px-6"}`}
+      className={`not-typeset scheme-light dark:scheme-dark ${mobile ? "mx-auto mt-6 min-h-40 w-full max-w-sm xl:hidden" : styles.sidebar}`}
     />
   )
 }
