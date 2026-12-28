@@ -1,0 +1,31 @@
+.sidebar {
+  width: 18rem;
+  padding-inline: 1.5rem;
+  /* Reserve the card and attribution while Carbon loads. */
+  min-height: calc(100px + 11rem);
+}
+
+.sidebar :global(.carbon-wrap) {
+  display: grid;
+  grid-template-rows: 100px minmax(6.25rem, auto);
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: #fafafa;
+  color: #333;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.sidebar :global(.carbon-img) {
+  justify-self: start;
+}
+
+.sidebar :global(.carbon-poweredby) {
+  display: block;
+  margin-top: 0.5rem;
+  text-align: right;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
