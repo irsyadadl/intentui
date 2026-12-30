@@ -1,25 +1,21 @@
+import { createRef } from "react"
 import { expect, it, vi } from "vitest"
-import { waitFor, fireEvent } from "@testing-library/react"
+import { fireEvent } from "@testing-library/react"
 import { render } from "@/test/render"
 import { ScrollArea } from "@/components/ui/scroll-area"
 
-it("detects vertical overflow and updates the remaining scroll distance", async () => {
-  vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(300)
-  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(100)
-  const { container } = render(
-    <ScrollArea orientation="vertical" scrollFade>
+it("applies native props and custom classes directly to the scroll container", () => {
+  const ref = createRef<HTMLDivElement>()
+  const onScroll = vi.fn()
+  const { getByLabelText } = render(
+    <ScrollArea ref={ref} aria-label="Logs" className="scroll-fade-y max-h-60" onScroll={onScroll}>
       Long content
     </ScrollArea>
   )
-  const viewport = container.querySelector<HTMLElement>('[data-slot="scroll-area-viewport"]')!
-  expect(viewport).toHaveAttribute("data-has-overflow-y")
-  expect(viewport.style.getPropertyValue("--scroll-area-overflow-y-end")).toBe("200px")
-
-  fireEvent.scroll(viewport, { target: { scrollTop: 50 } })
-
-  await waitFor(() =>
-    expect(viewport.style.getPropertyValue("--scroll-area-overflow-y-start")).toBe("50px")
-  )
-  expect(viewport.style.getPropertyValue("--scroll-area-overflow-y-end")).toBe("150px")
-  expect(viewport).not.toHaveAttribute("data-has-overflow-x")
+  const area = getByLabelText("Logs")
+  expect(ref.current).toBe(area)
+  expect(area).toHaveAttribute("data-slot", "scroll-area")
+  expect(area).toHaveClass("overflow-auto", "scrollbar-thin", "scroll-fade-y", "max-h-60")
+  fireEvent.scroll(area)
+  expect(onScroll).toHaveBeenCalledOnce()
 })

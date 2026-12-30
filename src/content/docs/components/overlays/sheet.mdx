@@ -21,25 +21,17 @@ Add the component with the CLI.
 
 Install the dependencies, then copy the component source into your project.
 
-<PackageCommand command="npm i react-aria-components cn tailwind-variants"/>
+<PackageCommand command="npm i react-aria-components cn tailwind-variants tw-animate-css"/>
 
 <SourceCode toShow='sheet' />
 
-Add the backdrop and stacking animations to your global CSS using `@theme inline`. The CLI adds this CSS automatically.
+Import `tw-animate-css` after Tailwind CSS and add the stacking animation to your global CSS. The CLI adds this CSS automatically.
 
 ```css
-@theme inline {
-  --animate-sheet-backdrop: sheet-backdrop 300ms linear both;
-  --animate-sheet-scale-back: sheet-scale-back 300ms ease-out both;
+@import "tw-animate-css";
 
-  @keyframes sheet-backdrop {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
+@theme inline {
+  --animate-sheet-scale-back: sheet-scale-back 300ms ease-out both;
 
   @keyframes sheet-scale-back {
     to {
@@ -61,7 +53,7 @@ Add the backdrop and stacking animations to your global CSS using `@theme inline
 }
 ```
 
-`sheet-backdrop` animates the backdrop opacity from `0` to `1`. React Aria uses it through `swipeAnimation` to keep the fade synchronized with the sheet’s movement.
+`SheetBackdrop` uses the `enter` keyframes from `tw-animate-css`. The `fade-in-0` utility sets the starting opacity to zero, and React Aria synchronizes the fade with the swipe gesture.
 
 `sheet-scale-back` scales the sheet behind to `0.95` and offsets it by `8px` toward the opposite edge. `Sheet` sets `--sheet-stack-x` or `--sheet-stack-y` based on its position. The smaller offset keeps the close button behind the front sheet. The `@supports` rule provides the stacked appearance in browsers without view timelines.
 

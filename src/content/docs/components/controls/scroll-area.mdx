@@ -18,15 +18,41 @@ Install the dependencies, then copy the component source into your project.
 <PackageCommand command="npm i cn"/>
 <SourceCode toShow='scroll-area'/>
 
+## Scroll fade setup
+
+The CLI installs `shadcn` and imports its stylesheet for `scroll-fade-x` and `scroll-fade-y`. For manual installation, add `shadcn` first.
+
+```bash
+bun add shadcn
+```
+
+Update your global CSS file to import the shadcn utilities after Tailwind CSS.
+
+```css
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+```
+
 ## Examples
-By default, the orientation is set to `both`, but you can change it to `horizontal` or `vertical`.
+
+By default, `ScrollArea` uses `overflow-auto` on both axes. Set the height or width on `ScrollArea` itself so that content can overflow.
+
 ### Vertical
+
+Set a maximum height and use `overflow-y-auto overflow-x-hidden` to scroll only vertically.
+
 <How minW60 toUse="controls/scroll-area/scroll-area-vertical-example" />
+
 ### Horizontal
+
+Use `overflow-x-auto overflow-y-hidden` and keep the row wide enough to overflow with `min-w-max`. Add `scroll-fade-x` to fade the left and right edges.
+
 <How minW60 toUse="controls/scroll-area/scroll-area-horizontal-example" />
 
 ### Fade
-Add fade effects to the edges of the scroll area for visual cues.
+
+Use `scroll-fade-y` to fade the top and bottom edges. Add `scroll-fade-6` to adjust the fade size.
+
 <How minW60 toUse="controls/scroll-area/scroll-area-fade-example" />
 
 ## Component API
@@ -35,10 +61,9 @@ Add fade effects to the edges of the scroll area for visual cues.
 
 <ApiParameters>
   <ApiDescription>
-    **ScrollArea** extends the native **`<div>`** element.
+    **ScrollArea** accepts native **`<div>`** props. The `ref`, `className`, and `onScroll` handler apply directly to the scrolling element.
   </ApiDescription>
   <ApiParameter name="className" type='string' />
-  <ApiParameter name="orientation" type='ScrollAreaOrientation' defaultValue='both' />
-  <ApiParameter name="scrollbarGutter" type='boolean' defaultValue='false' />
-  <ApiParameter name="scrollFade" type='boolean' defaultValue='false' />
 </ApiParameters>
+
+To reserve space for a classic scrollbar before content overflows, add `[scrollbar-gutter:stable]` to `className`.

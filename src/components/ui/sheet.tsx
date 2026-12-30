@@ -66,8 +66,8 @@ export function Sheet({
       className={cx("z-50", overlay?.className)}
     >
       <SheetBackdrop
-        swipeAnimation="sheet-backdrop"
-        className="bg-black/15 entering:animate-in entering:fade-in exiting:animate-out exiting:fade-out entering:duration-300 exiting:duration-300"
+        swipeAnimation="enter"
+        className="bg-black/15 fade-in-0 entering:animate-in entering:duration-300"
         swipeAnimationRange={snapPoints ? { start: snapPoints.length - 1 } : undefined}
       />
       <SheetPrimitive
@@ -90,7 +90,7 @@ export function Sheet({
           />
         )}
         <SheetContentPrimitive
-          data-slot="sheet-cintent"
+          data-slot="sheet-content"
           className="relative flex max-h-[calc(var(--visual-viewport-height)-var(--sheet-gap))] flex-col overflow-hidden outline-hidden [--gutter:--spacing(6)]"
         >
           {children}

@@ -106,7 +106,7 @@ export const PlainCode = ({
         )
       )}
 
-      <ScrollArea ref={areaRef} orientation="both" className="w-full *:max-h-150" scrollFade>
+      <ScrollArea ref={areaRef} className="scroll-fade-y max-h-150 w-full">
         {props.children}
       </ScrollArea>
     </figure>
