@@ -1,5 +1,5 @@
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid"
-import { Button as PrimitiveButton } from "react-aria-components/Button"
+import { Button } from "react-aria-components/Button"
 import { ListBox, type ListBoxProps } from "react-aria-components/ListBox"
 import {
   Select as SelectPrimitive,
@@ -75,7 +75,7 @@ export function SelectContent<T extends object>({
   )
 }
 
-export interface SelectTriggerProps extends React.ComponentProps<typeof PrimitiveButton> {
+export interface SelectTriggerProps extends React.ComponentProps<typeof Button> {
   prefix?: React.ReactNode
   className?: string
 }
@@ -83,7 +83,7 @@ export interface SelectTriggerProps extends React.ComponentProps<typeof Primitiv
 export function SelectTrigger({ children, className, ...props }: SelectTriggerProps) {
   return (
     <span data-slot="control" className="relative block w-full">
-      <PrimitiveButton
+      <Button
         data-slot="select-trigger"
         className={cx(
           "group/select-trigger border-input text-foreground flex w-full min-w-0 cursor-default items-center gap-x-2 rounded-lg border bg-(--control-background,transparent) px-[calc(--spacing(3.5)-1px)] py-[calc(--spacing(2.5)-1px)] text-start outline-hidden sm:px-[calc(--spacing(3)-1px)] sm:py-[calc(--spacing(1.5)-1px)] sm:text-sm/6 sm:*:text-sm/6 dark:shadow-none",
@@ -91,8 +91,8 @@ export function SelectTrigger({ children, className, ...props }: SelectTriggerPr
           "enabled:hover:border-muted-foreground/30",
           "group-open/select:border-ring/80 group-open/select:ring-ring/20 group-open/select:ring-3",
           "group-open/select:invalid:border-danger-subtle-foreground/80 group-open/select:invalid:ring-danger-subtle-foreground/20 group-invalid/select:border-danger-subtle-foreground/80 group-invalid/select:ring-danger-subtle-foreground/20 group-invalid/select:enabled:hover:border-danger-subtle-foreground group-focus/select:group-invalid/select:border-danger-subtle-foreground/80 group-focus/select:group-invalid/select:ring-danger-subtle-foreground/20 group-focus/select:group-invalid/select:enabled:hover:border-danger-subtle-foreground group-open/select:invalid:ring-3",
-          "pressed:*:[svg]:text-(--btn-icon-active) forced-colors:[--btn-icon:ButtonText] forced-colors:hover:[--btn-icon:ButtonText] *:[svg]:size-5 *:[svg]:shrink-0 *:[svg]:self-center *:[svg]:text-(--btn-icon) focus-visible:*:[svg]:text-(--btn-icon-active)/80 enabled:hover:*:[svg]:text-(--btn-icon-active)/90 sm:*:[svg]:size-4",
-          "*:data-[slot=loader]:size-5 *:data-[slot=loader]:shrink-0 *:data-[slot=loader]:self-center *:data-[slot=loader]:text-(--btn-icon) sm:*:data-[slot=loader]:size-4",
+          "pressed:*:[svg]:text-(--btn-icon-active) forced-colors:[--btn-icon:ButtonText] forced-colors:hover:[--btn-icon:ButtonText] *:[svg]:size-5 *:[svg]:shrink-0 *:[svg]:self-center *:[svg]:text-muted-foreground focus-visible:*:[svg]:text-(--btn-icon-active)/80 enabled:hover:*:[svg]:text-(--btn-icon-active)/90 sm:*:[svg]:size-4",
+          "*:data-[slot=loader]:size-5 *:data-[slot=loader]:shrink-0 *:data-[slot=loader]:self-center *:data-[slot=loader]:text-muted-foreground sm:*:data-[slot=loader]:size-4",
           "forced-colors:group-invalid/select:border-[Mark] forced-colors:group-focus/select:border-[Highlight] forced-colors:group-focus/select:group-invalid/select:border-[Mark]",
           "group-disabled/select:bg-muted group-disabled/select:opacity-50 forced-colors:group-disabled/select:border-[GrayText] forced-colors:group-disabled/select:text-[GrayText]",
           "in-disabled:bg-muted in-disabled:opacity-50 forced-colors:in-disabled:border-[GrayText] forced-colors:in-disabled:text-[GrayText]",
@@ -113,13 +113,13 @@ export function SelectTrigger({ children, className, ...props }: SelectTriggerPr
                 />
                 <ChevronUpDownIcon
                   data-slot="chevron"
-                  className="text-muted-foreground ms-auto -me-1 size-5 shrink-0 sm:size-4"
+                  className="ms-auto -me-1 size-5 shrink-0 sm:size-4"
                 />
               </>
             )}
           </>
         )}
-      </PrimitiveButton>
+      </Button>
     </span>
   )
 }

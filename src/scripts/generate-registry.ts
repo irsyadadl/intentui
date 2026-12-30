@@ -403,6 +403,8 @@ const buildComponentItem = async (absPath: string) => {
   const code = await read(absPath)
   const specs = importSpecifiers(code)
   const deps = [...new Set([...topLevelPackages(specs), "tailwindcss-react-aria-components"])]
+  if (name === "scroll-area") deps.push("shadcn")
+  if (name === "sheet") deps.push("tw-animate-css")
   const regDeps = await findInternalDepsForFile(absPath, specs)
   const files: FileOut[] = [await fileEntryOther(absPath, "registry:ui")]
   const cssVars = componentCssVars(name, code).cssVars
@@ -417,6 +419,7 @@ const buildComponentItem = async (absPath: string) => {
     dependencies: deps.length ? deps : undefined,
     registryDependencies: regDeps.length ? regDeps : undefined,
     files,
+    ...(name === "scroll-area" ? { css: { '@import "shadcn/tailwind.css"': {} } } : {}),
     ...(["button", "toggle", "toggle-group"].includes(name)
       ? { css: { "@utility touch-target": customCSS["@utility touch-target"] } }
       : {}),
@@ -426,15 +429,11 @@ const buildComponentItem = async (absPath: string) => {
             ...cssVars,
             theme: {
               ...cssVars?.theme,
-              "animate-sheet-backdrop": "sheet-backdrop 300ms linear both",
               "animate-sheet-scale-back": "sheet-scale-back 300ms ease-out both",
             },
           },
           css: {
-            "@keyframes sheet-backdrop": {
-              from: { opacity: "0" },
-              to: { opacity: "1" },
-            },
+            '@import "tw-animate-css"': {},
             "@keyframes sheet-scale-back": {
               to: {
                 transform:

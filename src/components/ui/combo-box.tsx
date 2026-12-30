@@ -1,7 +1,7 @@
 "use client"
 
 import { ChevronUpDownIcon } from "@heroicons/react/20/solid"
-import { Button as PrimitiveButton } from "react-aria-components/Button"
+import { Button } from "react-aria-components/Button"
 import {
   type ComboBoxProps as ComboBoxPrimitiveProps,
   type ComboBoxValueProps,
@@ -36,7 +36,11 @@ export function ComboBox<T extends object, M extends "single" | "multiple" = "si
   ...props
 }: ComboBoxProps<T, M>) {
   return (
-    <ComboBoxPrimitive data-slot="control" className={cx(fieldStyles(), className)} {...props} />
+    <ComboBoxPrimitive
+      data-slot="control"
+      className={cx(fieldStyles({ className: "group/combo-box" }), className)}
+      {...props}
+    />
   )
 }
 
@@ -82,17 +86,14 @@ export function ComboBoxInput(props: InputProps) {
   return (
     <span
       data-slot="control"
-      className="relative isolate block has-[svg:last-child]:[&_input]:pe-10"
+      className="group/combo-box-input relative isolate block has-[svg:last-child]:[&_input]:pe-10"
     >
       <Input {...props} placeholder={props?.placeholder} />
-      <PrimitiveButton className="absolute end-0 top-0 grid h-full w-11 cursor-default place-content-center sm:w-9">
+      <Button className="text-muted-foreground enabled:group-[:hover]/combo-box-input:text-foreground group-[:focus-within]/combo-box-input:text-foreground pressed:text-foreground group-open/combo-box:text-foreground absolute end-0 top-0 grid h-full w-11 cursor-default place-content-center sm:w-9">
         {!context?.inputValue && (
-          <ChevronUpDownIcon
-            data-slot="chevron"
-            className="text-muted-foreground -me-1 size-5 sm:size-4"
-          />
+          <ChevronUpDownIcon data-slot="chevron" className="-me-1 size-5 sm:size-4" />
         )}
-      </PrimitiveButton>
+      </Button>
     </span>
   )
 }
